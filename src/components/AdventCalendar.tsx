@@ -239,7 +239,7 @@ export function AdventCalendar() {
         {/* Legend */}
         <div className="mb-5 flex flex-wrap items-center gap-3 text-xs text-slate-300">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/35 bg-blue-500/15 px-3 py-1">
-            <span className="h-2 w-2 rounded-full bg-sky-400" /> Disponible (score)
+            <span className="h-2 w-2 rounded-full bg-sky-400" /> Disponible
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1">
             <span className="h-2 w-2 rounded-full bg-emerald-400" /> Réussi
