@@ -1,0 +1,32 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+/build
+
+# Environment
+.env
+.env*.local
+
+# SQLite Database
+/prisma/*.db
+/prisma/*.db-journal
+/prisma/*.db-wal
+/prisma/*.db-shm
+
+# Raw & Processed Media (NEVER commit copyrighted or spoiler media!)
+/raw-media/*
+!/raw-media/.gitkeep
+/storage/media/*
+!/storage/media/.gitkeep
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts

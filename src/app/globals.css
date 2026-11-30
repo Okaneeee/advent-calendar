@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --bg-midnight: #050918;
+  --bg-card: #0b1430;
+  --blue-electric: #2563eb;
+  --blue-glow: #38bdf8;
+  --gold-accent: #f5c451;
+}
+
+body {
+  background-color: var(--bg-midnight);
+  color: #f1f5f9;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(-10vh) translateX(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(105vh) translateX(25px);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.snowflake {
+  position: fixed;
+  top: -5vh;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(224, 242, 254, 0.9) 0%, rgba(56, 189, 248, 0.15) 70%, transparent 100%);
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}

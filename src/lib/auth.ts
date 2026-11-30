@@ -1,0 +1,117 @@
+import { SignJWT, jwtVerify } from "jose";
+import { cookies } from "next/headers";
+import { prisma } from "./prisma";
+
+export const SESSION_COOKIE_NAME = "ado_advent_session";
+const OAUTH_STATE_COOKIE = "ado_discord_oauth_state";
+
+export interface SessionPayload {
+  userId: string;
+  discordId: string;
+  username: string;
+  globalName: string | null;
+  avatar: string | null;
+}
+
+export interface AuthUser extends SessionPayload {
+  isAdmin: boolean;
+}
+
+function getSecretKey(): Uint8Array {
+  const secret = process.env.AUTH_SECRET;
+  if (!secret) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("AUTH_SECRET environment variable must be set in production.");
+    }
+    return new TextEncoder().encode("dev-only-insecure-secret-do-not-use-in-prod");
+  }
+  return new TextEncoder().encode(secret);
+}
+
+export function getAdminDiscordIds(): Set<string> {
+  const raw = process.env.ADMIN_DISCORD_IDS ?? "";
+  return new Set(
+    raw
+      .split(",")
+      .map((id) => id.trim())
+      .filter(Boolean)
+  );
+}
+
+export function isAdminDiscordId(discordId: string): boolean {
+  return getAdminDiscordIds().has(discordId);
+}
+
+export async function createSessionToken(payload: SessionPayload): Promise<string> {
+  return new SignJWT({ ...payload })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime("30d")
+    .sign(getSecretKey());
+}
+
+export async function verifySessionToken(token: string): Promise<SessionPayload | null> {
+  try {
+    const { payload } = await jwtVerify(token, getSecretKey());
+    if (
+      typeof payload.userId !== "string" ||
+      typeof payload.discordId !== "string" ||
+      typeof payload.username !== "string"
+    ) {
+      return null;
+    }
+    return {
+      userId: payload.userId,
+      discordId: payload.discordId,
+      username: payload.username,
+      globalName: typeof payload.globalName === "string" ? payload.globalName : null,
+      avatar: typeof payload.avatar === "string" ? payload.avatar : null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function getSessionUser(): Promise<AuthUser | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+  if (!token) return null;
+
+  const payload = await verifySessionToken(token);
+  if (!payload) return null;
+
+  // Verify user still exists in DB
+  const dbUser = await prisma.user.findUnique({
+    where: { id: payload.userId },
+    select: {
+      id: true,
+      discordId: true,
+      username: true,
+      globalName: true,
+      avatar: true,
+    },
+  });
+
+  if (!dbUser) return null;
+
+  return {
+    userId: dbUser.id,
+    discordId: dbUser.discordId,
+    username: dbUser.username,
+    globalName: dbUser.globalName,
+    avatar: dbUser.avatar,
+    isAdmin: isAdminDiscordId(dbUser.discordId),
+  };
+}
+
+export function getDiscordAvatarUrl(discordId: string, avatar: string | null): string {
+  if (!avatar) {
+    // Discord default avatar index
+    const index = Number(BigInt(discordId) >> BigInt(22)) % 6;
+    return `https://cdn.discordapp.com/embed/avatars/${index}.png`;
+  }
+  const ext = avatar.startsWith("a_") ? "gif" : "png";
+  return `https://cdn.discordapp.com/avatars/${discordId}/${avatar}.${ext}?size=128`;
+}
+
+export { OAUTH_STATE_COOKIE };

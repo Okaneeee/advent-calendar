@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String        @id @default(cuid())
+  discordId  String        @unique
+  username   String
+  globalName String?
+  avatar     String?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  progress   DayProgress[]
+  attempts   Attempt[]
+}
+
+model DayProgress {
+  id          String    @id @default(cuid())
+  userId      String
+  day         Int
+  currentStep Int       @default(1) // 1..5 = clue step unlocked
+  status      String    @default("IN_PROGRESS") // IN_PROGRESS | WON | LOST
+  score       Int       @default(0) // 0..5
+  isPractice  Boolean   @default(false) // true when played outside the 24h window
+  solvedAt    DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, day])
+  @@index([day])
+}
+
+model Attempt {
+  id        String   @id @default(cuid())
+  userId    String
+  day       Int
+  step      Int
+  guess     String
+  isSkip    Boolean  @default(false)
+  isCorrect Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, day])
+}

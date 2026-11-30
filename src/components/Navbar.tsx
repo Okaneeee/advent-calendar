@@ -1,0 +1,104 @@
+"use client";
+
+import Link from "next/link";
+import { LogOut, Shield, Sparkles } from "lucide-react";
+import { BlueRoseSvg } from "./BlueRoseSvg";
+
+export interface NavbarUser {
+  userId: string;
+  discordId: string;
+  username: string;
+  globalName: string | null;
+  avatar: string | null;
+  isAdmin: boolean;
+}
+
+interface NavbarProps {
+  user: NavbarUser | null;
+  totalScore?: number;
+  completedCount?: number;
+}
+
+function getAvatarSrc(discordId: string, avatar: string | null): string {
+  if (!avatar) {
+    const idx = Number(BigInt(discordId) >> BigInt(22)) % 6;
+    return `https://cdn.discordapp.com/embed/avatars/${idx}.png`;
+  }
+  const ext = avatar.startsWith("a_") ? "gif" : "png";
+  return `https://cdn.discordapp.com/avatars/${discordId}/${avatar}.${ext}?size=128`;
+}
+
+export function Navbar({ user, totalScore = 0, completedCount = 0 }: NavbarProps) {
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.href = "/";
+  };
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-blue-500/20 bg-[#050918]/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <Link href="/" className="group flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-400/30 bg-blue-950/60 shadow-[0_0_20px_rgba(37,99,235,0.35)] transition-transform group-hover:scale-105">
+            <BlueRoseSvg className="h-7 w-7" />
+          </div>
+          <div>
+            <span className="block text-base font-extrabold tracking-tight text-white sm:text-lg">
+              Ado Advent <span className="text-[#f5c451]">Dle</span>
+            </span>
+            <span className="block text-[11px] font-medium text-blue-300/80">
+              1er — 24 Décembre
+            </span>
+          </div>
+        </Link>
+
+        <div className="flex items-center gap-2 sm:gap-3">
+          {user ? (
+            <>
+              <div className="hidden items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-200 sm:flex">
+                <Sparkles className="h-3.5 w-3.5 text-[#f5c451]" />
+                <span>{totalScore} pts</span>
+                <span className="text-amber-300/60">•</span>
+                <span>{completedCount}/24</span>
+              </div>
+
+              {user.isAdmin && (
+                <Link
+                  href="/admin"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-blue-400/35 bg-blue-600/20 px-3 py-1.5 text-xs font-semibold text-blue-200 transition hover:bg-blue-600/35"
+                >
+                  <Shield className="h-3.5 w-3.5 text-[#f5c451]" />
+                  <span>Admin</span>
+                </Link>
+              )}
+
+              <div className="flex items-center gap-2 rounded-full border border-blue-500/25 bg-[#0b1430]/90 py-1 pl-1.5 pr-3">
+                <img
+                  src={getAvatarSrc(user.discordId, user.avatar)}
+                  alt={user.username}
+                  className="h-7 w-7 rounded-full border border-blue-400/40 object-cover"
+                />
+                <span className="max-w-[110px] truncate text-xs font-semibold text-slate-100">
+                  {user.globalName || user.username}
+                </span>
+                <button
+                  onClick={handleLogout}
+                  title="Se déconnecter"
+                  className="ml-1 rounded-full p-1 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </>
+          ) : (
+            <a
+              href="/api/auth/login"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#5865F2] px-4 py-2 text-xs font-bold text-white shadow-[0_0_20px_rgba(88,101,242,0.45)] transition hover:bg-[#4752C4] sm:text-sm"
+            >
+              Connexion Discord
+            </a>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}

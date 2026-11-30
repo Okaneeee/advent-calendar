@@ -1,0 +1,412 @@
+{
+  "days": [
+    {
+      "day": 1,
+      "type": "image",
+      "answerMode": "free-text",
+      "title": "Jour 1 — Objet mystère",
+      "prompt": "Quel est cet objet emblématique de l'univers d'Ado ?",
+      "answer": "Rose bleue",
+      "aliases": ["blue rose", "rose", "aoi bara", "青い薔薇", "bara"],
+      "revealLabel": "La Rose Bleue (symbole d'Ado)",
+      "media": {
+        "sourceFile": "sample-image.png",
+        "extension": "png",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+      }
+    },
+    {
+      "day": 2,
+      "type": "audio",
+      "answerMode": "autocomplete",
+      "title": "Jour 2 — Extrait musical",
+      "prompt": "Devinez le titre de cette chanson d'Ado à partir de l'extrait audio.",
+      "answer": "usseewa",
+      "aliases": ["Usseewa", "うっせぇわ"],
+      "revealLabel": "Usseewa (うっせぇわ) — Exemple audio",
+      "media": {
+        "sourceFile": "sample-audio.wav",
+        "extension": "mp3",
+        "startTime": 0,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 14
+      }
+    },
+    {
+      "day": 3,
+      "type": "video",
+      "answerMode": "autocomplete",
+      "title": "Jour 3 — Extrait MV",
+      "prompt": "Reconnaissez-vous ce clip vidéo (MV) d'Ado ?",
+      "answer": "odo",
+      "aliases": ["Odo", "踊"],
+      "revealLabel": "Odo (踊) — Exemple vidéo",
+      "media": {
+        "sourceFile": "sample-video.mp4",
+        "extension": "mp4",
+        "startTime": 0,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 14
+      }
+    },
+    {
+      "day": 4,
+      "type": "image",
+      "answerMode": "free-text",
+      "title": "Jour 4 — À configurer",
+      "prompt": "Indice visuel du jour 4.",
+      "answer": "Chando",
+      "aliases": ["ado", "chando"],
+      "revealLabel": "Jour 4 (Placeholder)",
+      "media": {
+        "sourceFile": "source.png",
+        "extension": "png",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+      }
+    },
+    {
+      "day": 5,
+      "type": "audio",
+      "answerMode": "autocomplete",
+      "title": "Jour 5 — À configurer",
+      "prompt": "Extrait audio du jour 5.",
+      "answer": "show",
+      "aliases": ["Show", "唱"],
+      "revealLabel": "Jour 5 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp3",
+        "extension": "mp3",
+        "startTime": 10,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 6,
+      "type": "video",
+      "answerMode": "autocomplete",
+      "title": "Jour 6 — À configurer",
+      "prompt": "Extrait vidéo du jour 6.",
+      "answer": "new-genesis",
+      "aliases": ["New Genesis", "新時代"],
+      "revealLabel": "Jour 6 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp4",
+        "extension": "mp4",
+        "startTime": 15,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 7,
+      "type": "image",
+      "answerMode": "free-text",
+      "title": "Jour 7 — À configurer",
+      "prompt": "Indice visuel du jour 7.",
+      "answer": "Gira Gira",
+      "aliases": ["gira gira", "ギラギラ"],
+      "revealLabel": "Jour 7 (Placeholder)",
+      "media": {
+        "sourceFile": "source.png",
+        "extension": "png",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+      }
+    },
+    {
+      "day": 8,
+      "type": "audio",
+      "answerMode": "autocomplete",
+      "title": "Jour 8 — À configurer",
+      "prompt": "Extrait audio du jour 8.",
+      "answer": "ashura-chan",
+      "aliases": ["Ashura-chan", "阿修羅ちゃん"],
+      "revealLabel": "Jour 8 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp3",
+        "extension": "mp3",
+        "startTime": 5,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 9,
+      "type": "image",
+      "answerMode": "free-text",
+      "title": "Jour 9 — À configurer",
+      "prompt": "Indice visuel du jour 9.",
+      "answer": "Kyougen",
+      "aliases": ["kyogen", "狂言"],
+      "revealLabel": "Jour 9 (Placeholder)",
+      "media": {
+        "sourceFile": "source.png",
+        "extension": "png",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+      }
+    },
+    {
+      "day": 10,
+      "type": "video",
+      "answerMode": "autocomplete",
+      "title": "Jour 10 — À configurer",
+      "prompt": "Extrait vidéo du jour 10.",
+      "answer": "backlight",
+      "aliases": ["Backlight", "逆光"],
+      "revealLabel": "Jour 10 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp4",
+        "extension": "mp4",
+        "startTime": 10,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 11,
+      "type": "audio",
+      "answerMode": "autocomplete",
+      "title": "Jour 11 — À configurer",
+      "prompt": "Extrait audio du jour 11.",
+      "answer": "readymade",
+      "aliases": ["Readymade", "レディメイド"],
+      "revealLabel": "Jour 11 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp3",
+        "extension": "mp3",
+        "startTime": 10,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 12,
+      "type": "image",
+      "answerMode": "free-text",
+      "title": "Jour 12 — À configurer",
+      "prompt": "Indice visuel du jour 12.",
+      "answer": "Zanmu",
+      "aliases": ["残夢"],
+      "revealLabel": "Jour 12 (Placeholder)",
+      "media": {
+        "sourceFile": "source.png",
+        "extension": "png",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+      }
+    },
+    {
+      "day": 13,
+      "type": "audio",
+      "answerMode": "autocomplete",
+      "title": "Jour 13 — À configurer",
+      "prompt": "Extrait audio du jour 13.",
+      "answer": "fleeting-lullaby",
+      "aliases": ["Fleeting Lullaby", "ウタカタララバイ"],
+      "revealLabel": "Jour 13 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp3",
+        "extension": "mp3",
+        "startTime": 10,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 14,
+      "type": "video",
+      "answerMode": "autocomplete",
+      "title": "Jour 14 — À configurer",
+      "prompt": "Extrait vidéo du jour 14.",
+      "answer": "ruLe",
+      "aliases": ["RuLe", "ルル"],
+      "revealLabel": "Jour 14 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp4",
+        "extension": "mp4",
+        "startTime": 10,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 15,
+      "type": "image",
+      "answerMode": "free-text",
+      "title": "Jour 15 — À configurer",
+      "prompt": "Indice visuel du jour 15.",
+      "answer": "Mars",
+      "aliases": ["マーズ"],
+      "revealLabel": "Jour 15 (Placeholder)",
+      "media": {
+        "sourceFile": "source.png",
+        "extension": "png",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+      }
+    },
+    {
+      "day": 16,
+      "type": "audio",
+      "answerMode": "autocomplete",
+      "title": "Jour 16 — À configurer",
+      "prompt": "Extrait audio du jour 16.",
+      "answer": "kura-kura",
+      "aliases": ["Kura Kura", "クラクラ"],
+      "revealLabel": "Jour 16 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp3",
+        "extension": "mp3",
+        "startTime": 10,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 17,
+      "type": "video",
+      "answerMode": "autocomplete",
+      "title": "Jour 17 — À configurer",
+      "prompt": "Extrait vidéo du jour 17.",
+      "answer": "chocolat-cadabra",
+      "aliases": ["Chocolat Cadabra", "ショコラカタブラ"],
+      "revealLabel": "Jour 17 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp4",
+        "extension": "mp4",
+        "startTime": 10,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 18,
+      "type": "image",
+      "answerMode": "free-text",
+      "title": "Jour 18 — À configurer",
+      "prompt": "Indice visuel du jour 18.",
+      "answer": "Shinzou",
+      "aliases": ["心臓"],
+      "revealLabel": "Jour 18 (Placeholder)",
+      "media": {
+        "sourceFile": "source.png",
+        "extension": "png",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+      }
+    },
+    {
+      "day": 19,
+      "type": "audio",
+      "answerMode": "autocomplete",
+      "title": "Jour 19 — À configurer",
+      "prompt": "Extrait audio du jour 19.",
+      "answer": "tot-musica",
+      "aliases": ["Tot Musica", "トットムジカ"],
+      "revealLabel": "Jour 19 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp3",
+        "extension": "mp3",
+        "startTime": 10,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 20,
+      "type": "video",
+      "answerMode": "autocomplete",
+      "title": "Jour 20 — À configurer",
+      "prompt": "Extrait vidéo du jour 20.",
+      "answer": "value",
+      "aliases": ["Value"],
+      "revealLabel": "Jour 20 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp4",
+        "extension": "mp4",
+        "startTime": 10,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 21,
+      "type": "image",
+      "answerMode": "free-text",
+      "title": "Jour 21 — À configurer",
+      "prompt": "Indice visuel du jour 21.",
+      "answer": "Mona Lisa",
+      "aliases": ["mona lisa"],
+      "revealLabel": "Jour 21 (Placeholder)",
+      "media": {
+        "sourceFile": "source.png",
+        "extension": "png",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+      }
+    },
+    {
+      "day": 22,
+      "type": "audio",
+      "answerMode": "autocomplete",
+      "title": "Jour 22 — À configurer",
+      "prompt": "Extrait audio du jour 22.",
+      "answer": "mirror",
+      "aliases": ["Mirror"],
+      "revealLabel": "Jour 22 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp3",
+        "extension": "mp3",
+        "startTime": 10,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 23,
+      "type": "video",
+      "answerMode": "autocomplete",
+      "title": "Jour 23 — À configurer",
+      "prompt": "Extrait vidéo du jour 23.",
+      "answer": "elf",
+      "aliases": ["Elf", "エルフ"],
+      "revealLabel": "Jour 23 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp4",
+        "extension": "mp4",
+        "startTime": 10,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    },
+    {
+      "day": 24,
+      "type": "audio",
+      "answerMode": "autocomplete",
+      "title": "Jour 24 — Grand Final de Noël",
+      "prompt": "Dernière case du calendrier ! Quelle est cette chanson ?",
+      "answer": "im-invincible",
+      "aliases": ["I'm Invincible", "私は最強"],
+      "revealLabel": "Jour 24 (Placeholder)",
+      "media": {
+        "sourceFile": "source.mp3",
+        "extension": "mp3",
+        "startTime": 10,
+        "durations": [0.5, 1, 2, 5, 10],
+        "revealDuration": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "usseewa",
+    "title": "Usseewa (うっせぇわ)",
+    "aliases": ["Usseewa", "うっせぇわ", "Shut Up"]
+  },
+  {
+    "id": "odo",
+    "title": "Odo (踊)",
+    "aliases": ["Odo", "踊", "Dance"]
+  },
+  {
+    "id": "gira-gira",
+    "title": "Gira Gira (ギラギラ)",
+    "aliases": ["Gira Gira", "ギラギラ", "Dazzling"]
+  },
+  {
+    "id": "readymade",
+    "title": "Readymade (レディメイド)",
+    "aliases": ["Readymade", "レディメイド"]
+  },
+  {
+    "id": "yoru-no-pierrot",
+    "title": "Yoru no Pierrot (夜のピエロ)",
+    "aliases": ["Yoru no Pierrot", "夜のピエロ", "Pierrot of the Night"]
+  },
+  {
+    "id": "aitakute",
+    "title": "Aitakute (会いたくて)",
+    "aliases": ["Aitakute", "会いたくて", "I Want to See You"]
+  },
+  {
+    "id": "ashura-chan",
+    "title": "Ashura-chan (阿修羅ちゃん)",
+    "aliases": ["Ashura-chan", "阿修羅ちゃん", "Ashura"]
+  },
+  {
+    "id": "kokoro-to-iu-na-no-fukakai",
+    "title": "Kokoro to Iu Na no Fukakai (心という名の不可解)",
+    "aliases": ["Kokoro to Iu Na no Fukakai", "心という名の不可解", "Mystery Called Heart"]
+  },
+  {
+    "id": "new-genesis",
+    "title": "New Genesis (新時代)",
+    "aliases": ["New Genesis", "Shinjidai", "新時代", "Uta"]
+  },
+  {
+    "id": "im-invincible",
+    "title": "I'm Invincible (私は最強)",
+    "aliases": ["I'm Invincible", "Watashi wa Saikyou", "私は最強"]
+  },
+  {
+    "id": "backlight",
+    "title": "Backlight (逆光)",
+    "aliases": ["Backlight", "Gyakkou", "逆光"]
+  },
+  {
+    "id": "fleeting-lullaby",
+    "title": "Fleeting Lullaby (ウタカタララバイ)",
+    "aliases": ["Fleeting Lullaby", "Utakata Lullaby", "ウタカタララバイ"]
+  },
+  {
+    "id": "tot-musica",
+    "title": "Tot Musica (トットムジカ)",
+    "aliases": ["Tot Musica", "トットムジカ"]
+  },
+  {
+    "id": "where-the-wind-blows",
+    "title": "Where the Wind Blows (風のゆくえ)",
+    "aliases": ["Where the Wind Blows", "Kaze no Yukue", "風のゆくえ"]
+  },
+  {
+    "id": "the-worlds-continuation",
+    "title": "The World's Continuation (世界のつづき)",
+    "aliases": ["The World's Continuation", "Sekai no Tsuzuki", "世界のつづき"]
+  },
+  {
+    "id": "binchotan",
+    "title": "Rebellion (リベリオン)",
+    "aliases": ["Rebellion", "リベリオン"]
+  },
+  {
+    "id": "missing",
+    "title": "Missing (行方知れず)",
+    "aliases": ["Missing", "Yukue Shirezu", "行方知れず"]
+  },
+  {
+    "id": "im-a-controversy",
+    "title": "I'm a Controversy (アタシは問題作)",
+    "aliases": ["I'm a Controversy", "Atashi wa Mondaisaku", "アタシは問題作"]
+  },
+  {
+    "id": "ibara",
+    "title": "Ibara (いばら)",
+    "aliases": ["Ibara", "いばら", "Thorns"]
+  },
+  {
+    "id": "himawari",
+    "title": "Himawari (向日葵)",
+    "aliases": ["Himawari", "向日葵", "Sunflower"]
+  },
+  {
+    "id": "show",
+    "title": "Show (唱)",
+    "aliases": ["Show", "Sho", "唱"]
+  },
+  {
+    "id": "kura-kura",
+    "title": "Kura Kura (クラクラ)",
+    "aliases": ["Kura Kura", "クラクラ", "Spy x Family"]
+  },
+  {
+    "id": "all-night-radio",
+    "title": "All Night Radio (オールナイトレディオ)",
+    "aliases": ["All Night Radio", "オールナイトレディオ"]
+  },
+  {
+    "id": "chocolat-cadabra",
+    "title": "Chocolat Cadabra (ショコラカタブラ)",
+    "aliases": ["Chocolat Cadabra", "ショコラカタブラ"]
+  },
+  {
+    "id": "value",
+    "title": "Value",
+    "aliases": ["Value", "バリュー"]
+  },
+  {
+    "id": "mirror",
+    "title": "Mirror",
+    "aliases": ["Mirror", "ミラー"]
+  },
+  {
+    "id": "ruLe",
+    "title": "RuLe (ルル)",
+    "aliases": ["RuLe", "Ruru", "ルル"]
+  },
+  {
+    "id": "nukegara",
+    "title": "Nukegara (抜け空)",
+    "aliases": ["Nukegara", "抜け空"]
+  },
+  {
+    "id": "sakura-biyori",
+    "title": "Sakura Biyori and Time Machine (桜日和とタイムマシン)",
+    "aliases": ["Sakura Biyori and Time Machine", "Sakura Biyori", "桜日和とタイムマシン"]
+  },
+  {
+    "id": "elf",
+    "title": "Elf (エルフ)",
+    "aliases": ["Elf", "エルフ"]
+  },
+  {
+    "id": "episode-x",
+    "title": "Episode X",
+    "aliases": ["Episode X", "エピソードX"]
+  },
+  {
+    "id": "aishite-aishite-aishite",
+    "title": "Aishite Aishite Aishite (愛して愛して愛して)",
+    "aliases": ["Aishite Aishite Aishite", "愛して愛して愛して", "Love Me Love Me Love Me"]
+  },
+  {
+    "id": "unravel",
+    "title": "Unravel (cover)",
+    "aliases": ["Unravel", "アンラベル"]
+  },
+  {
+    "id": "kazarijanainoyonamidawa",
+    "title": "Kazarijanainoyo Namidawa (飾りじゃないのよ涙は)",
+    "aliases": ["Kazarijanainoyo Namidawa", "飾りじゃないのよ涙は"]
+  }
+]
