@@ -9,6 +9,7 @@ import {
   Eye,
   Shield,
   Sparkles,
+  Trash2,
   Trophy,
   Users,
   XCircle,
@@ -72,6 +73,7 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
   const [selectedDay, setSelectedDay] = useState<number>(1);
   const [loading, setLoading] = useState(true);
   const [overridingKey, setOverridingKey] = useState<string | null>(null);
+  const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
 
   const fetchDashboard = useCallback(async () => {
@@ -114,6 +116,40 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
       setFeedback("Erreur réseau lors de la validation.");
     } finally {
       setOverridingKey(null);
+    }
+  };
+
+  const handleDeleteUser = async (row: GlobalRow) => {
+    const label = row.globalName ? `${row.globalName} (@${row.username})` : `@${row.username}`;
+    if (
+      !window.confirm(
+        `Supprimer définitivement le profil de ${label} ainsi que toutes ses réponses et son score ? Il sera immédiatement déconnecté.`
+      )
+    ) {
+      return;
+    }
+
+    setDeletingUserId(row.userId);
+    setFeedback(null);
+    try {
+      const res = await fetch("/api/admin/delete-user", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: row.userId }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setFeedback(json.error ?? "Erreur lors de la suppression.");
+      } else {
+        setFeedback(
+          `Profil de @${json.deletedUsername} supprimé et session révoquée.`
+        );
+        await fetchDashboard();
+      }
+    } catch {
+      setFeedback("Erreur réseau lors de la suppression.");
+    } finally {
+      setDeletingUserId(null);
     }
   };
 
@@ -200,7 +236,8 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                     <th className="py-3 pr-4">Discord ID</th>
                     <th className="py-3 pr-4">Score Total</th>
                     <th className="py-3 pr-4">Jours Réussis</th>
-                    <th className="py-3">Complétés</th>
+                    <th className="py-3 pr-4">Complétés</th>
+                    <th className="py-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/80">
@@ -229,7 +266,23 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                         {row.totalScore} pts
                       </td>
                       <td className="py-3 pr-4 text-emerald-300">{row.wonDays}</td>
-                      <td className="py-3 text-slate-300">{row.completedDays}/24</td>
+                      <td className="py-3 pr-4 text-slate-300">{row.completedDays}/24</td>
+                      <td className="py-3 text-right">
+                        {row.userId !== user.userId && (
+                          <button
+                            type="button"
+                            disabled={deletingUserId === row.userId}
+                            onClick={() => handleDeleteUser(row)}
+                            title="Supprimer le profil et déconnecter de force"
+                            className="inline-flex items-center gap-1 rounded-lg border border-rose-500/35 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/25 disabled:opacity-50"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                            <span>
+                              {deletingUserId === row.userId ? "..." : "Supprimer"}
+                            </span>
+                          </button>
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
