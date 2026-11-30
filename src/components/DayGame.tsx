@@ -53,13 +53,13 @@ interface DayPayload {
 
 export function DayGame({
   day,
-  preview,
   initialUser,
 }: {
   day: number;
-  preview: boolean;
   initialUser: NavbarUser | null;
 }) {
+  const [preview, setPreview] = useState<boolean>(false);
+  const [previewReady, setPreviewReady] = useState<boolean>(false);
   const [data, setData] = useState<DayPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -96,9 +96,18 @@ export function DayGame({
   };
 
   useEffect(() => {
+    const isPrev =
+      Boolean(initialUser?.isAdmin) &&
+      sessionStorage.getItem("ado_admin_preview") === "1";
+    setPreview(isPrev);
+    setPreviewReady(true);
+  }, [initialUser?.isAdmin]);
+
+  useEffect(() => {
+    if (!previewReady) return;
     loadDay();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [day, preview]);
+  }, [day, preview, previewReady]);
 
   const filteredSongs = useMemo(() => {
     if (!data || data.answerMode !== "autocomplete") return [];
@@ -200,7 +209,7 @@ export function DayGame({
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
-            href={preview ? "/?preview=1" : "/"}
+            href="/"
             className="inline-flex items-center gap-2 rounded-xl border border-blue-500/25 bg-[#0b1430]/80 px-3.5 py-2 text-xs font-semibold text-blue-200 transition hover:border-blue-400/50 hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" />

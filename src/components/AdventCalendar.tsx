@@ -59,27 +59,21 @@ function formatParisClock(date: Date = new Date()): string {
 
 export function AdventCalendar() {
   const [data, setData] = useState<CalendarPayload | null>(null);
-  const [previewMode, setPreviewMode] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("preview") === "1") return true;
-    return sessionStorage.getItem("ado_admin_preview") === "1";
-  });
+  const [previewMode, setPreviewMode] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
   const [liveTime, setLiveTime] = useState<string>(() => formatParisClock());
+
+  useEffect(() => {
+    if (sessionStorage.getItem("ado_admin_preview") === "1") {
+      setPreviewMode(true);
+    }
+  }, []);
 
   const togglePreviewMode = () => {
     setPreviewMode((prev) => {
       const next = !prev;
       sessionStorage.setItem("ado_admin_preview", next ? "1" : "0");
-      const url = new URL(window.location.href);
-      if (next) {
-        url.searchParams.set("preview", "1");
-      } else {
-        url.searchParams.delete("preview");
-      }
-      window.history.replaceState({}, "", url.toString());
       return next;
     });
   };
@@ -271,7 +265,7 @@ export function AdventCalendar() {
                   "border-amber-400/45 bg-gradient-to-br from-amber-950/35 to-[#0b1430] text-slate-100 hover:border-amber-300 hover:-translate-y-0.5";
               }
 
-              const href = previewMode ? `/day/${d.day}?preview=1` : `/day/${d.day}`;
+              const href = `/day/${d.day}`;
 
               const inner = (
                 <div

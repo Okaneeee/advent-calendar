@@ -4,10 +4,8 @@ import { DayGame } from "@/components/DayGame";
 
 export default async function DayPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ day: string }>;
-  searchParams: Promise<{ preview?: string }>;
 }) {
   const user = await getSessionUser();
   if (!user) {
@@ -20,8 +18,5 @@ export default async function DayPage({
     redirect("/");
   }
 
-  const sp = await searchParams;
-  const preview = user.isAdmin && sp.preview === "1";
-
-  return <DayGame day={day} preview={preview} initialUser={user} />;
+  return <DayGame day={day} initialUser={user} />;
 }
