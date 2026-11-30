@@ -12,9 +12,9 @@
       "media": {
         "sourceFile": "day01_image.jpg",
         "extension": "png",
-        "focusX": 0.5,
-        "focusY": 0.5,
-        "zoomLevels": [0.04, 0.087, 0.134, 0.28, 0.54]
+        "focusX": 0.37,
+        "focusY": 0.47,
+        "zoomLevels": [0.05, 0.09, 0.13, 0.28, 0.54]
       }
     },
     {
