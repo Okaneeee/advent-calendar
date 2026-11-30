@@ -32,6 +32,7 @@ export async function POST(
     guess?: string;
     skip?: boolean;
     preview?: boolean;
+    previewStep?: number;
   };
 
   const isAdminPreview = user.isAdmin && Boolean(body.preview);
@@ -53,6 +54,32 @@ export async function POST(
       { error: "Veuillez saisir une réponse ou passer à l'indice suivant." },
       { status: 400 }
     );
+  }
+
+  // Admin Preview Mode: validate without touching SQLite
+  if (isAdminPreview) {
+    const step =
+      typeof body.previewStep === "number" &&
+      body.previewStep >= 1 &&
+      body.previewStep <= 5
+        ? body.previewStep
+        : 1;
+    const isCorrect = isSkip ? false : validateDayGuess(dayConfig, rawGuess);
+    const nextStatus = isCorrect ? "WON" : step >= 5 ? "LOST" : "IN_PROGRESS";
+    const isFinished = nextStatus !== "IN_PROGRESS";
+
+    return NextResponse.json({
+      isCorrect,
+      previewOnly: true,
+      progress: {
+        currentStep: isFinished ? step : step + 1,
+        status: nextStatus,
+        score: 0,
+        isPractice: true,
+        solvedAt: isFinished ? now.toISOString() : null,
+      },
+      revealLabel: isFinished ? dayConfig.revealLabel : null,
+    });
   }
 
   const result = await prisma.$transaction(async (tx) => {

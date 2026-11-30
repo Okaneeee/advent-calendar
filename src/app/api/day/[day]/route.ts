@@ -40,6 +40,38 @@ export async function GET(
     );
   }
 
+  const songs =
+    dayConfig.answerMode === "autocomplete"
+      ? loadSongsConfig().map((s) => ({
+          id: s.id,
+          title: s.title,
+          aliases: s.aliases,
+        }))
+      : [];
+
+  // Admin Preview Mode: never create or mutate DB records
+  if (isAdminPreview) {
+    return NextResponse.json({
+      day: dayConfig.day,
+      type: dayConfig.type,
+      answerMode: dayConfig.answerMode,
+      title: dayConfig.title,
+      prompt: dayConfig.prompt,
+      availability,
+      isAdminPreview: true,
+      progress: {
+        currentStep: 1,
+        status: "IN_PROGRESS",
+        score: 0,
+        isPractice: true,
+        solvedAt: null,
+      },
+      attempts: [],
+      songs,
+      revealLabel: null,
+    });
+  }
+
   let progress = await prisma.dayProgress.findUnique({
     where: {
       userId_day: { userId: user.userId, day },
@@ -82,15 +114,6 @@ export async function GET(
   });
 
   const isFinished = progress.status === "WON" || progress.status === "LOST";
-
-  const songs =
-    dayConfig.answerMode === "autocomplete"
-      ? loadSongsConfig().map((s) => ({
-          id: s.id,
-          title: s.title,
-          aliases: s.aliases,
-        }))
-      : [];
 
   return NextResponse.json({
     day: dayConfig.day,

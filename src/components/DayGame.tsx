@@ -102,14 +102,14 @@ export function DayGame({
   const filteredSongs = useMemo(() => {
     if (!data || data.answerMode !== "autocomplete") return [];
     const q = inputValue.trim().toLowerCase();
-    if (!q) return data.songs.slice(0, 12);
+    if (q.length < 1) return [];
     return data.songs
       .filter(
         (s) =>
           s.title.toLowerCase().includes(q) ||
           s.aliases.some((a) => a.toLowerCase().includes(q))
       )
-      .slice(0, 12);
+      .slice(0, 10);
   }, [data, inputValue]);
 
   const submitGuess = async (skip: boolean) => {
@@ -131,6 +131,7 @@ export function DayGame({
           guess: skip ? undefined : guessToSend,
           skip,
           preview,
+          previewStep: data.progress.currentStep,
         }),
       });
       const json = await res.json();
@@ -140,16 +141,28 @@ export function DayGame({
         return;
       }
 
-      setData((prev) =>
-        prev
-          ? {
-              ...prev,
-              progress: json.progress,
-              attempts: json.attempts,
-              revealLabel: json.revealLabel,
-            }
-          : prev
-      );
+      setData((prev) => {
+        if (!prev) return prev;
+        const nextAttempts = json.previewOnly
+          ? [
+              ...prev.attempts,
+              {
+                step: prev.progress.currentStep,
+                guess: skip ? "[SKIP]" : guessToSend,
+                isSkip: skip,
+                isCorrect: Boolean(json.isCorrect),
+                createdAt: new Date().toISOString(),
+              },
+            ]
+          : json.attempts;
+
+        return {
+          ...prev,
+          progress: json.progress,
+          attempts: nextAttempts,
+          revealLabel: json.revealLabel,
+        };
+      });
       setInputValue("");
       setSelectedSongId(null);
       setShowSuggestions(false);
@@ -186,7 +199,7 @@ export function DayGame({
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
-            href="/"
+            href={preview ? "/?preview=1" : "/"}
             className="inline-flex items-center gap-2 rounded-xl border border-blue-500/25 bg-[#0b1430]/80 px-3.5 py-2 text-xs font-semibold text-blue-200 transition hover:border-blue-400/50 hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" />
