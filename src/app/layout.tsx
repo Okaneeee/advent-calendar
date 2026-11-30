@@ -3,7 +3,7 @@ import "./globals.css";
 import { Snowfall } from "@/components/Snowfall";
 
 export const metadata: Metadata = {
-  title: "Ado Advent Dle — Calendrier de l'Avent",
+  title: "Calendrier de l'Avent Ado - Bunker",
   description:
     "Calendrier de l'Avent ludique façon Gamedle / Heardle sur l'univers d'Ado et de Noël, du 1er au 24 décembre.",
 };
