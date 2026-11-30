@@ -49,6 +49,13 @@ function TypeIcon({ type }: { type: DaySummary["type"] }) {
   return <Film className="h-4 w-4 text-indigo-300" />;
 }
 
+const GARLAND_COLORS = [
+  { bg: "#f5c451", glow: "rgba(245,196,81,0.85)" },
+  { bg: "#38bdf8", glow: "rgba(56,189,248,0.85)" },
+  { bg: "#ef4444", glow: "rgba(239,68,68,0.85)" },
+  { bg: "#22c55e", glow: "rgba(34,197,94,0.85)" },
+];
+
 function formatParisClock(date: Date = new Date()): string {
   return new Intl.DateTimeFormat("fr-FR", {
     timeZone: "Europe/Paris",
@@ -134,8 +141,27 @@ export function AdventCalendar() {
         )}
         {/* Hero Banner */}
         <section className="relative mb-8 overflow-hidden rounded-3xl border border-amber-400/25 bg-gradient-to-br from-[#0c183c] via-[#08112b] to-[#060b1d] shadow-2xl">
-          {/* Festive Christmas garland accent bar */}
-          <div className="christmas-garland h-1.5 w-full opacity-85" />
+          {/* Festive twinkling Christmas garland */}
+          <div
+            aria-hidden="true"
+            className="relative flex items-center justify-between px-4 pt-2"
+          >
+            <div className="pointer-events-none absolute inset-x-0 top-2 h-px bg-slate-500/35" />
+            {Array.from({ length: 24 }, (_, idx) => {
+              const color = GARLAND_COLORS[idx % GARLAND_COLORS.length];
+              return (
+                <span
+                  key={idx}
+                  className="garland-bulb relative z-10 h-2.5 w-2 rounded-full"
+                  style={{
+                    backgroundColor: color.bg,
+                    boxShadow: `0 0 8px ${color.glow}`,
+                    animationDelay: `${(idx % 4) * 0.55}s`,
+                  }}
+                />
+              );
+            })}
+          </div>
 
           <div className="relative p-6 sm:p-10">
             <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
