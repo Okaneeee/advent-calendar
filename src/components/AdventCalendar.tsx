@@ -13,7 +13,7 @@ import {
   Sparkles,
   XCircle,
 } from "lucide-react";
-import { BlueRoseSvg } from "./BlueRoseSvg";
+import adoBlueRose from "@/assets/ado_blue_rose.png";
 import { Navbar, NavbarUser } from "./Navbar";
 
 interface DaySummary {
@@ -49,11 +49,20 @@ function TypeIcon({ type }: { type: DaySummary["type"] }) {
   return <Film className="h-4 w-4 text-indigo-300" />;
 }
 
+function formatParisClock(date: Date = new Date()): string {
+  return new Intl.DateTimeFormat("fr-FR", {
+    timeZone: "Europe/Paris",
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(date);
+}
+
 export function AdventCalendar() {
   const [data, setData] = useState<CalendarPayload | null>(null);
   const [previewMode, setPreviewMode] = useState(false);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [liveTime, setLiveTime] = useState<string>(() => formatParisClock());
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -61,6 +70,14 @@ export function AdventCalendar() {
     if (err) {
       setAuthError(err);
     }
+  }, []);
+
+  useEffect(() => {
+    setLiveTime(formatParisClock());
+    const id = setInterval(() => {
+      setLiveTime(formatParisClock());
+    }, 10000);
+    return () => clearInterval(id);
   }, []);
 
   useEffect(() => {
@@ -111,44 +128,51 @@ export function AdventCalendar() {
             <div className="max-w-2xl">
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-200">
                 <Sparkles className="h-3.5 w-3.5 text-[#f5c451]" />
-                <span>Édition Noël {data?.adventYear ?? ""} • Heure de Paris</span>
+                <span>Édition Noël {data?.adventYear ?? 2026}</span>
               </div>
               <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                Calendrier de l&apos;Avent{" "}
+                Calendrier de l&apos;avent{" "}
                 <span className="bg-gradient-to-r from-sky-300 via-blue-400 to-[#f5c451] bg-clip-text text-transparent">
-                  Ado Dle
+                  Ado
+                </span>{" "}
+                <span className="text-white">-</span>{" "}
+                <span className="bg-gradient-to-r from-sky-300 via-blue-400 to-[#f5c451] bg-clip-text text-transparent">
+                  Bunker
                 </span>
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Chaque jour à <strong className="text-white">01h00</strong> (heure de Paris), une nouvelle case
-                s&apos;ouvre : image dézoomée, extrait audio ou clip vidéo. Trouvez la réponse en un minimum
-                d&apos;indices pour marquer jusqu&apos;à <strong className="text-[#f5c451]">5 points</strong> !
+                Chaque jour à <strong className="text-white">01h00 (Paris)</strong>, une nouvelle case
+                s&apos;ouvre: image zoomée, extrait audio ou extrait vidéo. Trouvez la réponse en un minimum
+                d&apos;essais pour marquer des points ! Les meilleurs auront un cadeau le 25 👀
               </p>
 
               {!data?.user && !loading && (
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   <a
                     href="/api/auth/login"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#5865F2] px-5 py-2.5 text-sm font-bold text-white shadow-[0_0_24px_rgba(88,101,242,0.5)] transition hover:bg-[#4752C4]"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#5865F2] px-5 py-2.5 text-sm font-bold text-white shadow-[0_0_24px_rgba(88,101,242,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-[#4752C4] hover:shadow-[0_0_32px_rgba(88,101,242,0.75)] active:translate-y-0"
                   >
                     Se connecter avec Discord pour jouer
                   </a>
                   <span className="text-xs text-slate-400">
-                    Connexion requise pour sauvegarder vos essais et points.
+                    Connexion requise pour sauvegarder votre score.
                   </span>
                 </div>
               )}
             </div>
 
             <div className="animate-float-slow hidden shrink-0 md:flex md:flex-col md:items-center">
-              <div className="flex h-28 w-28 items-center justify-center rounded-2xl border border-blue-400/30 bg-blue-950/50 shadow-[0_0_35px_rgba(56,189,248,0.28)]">
-                <BlueRoseSvg className="h-20 w-20" />
+              <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl border border-blue-400/30 bg-blue-950/50 p-2 shadow-[0_0_35px_rgba(56,189,248,0.28)]">
+                <img
+                  src={adoBlueRose.src}
+                  alt="Ado Blue Rose"
+                  className="h-full w-full object-contain"
+                  draggable={false}
+                />
               </div>
-              {data?.parisNow && (
-                <span className="mt-2 text-[11px] font-medium text-blue-300/80">
-                  Paris : {data.parisNow}
-                </span>
-              )}
+              <span className="mt-2 text-[11px] font-medium text-blue-300/80">
+                {liveTime}
+              </span>
             </div>
           </div>
 
@@ -178,7 +202,7 @@ export function AdventCalendar() {
         {/* Legend */}
         <div className="mb-5 flex flex-wrap items-center gap-3 text-xs text-slate-300">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/35 bg-blue-500/15 px-3 py-1">
-            <span className="h-2 w-2 rounded-full bg-sky-400" /> Disponible (classé)
+            <span className="h-2 w-2 rounded-full bg-sky-400" /> Disponible (score)
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1">
             <span className="h-2 w-2 rounded-full bg-emerald-400" /> Réussi
@@ -187,7 +211,7 @@ export function AdventCalendar() {
             <span className="h-2 w-2 rounded-full bg-rose-400" /> Raté
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-500/15 px-3 py-1">
-            <span className="h-2 w-2 rounded-full bg-amber-400" /> Rattrapage (0 pt)
+            <span className="h-2 w-2 rounded-full bg-amber-400" /> Terminé
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-600/40 bg-slate-800/40 px-3 py-1">
             <span className="h-2 w-2 rounded-full bg-slate-500" /> Verrouillé
@@ -279,7 +303,7 @@ export function AdventCalendar() {
                     ) : isPractice ? (
                       <div className="flex items-center gap-1 text-[11px] font-semibold text-amber-300">
                         <Clock className="h-3.5 w-3.5" />
-                        <span>Rattrapage (0 pt)</span>
+                        <span>Terminé (0 pt)</span>
                       </div>
                     ) : (
                       <div className="flex items-center justify-between text-xs font-bold text-sky-300">

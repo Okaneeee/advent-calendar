@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { LogOut, Shield, Sparkles } from "lucide-react";
-import { BlueRoseSvg } from "./BlueRoseSvg";
+import adoBlueRose from "@/assets/ado_blue_rose.png";
 
 export interface NavbarUser {
   userId: string;
@@ -38,15 +38,20 @@ export function Navbar({ user, totalScore = 0, completedCount = 0 }: NavbarProps
     <header className="sticky top-0 z-30 border-b border-blue-500/20 bg-[#050918]/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Link href="/" className="group flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-400/30 bg-blue-950/60 shadow-[0_0_20px_rgba(37,99,235,0.35)] transition-transform group-hover:scale-105">
-            <BlueRoseSvg className="h-7 w-7" />
+          <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-blue-400/30 bg-blue-950/60 shadow-[0_0_20px_rgba(37,99,235,0.35)] transition-transform group-hover:scale-105">
+            <img
+              src={adoBlueRose.src}
+              alt="Ado Blue Rose"
+              className="h-8 w-8 object-contain"
+              draggable={false}
+            />
           </div>
           <div>
             <span className="block text-base font-extrabold tracking-tight text-white sm:text-lg">
-              Ado Advent <span className="text-[#f5c451]">Dle</span>
+              Calendrier de l&apos;Avent
             </span>
             <span className="block text-[11px] font-medium text-blue-300/80">
-              1er — 24 Décembre
+              Du 1er au 24 Décembre 2026
             </span>
           </div>
         </Link>
@@ -92,7 +97,7 @@ export function Navbar({ user, totalScore = 0, completedCount = 0 }: NavbarProps
           ) : (
             <a
               href="/api/auth/login"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#5865F2] px-4 py-2 text-xs font-bold text-white shadow-[0_0_20px_rgba(88,101,242,0.45)] transition hover:bg-[#4752C4] sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#5865F2] px-4 py-2 text-xs font-bold text-white shadow-[0_0_20px_rgba(88,101,242,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-[#4752C4] hover:shadow-[0_0_28px_rgba(88,101,242,0.7)] active:translate-y-0 sm:text-sm"
             >
               Connexion Discord
             </a>
