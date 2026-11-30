@@ -13,6 +13,7 @@ import {
   Sparkles,
   XCircle,
 } from "lucide-react";
+import { CustomAudioPlayer, CustomVideoPlayer } from "./CustomMediaPlayers";
 import { Navbar, NavbarUser } from "./Navbar";
 
 interface SongItem {
@@ -246,10 +247,10 @@ export function DayGame({
             )}
 
             {/* Main Card */}
-            <div className="rounded-3xl border border-blue-400/25 bg-[#0b1430]/90 p-5 shadow-[0_0_40px_rgba(37,99,235,0.18)] sm:p-8">
-              <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="rounded-3xl border border-amber-400/20 bg-[#09122b]/95 p-5 shadow-2xl sm:p-8">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-blue-400/15 pb-5">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-sky-300">
                     Case {data.day} •{" "}
                     {data.type === "image"
                       ? "Image"
@@ -257,7 +258,7 @@ export function DayGame({
                       ? "Audio"
                       : "Vidéo"}
                   </span>
-                  <h1 className="mt-1 text-2xl font-extrabold text-white">
+                  <h1 className="mt-2 text-2xl font-extrabold text-white">
                     {data.title}
                   </h1>
                   <p className="mt-1 text-sm text-slate-300">{data.prompt}</p>
@@ -318,7 +319,7 @@ export function DayGame({
               {/* Protected Media Viewer */}
               <div
                 onContextMenu={(e) => e.preventDefault()}
-                className="mt-5 flex min-h-[260px] select-none items-center justify-center overflow-hidden rounded-2xl border border-blue-500/20 bg-[#050918] p-4"
+                className="mt-5 flex min-h-[260px] select-none items-center justify-center overflow-hidden rounded-2xl border border-blue-400/20 bg-[#050918]/90 p-4"
               >
                 {data.type === "image" && (
                   <img
@@ -327,38 +328,24 @@ export function DayGame({
                     alt={`Indice ${viewedStep}`}
                     draggable={false}
                     onContextMenu={(e) => e.preventDefault()}
-                    className="max-h-[420px] w-auto rounded-xl object-contain"
+                    className="max-h-[420px] w-auto rounded-xl border border-amber-400/20 object-contain shadow-lg"
                   />
                 )}
 
                 {data.type === "audio" && (
-                  <div className="flex w-full max-w-md flex-col items-center gap-4 py-6">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-blue-300">
-                      {viewedStep === "reveal"
+                  <CustomAudioPlayer
+                    key={mediaSrc}
+                    src={mediaSrc}
+                    label={
+                      viewedStep === "reveal"
                         ? "Extrait Révélation"
-                        : `Extrait Audio — Indice ${viewedStep}`}
-                    </div>
-                    <audio
-                      key={mediaSrc}
-                      controls
-                      controlsList="nodownload noplaybackrate"
-                      onContextMenu={(e) => e.preventDefault()}
-                      className="w-full"
-                      src={mediaSrc}
-                    />
-                  </div>
+                        : `Extrait Audio — Indice ${viewedStep}`
+                    }
+                  />
                 )}
 
                 {data.type === "video" && (
-                  <video
-                    key={mediaSrc}
-                    controls
-                    controlsList="nodownload noplaybackrate"
-                    disablePictureInPicture
-                    onContextMenu={(e) => e.preventDefault()}
-                    className="max-h-[420px] w-full rounded-xl"
-                    src={mediaSrc}
-                  />
+                  <CustomVideoPlayer key={mediaSrc} src={mediaSrc} />
                 )}
               </div>
 
@@ -431,7 +418,7 @@ export function DayGame({
                         }}
                         placeholder={
                           data.answerMode === "autocomplete"
-                            ? "Rechercher une chanson d'Ado (japonais, romaji, anglais)..."
+                            ? "Rechercher une chanson d'Ado..."
                             : "Saisissez votre réponse..."
                         }
                         className="w-full rounded-xl border border-blue-500/35 bg-[#050918] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"

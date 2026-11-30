@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --bg-midnight: #050918;
+  --bg-midnight: #060b1c;
   --bg-card: #0b1430;
   --blue-electric: #2563eb;
   --blue-glow: #38bdf8;
@@ -20,7 +20,7 @@ body {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
   }
 }
 
@@ -29,20 +29,20 @@ body {
     transform: translateY(-10vh) translateX(0px);
     opacity: 0;
   }
-  10% {
-    opacity: 0.75;
+  12% {
+    opacity: 0.7;
   }
-  90% {
-    opacity: 0.75;
+  88% {
+    opacity: 0.7;
   }
   100% {
-    transform: translateY(105vh) translateX(25px);
+    transform: translateY(105vh) translateX(22px);
     opacity: 0;
   }
 }
 
 .animate-float-slow {
-  animation: floatSlow 5s ease-in-out infinite;
+  animation: floatSlow 5.5s ease-in-out infinite;
 }
 
 .snowflake {
@@ -51,8 +51,28 @@ body {
   pointer-events: none;
   z-index: 1;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(224, 242, 254, 0.9) 0%, rgba(56, 189, 248, 0.15) 70%, transparent 100%);
+  background: radial-gradient(circle, rgba(241, 245, 249, 0.9) 0%, rgba(186, 230, 253, 0.22) 70%, transparent 100%);
   animation-name: snowFall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
+}
+
+/* Festive Advent door subtle inner border */
+.advent-door {
+  box-shadow: inset 0 0 0 1px rgba(245, 196, 81, 0.12), 0 8px 24px -8px rgba(2, 6, 23, 0.7);
+}
+
+/* Subtle Christmas garland top stripe */
+.christmas-garland {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(22, 101, 52, 0.75) 0px,
+    rgba(22, 101, 52, 0.75) 18px,
+    rgba(185, 28, 28, 0.75) 18px,
+    rgba(185, 28, 28, 0.75) 28px,
+    rgba(245, 196, 81, 0.85) 28px,
+    rgba(245, 196, 81, 0.85) 36px,
+    rgba(29, 78, 216, 0.75) 36px,
+    rgba(29, 78, 216, 0.75) 54px
+  );
 }
