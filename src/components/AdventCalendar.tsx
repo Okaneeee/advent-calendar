@@ -208,7 +208,7 @@ export function AdventCalendar() {
             <span className="h-2 w-2 rounded-full bg-emerald-400" /> Réussi
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/35 bg-rose-500/15 px-3 py-1">
-            <span className="h-2 w-2 rounded-full bg-rose-400" /> Raté
+            <span className="h-2 w-2 rounded-full bg-rose-400" /> Échoué
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-500/15 px-3 py-1">
             <span className="h-2 w-2 rounded-full bg-amber-400" /> Terminé
@@ -288,7 +288,7 @@ export function AdventCalendar() {
                     ) : isLost ? (
                       <div className="flex items-center justify-between text-xs font-bold text-rose-300">
                         <span className="inline-flex items-center gap-1">
-                          <XCircle className="h-4 w-4" /> Raté
+                          <XCircle className="h-4 w-4" /> Échoué
                         </span>
                         <span>0 pt</span>
                       </div>
