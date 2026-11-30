@@ -1,10 +1,10 @@
 import crypto from "node:crypto";
-import { NextResponse } from "next/server";
-import { OAUTH_STATE_COOKIE } from "@/lib/auth";
+import { NextRequest, NextResponse } from "next/server";
+import { OAUTH_STATE_COOKIE, getAppUrl } from "@/lib/auth";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   const clientId = process.env.DISCORD_CLIENT_ID;
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const appUrl = getAppUrl(request);
 
   if (!clientId || clientId === "your_discord_client_id") {
     return NextResponse.json(
@@ -14,7 +14,7 @@ export async function GET() {
   }
 
   const state = crypto.randomBytes(24).toString("hex");
-  const redirectUri = `${appUrl.replace(/\/$/, "")}/api/auth/callback`;
+  const redirectUri = `${appUrl}/api/auth/callback`;
 
   const params = new URLSearchParams({
     client_id: clientId,
@@ -31,7 +31,7 @@ export async function GET() {
   response.cookies.set(OAUTH_STATE_COOKIE, state, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: appUrl.startsWith("https://"),
     maxAge: 60 * 10,
     path: "/",
   });

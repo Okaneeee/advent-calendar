@@ -1,5 +1,6 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import type { NextRequest } from "next/server";
 import { prisma } from "./prisma";
 
 export const SESSION_COOKIE_NAME = "ado_advent_session";
@@ -112,6 +113,22 @@ export function getDiscordAvatarUrl(discordId: string, avatar: string | null): s
   }
   const ext = avatar.startsWith("a_") ? "gif" : "png";
   return `https://cdn.discordapp.com/avatars/${discordId}/${avatar}.${ext}?size=128`;
+}
+
+export function getAppUrl(request?: NextRequest): string {
+  // Bracket notation prevents Next.js from inlining NEXT_PUBLIC_* at build time
+  const envUrl = process.env.APP_URL || process.env["NEXT_PUBLIC_APP_URL"];
+  if (envUrl && envUrl !== "http://localhost:3000") {
+    return envUrl.replace(/\/$/, "");
+  }
+  if (request) {
+    const fwdHost = request.headers.get("x-forwarded-host") || request.headers.get("host");
+    const fwdProto = request.headers.get("x-forwarded-proto") || "https";
+    if (fwdHost && !fwdHost.includes("localhost")) {
+      return `${fwdProto.split(",")[0].trim()}://${fwdHost.split(",")[0].trim()}`;
+    }
+  }
+  return (envUrl || "http://localhost:3000").replace(/\/$/, "");
 }
 
 export { OAUTH_STATE_COOKIE };

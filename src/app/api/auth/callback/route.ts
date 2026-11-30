@@ -3,6 +3,7 @@ import {
   OAUTH_STATE_COOKIE,
   SESSION_COOKIE_NAME,
   createSessionToken,
+  getAppUrl,
 } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -19,23 +20,25 @@ export async function GET(request: NextRequest) {
   const state = searchParams.get("state");
   const error = searchParams.get("error");
 
-  const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(
-    /\/$/,
-    ""
-  );
+  const appUrl = getAppUrl(request);
 
   if (error || !code || !state) {
+    console.error("[Discord OAuth] Callback missing code/state or error:", error);
     return NextResponse.redirect(`${appUrl}/?authError=cancelled`);
   }
 
   const savedState = request.cookies.get(OAUTH_STATE_COOKIE)?.value;
   if (!savedState || savedState !== state) {
+    console.error("[Discord OAuth] Invalid state cookie", {
+      hasSavedState: Boolean(savedState),
+    });
     return NextResponse.redirect(`${appUrl}/?authError=invalid_state`);
   }
 
   const clientId = process.env.DISCORD_CLIENT_ID;
   const clientSecret = process.env.DISCORD_CLIENT_SECRET;
   if (!clientId || !clientSecret) {
+    console.error("[Discord OAuth] Missing DISCORD_CLIENT_ID or DISCORD_CLIENT_SECRET");
     return NextResponse.redirect(`${appUrl}/?authError=server_config`);
   }
 
@@ -55,6 +58,10 @@ export async function GET(request: NextRequest) {
     });
 
     if (!tokenRes.ok) {
+      const errBody = await tokenRes.text().catch(() => "");
+      console.error("[Discord OAuth] Token exchange failed:", tokenRes.status, errBody, {
+        redirectUri,
+      });
       return NextResponse.redirect(`${appUrl}/?authError=token_exchange`);
     }
 
@@ -65,6 +72,7 @@ export async function GET(request: NextRequest) {
     });
 
     if (!userRes.ok) {
+      console.error("[Discord OAuth] User fetch failed:", userRes.status);
       return NextResponse.redirect(`${appUrl}/?authError=user_fetch`);
     }
 
@@ -98,13 +106,14 @@ export async function GET(request: NextRequest) {
     response.cookies.set(SESSION_COOKIE_NAME, sessionToken, {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
+      secure: appUrl.startsWith("https://"),
       maxAge: 60 * 60 * 24 * 30,
       path: "/",
     });
 
     return response;
-  } catch {
+  } catch (err) {
+    console.error("[Discord OAuth] Unexpected callback error:", err);
     return NextResponse.redirect(`${appUrl}/?authError=unexpected`);
   }
 }

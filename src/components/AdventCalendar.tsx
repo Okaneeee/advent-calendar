@@ -53,6 +53,15 @@ export function AdventCalendar() {
   const [data, setData] = useState<CalendarPayload | null>(null);
   const [previewMode, setPreviewMode] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [authError, setAuthError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const err = params.get("authError");
+    if (err) {
+      setAuthError(err);
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -82,6 +91,16 @@ export function AdventCalendar() {
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+        {authError && (
+          <div className="mb-6 rounded-2xl border border-rose-500/40 bg-rose-950/40 px-4 py-3 text-sm text-rose-200">
+            <strong>Erreur de connexion Discord ({authError})</strong> : vérifiez que{" "}
+            <code className="rounded bg-rose-900/60 px-1.5 py-0.5">
+              https://advent.owokane.xyz/api/auth/callback
+            </code>{" "}
+            est bien ajouté dans le Discord Developer Portal (OAuth2 → Redirects) et consultez{" "}
+            <code className="rounded bg-rose-900/60 px-1.5 py-0.5">pm2 logs ado-advent</code>.
+          </div>
+        )}
         {/* Hero Banner */}
         <section className="relative mb-8 overflow-hidden rounded-3xl border border-blue-400/25 bg-gradient-to-br from-[#0b173d]/95 via-[#071029]/95 to-[#050918]/95 p-6 shadow-[0_0_50px_rgba(37,99,235,0.2)] sm:p-10">
           {/* Emplacement optionnel pour votre bannière fanart : /public/assets/hero-banner.png */}
