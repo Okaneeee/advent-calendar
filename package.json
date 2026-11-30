@@ -11,7 +11,8 @@
     "prepare-media": "tsx scripts/prepare-media.ts",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "deploy": "npx prisma generate && npx prisma db push && npm run build && pm2 restart ado-advent"
   },
   "dependencies": {
     "@prisma/client": "^6.5.0",
