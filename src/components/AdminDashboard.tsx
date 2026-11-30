@@ -40,12 +40,22 @@ interface DayEntry {
   discordId: string;
   username: string;
   globalName: string | null;
+  avatar: string | null;
   currentStep: number;
   status: string;
   score: number;
   isPractice: boolean;
   solvedAt: string | null;
   attempts: AttemptEntry[];
+}
+
+function getAvatarSrc(discordId: string, avatar: string | null): string {
+  if (!avatar) {
+    const idx = Number(BigInt(discordId) >> BigInt(22)) % 6;
+    return `https://cdn.discordapp.com/embed/avatars/${idx}.png`;
+  }
+  const ext = avatar.startsWith("a_") ? "gif" : "png";
+  return `https://cdn.discordapp.com/avatars/${discordId}/${avatar}.${ext}?size=128`;
 }
 
 interface DayGroup {
@@ -198,10 +208,19 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                     <tr key={row.userId} className="hover:bg-blue-950/30">
                       <td className="py-3 pr-4 font-bold text-[#f5c451]">#{idx + 1}</td>
                       <td className="py-3 pr-4 font-semibold text-white">
-                        {row.globalName || row.username}{" "}
-                        <span className="text-xs font-normal text-slate-400">
-                          (@{row.username})
-                        </span>
+                        <div className="flex items-center gap-2.5">
+                          <img
+                            src={getAvatarSrc(row.discordId, row.avatar)}
+                            alt={row.username}
+                            className="h-7 w-7 shrink-0 rounded-full border border-blue-400/40 object-cover"
+                          />
+                          <div>
+                            <span>{row.globalName || row.username}</span>{" "}
+                            <span className="text-xs font-normal text-slate-400">
+                              (@{row.username})
+                            </span>
+                          </div>
+                        </div>
                       </td>
                       <td className="py-3 pr-4 font-mono text-xs text-slate-400">
                         {row.discordId}
@@ -290,6 +309,11 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2.5">
+                      <img
+                        src={getAvatarSrc(e.discordId, e.avatar)}
+                        alt={e.username}
+                        className="h-7 w-7 shrink-0 rounded-full border border-blue-400/40 object-cover"
+                      />
                       <span className="font-bold text-white">
                         {e.globalName || e.username}
                       </span>

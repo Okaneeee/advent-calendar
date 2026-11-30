@@ -75,6 +75,7 @@ export async function GET() {
           discordId: u.discordId,
           username: u.username,
           globalName: u.globalName,
+          avatar: u.avatar,
           currentStep: p.currentStep,
           status: p.status,
           score: p.score,
