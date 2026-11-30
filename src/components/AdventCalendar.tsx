@@ -151,7 +151,7 @@ export function AdventCalendar() {
                   <span>Édition Noël {data?.adventYear ?? 2026}</span>
                 </div>
                 <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                  Calendrier de l&apos;avent{" "}
+                  Calendrier de l&apos;Avent{" "}
                   <span className="bg-gradient-to-r from-sky-300 via-blue-400 to-[#f5c451] bg-clip-text text-transparent">
                     Ado
                   </span>{" "}

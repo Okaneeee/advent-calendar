@@ -3,7 +3,7 @@ import "./globals.css";
 import { Snowfall } from "@/components/Snowfall";
 
 export const metadata: Metadata = {
-  title: "Calendrier de l'avent - Bunker Français",
+  title: "Calendrier de l'Avent - Bunker Français",
   description:
     "Calendrier de l'Avent Ado pour le Bunker Français ! Du 1er au 24 décembre 2026.",
 };
