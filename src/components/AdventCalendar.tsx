@@ -135,10 +135,6 @@ export function AdventCalendar() {
                 <span className="bg-gradient-to-r from-sky-300 via-blue-400 to-[#f5c451] bg-clip-text text-transparent">
                   Ado
                 </span>{" "}
-                <span className="text-white">-</span>{" "}
-                <span className="bg-gradient-to-r from-sky-300 via-blue-400 to-[#f5c451] bg-clip-text text-transparent">
-                  Bunker
-                </span>
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
                 Chaque jour à <strong className="text-white">01h00 (Paris)</strong>, une nouvelle case
