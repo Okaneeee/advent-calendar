@@ -19,7 +19,7 @@
 /prisma/*.db-shm
 
 # Raw & Processed Media (NEVER commit copyrighted or spoiler media!)
-/raw-media/*
+# /raw-media/*
 !/raw-media/.gitkeep
 /storage/media/*
 !/storage/media/.gitkeep
