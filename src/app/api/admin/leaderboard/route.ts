@@ -14,6 +14,9 @@ export async function GET() {
       progress: {
         orderBy: { day: "asc" },
       },
+      attempts: {
+        orderBy: [{ day: "asc" }, { step: "asc" }],
+      },
     },
   });
 
@@ -57,7 +60,18 @@ export async function GET() {
       .map((u) => {
         const p = u.progress.find((item) => item.day === dc.day);
         if (!p) return null;
+        const userAttempts = u.attempts
+          .filter((a) => a.day === dc.day)
+          .map((a) => ({
+            step: a.step,
+            guess: a.guess,
+            isSkip: a.isSkip,
+            isCorrect: a.isCorrect,
+            createdAt: a.createdAt.toISOString(),
+          }));
+
         return {
+          userId: u.id,
           discordId: u.discordId,
           username: u.username,
           globalName: u.globalName,
@@ -66,6 +80,7 @@ export async function GET() {
           score: p.score,
           isPractice: p.isPractice,
           solvedAt: p.solvedAt ? p.solvedAt.toISOString() : null,
+          attempts: userAttempts,
         };
       })
       .filter((e): e is NonNullable<typeof e> => e !== null)
@@ -75,6 +90,7 @@ export async function GET() {
       day: dc.day,
       title: dc.title,
       type: dc.type,
+      answerMode: dc.answerMode,
       entries,
     };
   });
