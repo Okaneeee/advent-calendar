@@ -25,6 +25,31 @@ function runFfmpeg(args: string[]) {
   });
 }
 
+function getVideoDimensions(sourcePath: string): { width: number; height: number } {
+  const out = execFileSync(
+    "ffprobe",
+    [
+      "-v",
+      "error",
+      "-select_streams",
+      "v:0",
+      "-show_entries",
+      "stream=width,height",
+      "-of",
+      "csv=p=0:s=x",
+      sourcePath,
+    ],
+    { encoding: "utf-8" }
+  ).trim();
+  const [wStr, hStr] = out.split("x");
+  const width = Number(wStr);
+  const height = Number(hStr);
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    throw new Error(`Impossible de lire les dimensions vidéo de ${sourcePath}`);
+  }
+  return { width, height };
+}
+
 async function generateSampleRawMedia() {
   console.log("Génération des 3 médias d'exemple dans /raw-media/...");
 
@@ -207,9 +232,29 @@ function processVideoDay(dayConfig: DayConfig, sourcePath: string, outDir: strin
   const startTime = dayConfig.media.startTime ?? 0;
   const durations = dayConfig.media.durations ?? [0.5, 1, 2, 5, 10];
   const revealDuration = dayConfig.media.revealDuration ?? 20;
+  const focusX = dayConfig.media.focusX ?? 0.5;
+  const focusY = dayConfig.media.focusY ?? 0.5;
+  const zoomLevels = dayConfig.media.zoomLevels ?? [0.16, 0.28, 0.45, 0.68, 0.88];
+
+  const { width, height } = getVideoDimensions(sourcePath);
 
   for (let i = 0; i < 5; i++) {
     const dur = durations[i] ?? 10;
+    const zoom = Math.min(1, Math.max(0.05, zoomLevels[i] ?? 0.5));
+
+    // Keep crop dimensions even for libx264 / yuv420p compatibility
+    const cropW = Math.max(32, Math.floor((width * zoom) / 2) * 2);
+    const cropH = Math.max(32, Math.floor((height * zoom) / 2) * 2);
+
+    const centerX = Math.round(width * focusX);
+    const centerY = Math.round(height * focusY);
+    const left = Math.max(0, Math.min(width - cropW, centerX - Math.floor(cropW / 2)));
+    const top = Math.max(0, Math.min(height - cropH, centerY - Math.floor(cropH / 2)));
+
+    // Scale uniformly to 800px width (even height) so resolution doesn't leak zoom level
+    const outW = 800;
+    const outH = Math.max(32, Math.floor(((outW * cropH) / cropW) / 2) * 2);
+
     const outFile = path.join(outDir, `step-${i + 1}.${ext}`);
     runFfmpeg([
       "-ss",
@@ -218,6 +263,8 @@ function processVideoDay(dayConfig: DayConfig, sourcePath: string, outDir: strin
       String(dur),
       "-i",
       sourcePath,
+      "-vf",
+      `crop=${cropW}:${cropH}:${left}:${top},scale=${outW}:${outH}`,
       "-map_metadata",
       "-1",
       "-c:v",
