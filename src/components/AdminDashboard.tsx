@@ -22,6 +22,7 @@ interface GlobalRow {
   username: string;
   globalName: string | null;
   avatar: string | null;
+  isAdmin: boolean;
   totalScore: number;
   completedDays: number;
   wonDays: number;
@@ -42,6 +43,7 @@ interface DayEntry {
   username: string;
   globalName: string | null;
   avatar: string | null;
+  isAdmin: boolean;
   currentStep: number;
   status: string;
   score: number;
@@ -261,8 +263,16 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                             alt={row.username}
                             className="h-7 w-7 shrink-0 rounded-full border border-blue-400/40 object-cover"
                           />
-                          <div>
-                            <span>{row.globalName || row.username}</span>{" "}
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span>{row.globalName || row.username}</span>
+                            {row.isAdmin && (
+                              <span
+                                title="Administrateur"
+                                className="inline-flex items-center rounded-md border border-amber-400/40 bg-amber-500/15 p-0.5 text-[#f5c451]"
+                              >
+                                <Shield className="h-3.5 w-3.5" />
+                              </span>
+                            )}
                             <span className="text-xs font-normal text-slate-400">
                               (@{row.username})
                             </span>
@@ -380,6 +390,14 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                       <span className="font-bold text-white">
                         {e.globalName || e.username}
                       </span>
+                      {e.isAdmin && (
+                        <span
+                          title="Administrateur"
+                          className="inline-flex items-center rounded-md border border-amber-400/40 bg-amber-500/15 p-0.5 text-[#f5c451]"
+                        >
+                          <Shield className="h-3.5 w-3.5" />
+                        </span>
+                      )}
                       <span className="font-mono text-xs text-slate-400">
                         ({e.discordId})
                       </span>

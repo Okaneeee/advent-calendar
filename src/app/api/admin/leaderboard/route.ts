@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, isAdminDiscordId } from "@/lib/auth";
 import { loadDaysConfig } from "@/lib/config";
 import { prisma } from "@/lib/prisma";
 
@@ -39,6 +39,7 @@ export async function GET() {
         username: u.username,
         globalName: u.globalName,
         avatar: u.avatar,
+        isAdmin: isAdminDiscordId(u.discordId),
         totalScore,
         completedDays,
         wonDays,
@@ -76,6 +77,7 @@ export async function GET() {
           username: u.username,
           globalName: u.globalName,
           avatar: u.avatar,
+          isAdmin: isAdminDiscordId(u.discordId),
           currentStep: p.currentStep,
           status: p.status,
           score: p.score,
