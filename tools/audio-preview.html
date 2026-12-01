@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ado Advent — Prévisualisation Audio (Local)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #060b1c;
+      --card: #0b1430;
+      --border: rgba(96, 165, 250, 0.25);
+      --gold: #f5c451;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: #f1f5f9;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+    h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    .subtitle { color: #94a3b8; font-size: 0.9rem; margin: 0; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .controls { display: grid; gap: 14px; }
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--gold); }
+    input[type="number"], input[type="file"] {
+      background: #050918;
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+    .dur-inputs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 700px) {
+      .dur-inputs { grid-template-columns: repeat(3, 1fr); }
+    }
+    .dur-inputs input { width: 100%; text-align: center; }
+    .dur-col span {
+      display: block;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+    pre {
+      background: #040815;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      color: #fde68a;
+      margin: 0;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    button:hover { background: #1d4ed8; }
+    button.secondary {
+      background: rgba(245, 196, 81, 0.15);
+      border: 1px solid rgba(245, 196, 81, 0.4);
+      color: #fde68a;
+    }
+    button.secondary:hover { background: rgba(245, 196, 81, 0.25); }
+    button.stop {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+    .play-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .status {
+      font-size: 0.85rem;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <h1>Prévisualisation Audio (Outil local)</h1>
+      <p class="subtitle">
+        Chargez un fichier audio brut, choisissez <code>startTime</code> et les 5 durées, et écoutez chaque extrait exactement comme <code>npm run prepare-media</code> le découpera.
+      </p>
+    </div>
+
+    <div class="panel controls">
+      <div>
+        <input type="file" id="fileInput" accept="audio/*" />
+        <p class="subtitle" id="infoText" style="margin-top: 8px;">Aucun fichier audio chargé.</p>
+      </div>
+
+      <audio id="audioEl" controls style="width: 100%; margin-top: 4px;"></audio>
+
+      <div>
+        <label>
+          <span>Point de départ (<code>startTime</code> en secondes)</span>
+          <span id="startLabel">0.0 s</span>
+        </label>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <input type="range" id="startRange" min="0" max="60" step="0.1" value="0" />
+          <input type="number" id="startNum" min="0" step="0.1" value="0" style="width: 90px;" />
+          <button type="button" class="secondary" id="useCurrentBtn" style="white-space: nowrap;">
+            Utiliser position lecteur
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <label><span>Durées (secondes) : Indices 1 → 5 + Révélation</span></label>
+        <div class="dur-inputs">
+          <div class="dur-col"><span>Indice 1</span><input type="number" id="d1" min="0.1" step="0.1" value="0.5" /></div>
+          <div class="dur-col"><span>Indice 2</span><input type="number" id="d2" min="0.1" step="0.1" value="1" /></div>
+          <div class="dur-col"><span>Indice 3</span><input type="number" id="d3" min="0.1" step="0.1" value="2" /></div>
+          <div class="dur-col"><span>Indice 4</span><input type="number" id="d4" min="0.1" step="0.1" value="5" /></div>
+          <div class="dur-col"><span>Indice 5</span><input type="number" id="d5" min="0.1" step="0.1" value="10" /></div>
+          <div class="dur-col"><span>Révélation</span><input type="number" id="dRev" min="1" step="0.5" value="20" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel controls">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <h2 style="margin: 0; font-size: 1.05rem;">Tester les extraits</h2>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="status" id="playStatus">Prêt</span>
+          <button type="button" class="stop" id="stopBtn">Stop</button>
+        </div>
+      </div>
+      <div class="play-grid">
+        <button type="button" data-idx="0">▶ Indice 1</button>
+        <button type="button" data-idx="1">▶ Indice 2</button>
+        <button type="button" data-idx="2">▶ Indice 3</button>
+        <button type="button" data-idx="3">▶ Indice 4</button>
+        <button type="button" data-idx="4">▶ Indice 5</button>
+        <button type="button" class="secondary" data-idx="reveal">▶ Révélation</button>
+      </div>
+    </div>
+
+    <div class="panel controls">
+      <label><span>Extrait JSON pour <code>config/days.json</code></span></label>
+      <pre id="jsonOut"></pre>
+      <button type="button" id="copyBtn">Copier la config JSON</button>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const audioEl = document.getElementById("audioEl");
+    const infoText = document.getElementById("infoText");
+    const startRange = document.getElementById("startRange");
+    const startNum = document.getElementById("startNum");
+    const startLabel = document.getElementById("startLabel");
+    const useCurrentBtn = document.getElementById("useCurrentBtn");
+    const durInputs = ["d1", "d2", "d3", "d4", "d5"].map((id) => document.getElementById(id));
+    const dRevInput = document.getElementById("dRev");
+    const playStatus = document.getElementById("playStatus");
+    const stopBtn = document.getElementById("stopBtn");
+    const jsonOut = document.getElementById("jsonOut");
+    const copyBtn = document.getElementById("copyBtn");
+
+    let stopTimer = null;
+
+    function getParams() {
+      const startTime = Math.max(0, parseFloat(startNum.value) || 0);
+      const durations = durInputs.map((inp) => Math.max(0.1, parseFloat(inp.value) || 1));
+      const revealDuration = Math.max(1, parseFloat(dRevInput.value) || 20);
+      return { startTime, durations, revealDuration };
+    }
+
+    function updateJson() {
+      const { startTime, durations, revealDuration } = getParams();
+      startLabel.textContent = `${startTime.toFixed(1)} s`;
+      jsonOut.textContent = JSON.stringify(
+        {
+          startTime: Number(startTime.toFixed(2)),
+          durations: durations.map((d) => Number(d.toFixed(2))),
+          revealDuration: Number(revealDuration.toFixed(2)),
+        },
+        null,
+        2
+      );
+    }
+
+    function stopClip() {
+      if (stopTimer) {
+        clearTimeout(stopTimer);
+        stopTimer = null;
+      }
+      audioEl.pause();
+      playStatus.textContent = "Prêt";
+    }
+
+    function playClip(idx) {
+      if (!audioEl.src) return;
+      stopClip();
+      const { startTime, durations, revealDuration } = getParams();
+      const dur = idx === "reveal" ? revealDuration : durations[idx];
+      const label = idx === "reveal" ? "Révélation" : `Indice ${idx + 1}`;
+
+      audioEl.currentTime = startTime;
+      audioEl.play();
+      playStatus.textContent = `Lecture ${label} (${dur}s depuis ${startTime.toFixed(1)}s)...`;
+
+      stopTimer = setTimeout(() => {
+        audioEl.pause();
+        playStatus.textContent = `Terminé (${label})`;
+      }, dur * 1000);
+    }
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      audioEl.src = URL.createObjectURL(file);
+      audioEl.onloadedmetadata = () => {
+        const dur = audioEl.duration || 60;
+        startRange.max = Math.max(1, dur).toFixed(1);
+        infoText.textContent = `Fichier : ${file.name} • Durée totale : ${dur.toFixed(2)} s`;
+      };
+    });
+
+    startRange.addEventListener("input", () => {
+      startNum.value = startRange.value;
+      updateJson();
+    });
+
+    startNum.addEventListener("input", () => {
+      startRange.value = startNum.value;
+      updateJson();
+    });
+
+    useCurrentBtn.addEventListener("click", () => {
+      const t = audioEl.currentTime || 0;
+      startNum.value = t.toFixed(1);
+      startRange.value = t.toFixed(1);
+      updateJson();
+    });
+
+    [...durInputs, dRevInput].forEach((el) => el.addEventListener("input", updateJson));
+
+    document.querySelectorAll("button[data-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-idx");
+        playClip(val === "reveal" ? "reveal" : Number(val));
+      });
+    });
+
+    stopBtn.addEventListener("click", stopClip);
+
+    copyBtn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(jsonOut.textContent);
+      copyBtn.textContent = "Copié !";
+      setTimeout(() => (copyBtn.textContent = "Copier la config JSON"), 1500);
+    });
+
+    updateJson();
+  </script>
+</body>
+</html>
