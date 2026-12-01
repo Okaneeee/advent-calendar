@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ado Advent — Prévisualisation Vidéo (Zoom + Durée)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #060b1c;
+      --card: #0b1430;
+      --border: rgba(96, 165, 250, 0.25);
+      --gold: #f5c451;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: #f1f5f9;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+    h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    .subtitle { color: #94a3b8; font-size: 0.9rem; margin: 0; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 950px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .source-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      cursor: crosshair;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 196, 81, 0.3);
+      background: #030712;
+    }
+    #sourceCanvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .controls { display: grid; gap: 14px; }
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--gold); }
+    input[type="number"], input[type="file"] {
+      background: #050918;
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+    .row-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .row-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    .row-5 input, .row-6 input { width: 100%; text-align: center; }
+    .col-label span {
+      display: block;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+    pre {
+      background: #040815;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      color: #fde68a;
+      margin: 0;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    button:hover { background: #1d4ed8; }
+    button.secondary {
+      background: rgba(245, 196, 81, 0.15);
+      border: 1px solid rgba(245, 196, 81, 0.4);
+      color: #fde68a;
+    }
+    button.stop {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .step-card {
+      background: #050918;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      display: grid;
+      gap: 8px;
+    }
+    .step-card span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .step-card canvas {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #02050f;
+      border-radius: 8px;
+    }
+    .status { font-size: 0.85rem; color: #38bdf8; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <h1>Prévisualisation Vidéo : Zoom + Durée (Outil local)</h1>
+      <p class="subtitle">
+        Chargez une vidéo brute, choisissez <code>startTime</code>, cliquez sur la frame pour placer <code>focusX</code> / <code>focusY</code>, et testez en direct les 5 extraits zoomés + la révélation.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <input type="file" id="fileInput" accept="video/*" />
+          <span class="subtitle" id="dimInfo">Aucune vidéo chargée.</span>
+        </div>
+        <div class="source-wrap">
+          <canvas id="sourceCanvas" width="640" height="360"></canvas>
+        </div>
+        <video id="videoEl" playsinline style="display: none;"></video>
+      </div>
+
+      <div class="panel controls">
+        <div>
+          <label><span>Point de départ (<code>startTime</code> en secondes)</span><span id="startVal">0.0 s</span></label>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <input type="range" id="startRange" min="0" max="60" step="0.1" value="0" />
+            <input type="number" id="startNum" min="0" step="0.1" value="0" style="width: 90px;" />
+          </div>
+        </div>
+
+        <div>
+          <label><span>focusX</span><span id="fxVal">0.50</span></label>
+          <input type="range" id="focusX" min="0" max="1" step="0.01" value="0.5" />
+        </div>
+
+        <div>
+          <label><span>focusY</span><span id="fyVal">0.50</span></label>
+          <input type="range" id="focusY" min="0" max="1" step="0.01" value="0.5" />
+        </div>
+
+        <div>
+          <label><span>Niveaux de zoom (Indices 1 → 5)</span></label>
+          <div class="row-5">
+            <input type="number" id="z1" min="0.05" max="1" step="0.01" value="0.16" />
+            <input type="number" id="z2" min="0.05" max="1" step="0.01" value="0.28" />
+            <input type="number" id="z3" min="0.05" max="1" step="0.01" value="0.45" />
+            <input type="number" id="z4" min="0.05" max="1" step="0.01" value="0.68" />
+            <input type="number" id="z5" min="0.05" max="1" step="0.01" value="0.88" />
+          </div>
+        </div>
+
+        <div>
+          <label><span>Durées (secondes) : Indices 1 → 5 + Révélation</span></label>
+          <div class="row-6">
+            <div class="col-label"><span>Ind. 1</span><input type="number" id="d1" min="0.1" step="0.1" value="0.5" /></div>
+            <div class="col-label"><span>Ind. 2</span><input type="number" id="d2" min="0.1" step="0.1" value="1" /></div>
+            <div class="col-label"><span>Ind. 3</span><input type="number" id="d3" min="0.1" step="0.1" value="2" /></div>
+            <div class="col-label"><span>Ind. 4</span><input type="number" id="d4" min="0.1" step="0.1" value="5" /></div>
+            <div class="col-label"><span>Ind. 5</span><input type="number" id="d5" min="0.1" step="0.1" value="10" /></div>
+            <div class="col-label"><span>Rév.</span><input type="number" id="dRev" min="1" step="0.5" value="20" /></div>
+          </div>
+        </div>
+
+        <div>
+          <label><span>Extrait JSON pour <code>config/days.json</code></span></label>
+          <pre id="jsonOut"></pre>
+        </div>
+
+        <button type="button" id="copyBtn">Copier la config JSON</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+        <h2 style="margin: 0; font-size: 1.05rem;">Aperçu des 5 indices + Révélation</h2>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="status" id="playStatus">Prêt</span>
+          <button type="button" class="stop" id="stopBtn">Stop</button>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card"><span>Indice 1</span><canvas id="c0"></canvas><button type="button" data-idx="0">▶ Lire Indice 1</button></div>
+        <div class="step-card"><span>Indice 2</span><canvas id="c1"></canvas><button type="button" data-idx="1">▶ Lire Indice 2</button></div>
+        <div class="step-card"><span>Indice 3</span><canvas id="c2"></canvas><button type="button" data-idx="2">▶ Lire Indice 3</button></div>
+        <div class="step-card"><span>Indice 4</span><canvas id="c3"></canvas><button type="button" data-idx="3">▶ Lire Indice 4</button></div>
+        <div class="step-card"><span>Indice 5</span><canvas id="c4"></canvas><button type="button" data-idx="4">▶ Lire Indice 5</button></div>
+        <div class="step-card"><span>Révélation</span><canvas id="cRev"></canvas><button type="button" class="secondary" data-idx="reveal">▶ Lire Révélation</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const videoEl = document.getElementById("videoEl");
+    const sourceCanvas = document.getElementById("sourceCanvas");
+    const sourceCtx = sourceCanvas.getContext("2d");
+    const dimInfo = document.getElementById("dimInfo");
+    const startRange = document.getElementById("startRange");
+    const startNum = document.getElementById("startNum");
+    const startVal = document.getElementById("startVal");
+    const focusXInput = document.getElementById("focusX");
+    const focusYInput = document.getElementById("focusY");
+    const fxVal = document.getElementById("fxVal");
+    const fyVal = document.getElementById("fyVal");
+    const zoomInputs = ["z1", "z2", "z3", "z4", "z5"].map((id) => document.getElementById(id));
+    const durInputs = ["d1", "d2", "d3", "d4", "d5"].map((id) => document.getElementById(id));
+    const dRevInput = document.getElementById("dRev");
+    const stepCanvases = ["c0", "c1", "c2", "c3", "c4"].map((id) => document.getElementById(id));
+    const revCanvas = document.getElementById("cRev");
+    const playStatus = document.getElementById("playStatus");
+    const stopBtn = document.getElementById("stopBtn");
+    const jsonOut = document.getElementById("jsonOut");
+    const copyBtn = document.getElementById("copyBtn");
+
+    let activePreview = null; // { idx, endTime, rafId }
+    let hasVideo = false;
+
+    function getParams() {
+      const startTime = Math.max(0, parseFloat(startNum.value) || 0);
+      const focusX = parseFloat(focusXInput.value) || 0.5;
+      const focusY = parseFloat(focusYInput.value) || 0.5;
+      const zoomLevels = zoomInputs.map((i) => Math.min(1, Math.max(0.05, parseFloat(i.value) || 0.5)));
+      const durations = durInputs.map((i) => Math.max(0.1, parseFloat(i.value) || 1));
+      const revealDuration = Math.max(1, parseFloat(dRevInput.value) || 20);
+      return { startTime, focusX, focusY, zoomLevels, durations, revealDuration };
+    }
+
+    function updateJson() {
+      const { startTime, focusX, focusY, zoomLevels, durations, revealDuration } = getParams();
+      startVal.textContent = `${startTime.toFixed(1)} s`;
+      fxVal.textContent = focusX.toFixed(2);
+      fyVal.textContent = focusY.toFixed(2);
+      jsonOut.textContent = JSON.stringify(
+        {
+          startTime: Number(startTime.toFixed(2)),
+          durations: durations.map((d) => Number(d.toFixed(2))),
+          revealDuration: Number(revealDuration.toFixed(2)),
+          focusX: Number(focusX.toFixed(2)),
+          focusY: Number(focusY.toFixed(2)),
+          zoomLevels: zoomLevels.map((z) => Number(z.toFixed(2))),
+        },
+        null,
+        2
+      );
+    }
+
+    function computeCrop(width, height, focusX, focusY, zoom) {
+      const cropW = Math.max(32, Math.floor((width * zoom) / 2) * 2);
+      const cropH = Math.max(32, Math.floor((height * zoom) / 2) * 2);
+      const centerX = Math.round(width * focusX);
+      const centerY = Math.round(height * focusY);
+      const left = Math.max(0, Math.min(width - cropW, centerX - Math.floor(cropW / 2)));
+      const top = Math.max(0, Math.min(height - cropH, centerY - Math.floor(cropH / 2)));
+      return { left, top, cropW, cropH };
+    }
+
+    function drawStaticFrames() {
+      updateJson();
+      if (!hasVideo) return;
+
+      const { focusX, focusY, zoomLevels } = getParams();
+      const w = videoEl.videoWidth;
+      const h = videoEl.videoHeight;
+
+      sourceCanvas.width = w;
+      sourceCanvas.height = h;
+      sourceCtx.clearRect(0, 0, w, h);
+      sourceCtx.drawImage(videoEl, 0, 0, w, h);
+
+      const colors = ["#ef4444", "#f97316", "#f5c451", "#38bdf8", "#34d399"];
+      zoomLevels.forEach((zoom, idx) => {
+        const { left, top, cropW, cropH } = computeCrop(w, h, focusX, focusY, zoom);
+        sourceCtx.strokeStyle = colors[idx];
+        sourceCtx.lineWidth = Math.max(2, Math.round(Math.max(w, h) / 250));
+        sourceCtx.strokeRect(left, top, cropW, cropH);
+
+        const c = stepCanvases[idx];
+        const ctx = c.getContext("2d");
+        c.width = 400;
+        c.height = Math.round((400 * cropH) / cropW);
+        ctx.drawImage(videoEl, left, top, cropW, cropH, 0, 0, c.width, c.height);
+      });
+
+      revCanvas.width = 400;
+      revCanvas.height = Math.round((400 * h) / w);
+      revCanvas.getContext("2d").drawImage(videoEl, 0, 0, w, h, 0, 0, revCanvas.width, revCanvas.height);
+
+      const cx = Math.round(w * focusX);
+      const cy = Math.round(h * focusY);
+      const r = Math.max(6, Math.round(Math.max(w, h) / 80));
+      sourceCtx.fillStyle = "#f5c451";
+      sourceCtx.beginPath();
+      sourceCtx.arc(cx, cy, r, 0, Math.PI * 2);
+      sourceCtx.fill();
+    }
+
+    function stopClip() {
+      if (activePreview?.rafId) {
+        cancelAnimationFrame(activePreview.rafId);
+      }
+      activePreview = null;
+      videoEl.pause();
+      playStatus.textContent = "Prêt";
+    }
+
+    function playClip(idx) {
+      if (!hasVideo) return;
+      stopClip();
+
+      const { startTime, focusX, focusY, zoomLevels, durations, revealDuration } = getParams();
+      const dur = idx === "reveal" ? revealDuration : durations[idx];
+      const label = idx === "reveal" ? "Révélation" : `Indice ${idx + 1}`;
+      const w = videoEl.videoWidth;
+      const h = videoEl.videoHeight;
+
+      videoEl.currentTime = startTime;
+      videoEl.onseeked = () => {
+        videoEl.onseeked = null;
+        videoEl.play();
+        const endAt = startTime + dur;
+        playStatus.textContent = `Lecture ${label} (${dur}s)...`;
+
+        const tick = () => {
+          if (videoEl.currentTime >= endAt || videoEl.paused || videoEl.ended) {
+            videoEl.pause();
+            playStatus.textContent = `Terminé (${label})`;
+            activePreview = null;
+            return;
+          }
+          if (idx === "reveal") {
+            revCanvas.getContext("2d").drawImage(videoEl, 0, 0, w, h, 0, 0, revCanvas.width, revCanvas.height);
+          } else {
+            const { left, top, cropW, cropH } = computeCrop(w, h, focusX, focusY, zoomLevels[idx]);
+            const c = stepCanvases[idx];
+            c.getContext("2d").drawImage(videoEl, left, top, cropW, cropH, 0, 0, c.width, c.height);
+          }
+          activePreview.rafId = requestAnimationFrame(tick);
+        };
+
+        activePreview = { idx, rafId: requestAnimationFrame(tick) };
+      };
+    }
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      stopClip();
+      videoEl.src = URL.createObjectURL(file);
+      videoEl.onloadedmetadata = () => {
+        hasVideo = true;
+        startRange.max = Math.max(1, videoEl.duration).toFixed(1);
+        dimInfo.textContent = `${videoEl.videoWidth} × ${videoEl.videoHeight} px • ${videoEl.duration.toFixed(1)} s`;
+        videoEl.currentTime = parseFloat(startNum.value) || 0;
+        videoEl.onseeked = () => {
+          videoEl.onseeked = null;
+          drawStaticFrames();
+        };
+      };
+    });
+
+    function seekAndRedraw() {
+      updateJson();
+      if (!hasVideo) return;
+      stopClip();
+      videoEl.currentTime = parseFloat(startNum.value) || 0;
+      videoEl.onseeked = () => {
+        videoEl.onseeked = null;
+        drawStaticFrames();
+      };
+    }
+
+    startRange.addEventListener("input", () => {
+      startNum.value = startRange.value;
+      seekAndRedraw();
+    });
+    startNum.addEventListener("input", () => {
+      startRange.value = startNum.value;
+      seekAndRedraw();
+    });
+
+    sourceCanvas.addEventListener("click", (e) => {
+      if (!hasVideo) return;
+      const rect = sourceCanvas.getBoundingClientRect();
+      focusXInput.value = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)).toFixed(2);
+      focusYInput.value = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height)).toFixed(2);
+      drawStaticFrames();
+    });
+
+    [focusXInput, focusYInput, ...zoomInputs].forEach((el) =>
+      el.addEventListener("input", drawStaticFrames)
+    );
+    [...durInputs, dRevInput].forEach((el) =>
+      el.addEventListener("input", updateJson)
+    );
+
+    document.querySelectorAll("button[data-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-idx");
+        playClip(val === "reveal" ? "reveal" : Number(val));
+      });
+    });
+
+    stopBtn.addEventListener("click", stopClip);
+
+    copyBtn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(jsonOut.textContent);
+      copyBtn.textContent = "Copié !";
+      setTimeout(() => (copyBtn.textContent = "Copier la config JSON"), 1500);
+    });
+
+    updateJson();
+  </script>
+</body>
+</html>
