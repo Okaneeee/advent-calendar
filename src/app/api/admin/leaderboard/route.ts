@@ -80,6 +80,7 @@ export async function GET() {
           status: p.status,
           score: p.score,
           isPractice: p.isPractice,
+          startedAt: p.createdAt.toISOString(),
           solvedAt: p.solvedAt ? p.solvedAt.toISOString() : null,
           attempts: userAttempts,
         };

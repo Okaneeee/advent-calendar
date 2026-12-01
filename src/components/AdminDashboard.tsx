@@ -46,8 +46,18 @@ interface DayEntry {
   status: string;
   score: number;
   isPractice: boolean;
+  startedAt: string;
   solvedAt: string | null;
   attempts: AttemptEntry[];
+}
+
+function formatParisDateTime(iso: string | null): string {
+  if (!iso) return "—";
+  return new Intl.DateTimeFormat("fr-FR", {
+    timeZone: "Europe/Paris",
+    dateStyle: "short",
+    timeStyle: "medium",
+  }).format(new Date(iso));
 }
 
 function getAvatarSrc(discordId: string, avatar: string | null): string {
@@ -389,7 +399,21 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-3 text-xs">
+                      <span className="text-slate-400">
+                        Début :{" "}
+                        <strong className="font-medium text-slate-200">
+                          {formatParisDateTime(e.startedAt)}
+                        </strong>
+                      </span>
+                      {e.solvedAt && (
+                        <span className="text-slate-400">
+                          Fin :{" "}
+                          <strong className="font-medium text-emerald-300">
+                            {formatParisDateTime(e.solvedAt)}
+                          </strong>
+                        </span>
+                      )}
                       <span className="text-slate-400">
                         Étape {e.currentStep}/5
                       </span>
@@ -415,7 +439,10 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                             key={a.step}
                             className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#0b1430]/70 px-3 py-1.5 text-xs"
                           >
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-mono text-[11px] text-slate-500">
+                                {formatParisDateTime(a.createdAt)}
+                              </span>
                               <span className="font-semibold text-slate-400">
                                 Indice {a.step} :
                               </span>
