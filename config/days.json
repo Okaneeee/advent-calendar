@@ -5,7 +5,7 @@
       "type": "image",
       "answerMode": "free-text",
       "title": "Jour 1 - Image",
-      "prompt": "Quel est cette image liée à Ado ?",
+      "prompt": "Quelle est cette image liée à Ado ?",
       "answer": "Vivarium",
       "aliases": ["vivarium", "bibarium", "viva rium", "ビバリウム", "bibariumu", "vivariumu", "bivarium", "vibarium", "びばりうむ"],
       "revealLabel": "Vivarium (ビバリウム) - sorti le 17 février 2026",
