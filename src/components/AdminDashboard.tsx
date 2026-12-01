@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   CheckCircle2,
+  ChevronDown,
   Download,
   Eye,
   Shield,
@@ -86,7 +87,12 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
   const [loading, setLoading] = useState(true);
   const [overridingKey, setOverridingKey] = useState<string | null>(null);
   const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
+  const [expandedUsers, setExpandedUsers] = useState<Record<string, boolean>>({});
   const [feedback, setFeedback] = useState<string | null>(null);
+
+  const toggleUserExpanded = (userId: string) => {
+    setExpandedUsers((prev) => ({ ...prev, [userId]: !prev[userId] }));
+  };
 
   const fetchDashboard = useCallback(async () => {
     try {
@@ -336,6 +342,7 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                 value={selectedDay}
                 onChange={(e) => {
                   setSelectedDay(Number(e.target.value));
+                  setExpandedUsers({});
                   setFeedback(null);
                 }}
                 className="rounded-xl border border-blue-500/35 bg-[#050918] px-3 py-2 text-xs font-semibold text-white"
@@ -375,12 +382,18 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
 
           {currentDayGroup && currentDayGroup.entries.length > 0 ? (
             <div className="space-y-3">
-              {currentDayGroup.entries.map((e) => (
+              {currentDayGroup.entries.map((e) => {
+                const isExpanded = Boolean(expandedUsers[e.userId]);
+                return (
                 <div
                   key={e.userId}
-                  className="rounded-2xl border border-blue-500/20 bg-[#060c1f]/80 p-4"
+                  className="overflow-hidden rounded-2xl border border-blue-500/20 bg-[#060c1f]/80 transition hover:border-blue-400/35"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleUserExpanded(e.userId)}
+                    className="flex w-full flex-wrap items-center justify-between gap-3 p-4 text-left"
+                  >
                     <div className="flex flex-wrap items-center gap-2.5">
                       <img
                         src={getAvatarSrc(e.discordId, e.avatar)}
@@ -438,65 +451,77 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                       <span className="rounded-lg bg-amber-500/15 px-2.5 py-1 font-extrabold text-[#f5c451]">
                         {e.score} pt{e.score > 1 ? "s" : ""}
                       </span>
+                      <ChevronDown
+                        className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${
+                          isExpanded ? "rotate-180 text-sky-300" : ""
+                        }`}
+                      />
                     </div>
-                  </div>
+                  </button>
 
-                  {/* Player's attempt details */}
-                  {e.attempts.length > 0 && (
-                    <div className="mt-3 space-y-1.5 border-t border-slate-800/80 pt-3">
-                      {e.attempts.map((a) => {
-                        const canOverride =
-                          currentDayGroup.answerMode === "free-text" &&
-                          !a.isSkip &&
-                          !a.isCorrect;
-                        const ptsIfValidated = e.isPractice ? 0 : 6 - a.step;
-                        const key = `${e.userId}-${selectedDay}-${a.step}`;
+                  {/* Player's attempt details (shown on click) */}
+                  {isExpanded && (
+                    <div className="space-y-1.5 border-t border-slate-800/80 px-4 pb-4 pt-3">
+                      {e.attempts.length === 0 ? (
+                        <p className="text-xs text-slate-500">
+                          Aucune réponse enregistrée pour le moment.
+                        </p>
+                      ) : (
+                        e.attempts.map((a) => {
+                          const canOverride =
+                            currentDayGroup.answerMode === "free-text" &&
+                            !a.isSkip &&
+                            !a.isCorrect;
+                          const ptsIfValidated = e.isPractice ? 0 : 6 - a.step;
+                          const key = `${e.userId}-${selectedDay}-${a.step}`;
 
-                        return (
-                          <div
-                            key={a.step}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#0b1430]/70 px-3 py-1.5 text-xs"
-                          >
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-[11px] text-slate-500">
-                                {formatParisDateTime(a.createdAt)}
-                              </span>
-                              <span className="font-semibold text-slate-400">
-                                Indice {a.step} :
-                              </span>
-                              <span className="font-medium text-slate-100">
-                                {a.isSkip ? "Passé (Skip)" : `"${a.guess}"`}
-                              </span>
-                              {a.isCorrect ? (
-                                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                              ) : (
-                                <XCircle className="h-3.5 w-3.5 text-rose-400" />
+                          return (
+                            <div
+                              key={a.step}
+                              className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#0b1430]/70 px-3 py-1.5 text-xs"
+                            >
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-[11px] text-slate-500">
+                                  {formatParisDateTime(a.createdAt)}
+                                </span>
+                                <span className="font-semibold text-slate-400">
+                                  Indice {a.step} :
+                                </span>
+                                <span className="font-medium text-slate-100">
+                                  {a.isSkip ? "Passé (Skip)" : `"${a.guess}"`}
+                                </span>
+                                {a.isCorrect ? (
+                                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                                ) : (
+                                  <XCircle className="h-3.5 w-3.5 text-rose-400" />
+                                )}
+                              </div>
+
+                              {canOverride && (
+                                <button
+                                  type="button"
+                                  disabled={overridingKey === key}
+                                  onClick={() =>
+                                    handleOverride(e.userId, selectedDay, a.step)
+                                  }
+                                  className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-200 transition hover:bg-emerald-500/30 disabled:opacity-50"
+                                >
+                                  {overridingKey === key
+                                    ? "Validation..."
+                                    : `Valider (+${ptsIfValidated} pt${
+                                        ptsIfValidated > 1 ? "s" : ""
+                                      })`}
+                                </button>
                               )}
                             </div>
-
-                            {canOverride && (
-                              <button
-                                type="button"
-                                disabled={overridingKey === key}
-                                onClick={() =>
-                                  handleOverride(e.userId, selectedDay, a.step)
-                                }
-                                className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-200 transition hover:bg-emerald-500/30 disabled:opacity-50"
-                              >
-                                {overridingKey === key
-                                  ? "Validation..."
-                                  : `Valider (+${ptsIfValidated} pt${
-                                      ptsIfValidated > 1 ? "s" : ""
-                                    })`}
-                              </button>
-                            )}
-                          </div>
-                        );
-                      })}
+                          );
+                        })
+                      )}
                     </div>
                   )}
                 </div>
-              ))}
+                );
+              })}
             </div>
           ) : (
             <p className="text-sm text-slate-400">
