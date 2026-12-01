@@ -48,7 +48,10 @@
         "extension": "mp4",
         "startTime": 0,
         "durations": [0.5, 1, 2, 5, 10],
-        "revealDuration": 14
+        "revealDuration": 14,
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
       }
     },
     {
