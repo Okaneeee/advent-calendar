@@ -16,6 +16,8 @@ export interface SessionPayload {
 
 export interface AuthUser extends SessionPayload {
   isAdmin: boolean;
+  totalScore: number;
+  completedCount: number;
 }
 
 function getSecretKey(): Uint8Array {
@@ -81,7 +83,7 @@ export async function getSessionUser(): Promise<AuthUser | null> {
   const payload = await verifySessionToken(token);
   if (!payload) return null;
 
-  // Verify user still exists in DB
+  // Verify user still exists in DB and fetch current score/progress summary
   const dbUser = await prisma.user.findUnique({
     where: { id: payload.userId },
     select: {
@@ -90,10 +92,21 @@ export async function getSessionUser(): Promise<AuthUser | null> {
       username: true,
       globalName: true,
       avatar: true,
+      progress: {
+        select: {
+          score: true,
+          status: true,
+        },
+      },
     },
   });
 
   if (!dbUser) return null;
+
+  const totalScore = dbUser.progress.reduce((sum, p) => sum + p.score, 0);
+  const completedCount = dbUser.progress.filter(
+    (p) => p.status === "WON" || p.status === "LOST"
+  ).length;
 
   return {
     userId: dbUser.id,
@@ -102,6 +115,8 @@ export async function getSessionUser(): Promise<AuthUser | null> {
     globalName: dbUser.globalName,
     avatar: dbUser.avatar,
     isAdmin: isAdminDiscordId(dbUser.discordId),
+    totalScore,
+    completedCount,
   };
 }
 

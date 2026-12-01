@@ -11,6 +11,8 @@ export interface NavbarUser {
   globalName: string | null;
   avatar: string | null;
   isAdmin: boolean;
+  totalScore?: number;
+  completedCount?: number;
 }
 
 interface NavbarProps {
@@ -28,7 +30,10 @@ function getAvatarSrc(discordId: string, avatar: string | null): string {
   return `https://cdn.discordapp.com/avatars/${discordId}/${avatar}.${ext}?size=128`;
 }
 
-export function Navbar({ user, totalScore = 0, completedCount = 0 }: NavbarProps) {
+export function Navbar({ user, totalScore, completedCount }: NavbarProps) {
+  const displayScore = totalScore ?? user?.totalScore ?? 0;
+  const displayCompleted = completedCount ?? user?.completedCount ?? 0;
+
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
     window.location.href = "/";
@@ -61,9 +66,9 @@ export function Navbar({ user, totalScore = 0, completedCount = 0 }: NavbarProps
             <>
               <div className="hidden items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-200 sm:flex">
                 <Sparkles className="h-3.5 w-3.5 text-[#f5c451]" />
-                <span>{totalScore} pts</span>
+                <span>{displayScore} pts</span>
                 <span className="text-amber-300/60">•</span>
-                <span>{completedCount}/24</span>
+                <span>{displayCompleted}/24</span>
               </div>
 
               {user.isAdmin && (

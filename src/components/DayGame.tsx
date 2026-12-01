@@ -68,6 +68,8 @@ export function DayGame({
   const [selectedSongId, setSelectedSongId] = useState<string | null>(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [navScore, setNavScore] = useState(initialUser?.totalScore ?? 0);
+  const [navCompleted, setNavCompleted] = useState(initialUser?.completedCount ?? 0);
 
   const previewQuery = preview ? "?preview=1" : "";
 
@@ -179,6 +181,10 @@ export function DayGame({
 
       const isFinished =
         json.progress.status === "WON" || json.progress.status === "LOST";
+      if (isFinished && !json.previewOnly) {
+        setNavScore((s) => s + (json.progress.score ?? 0));
+        setNavCompleted((c) => c + 1);
+      }
       setViewedStep(isFinished ? "reveal" : json.progress.currentStep);
     } catch {
       setError("Erreur réseau.");
@@ -204,7 +210,7 @@ export function DayGame({
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar user={initialUser} />
+      <Navbar user={initialUser} totalScore={navScore} completedCount={navCompleted} />
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
