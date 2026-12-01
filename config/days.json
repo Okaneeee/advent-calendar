@@ -21,17 +21,17 @@
       "day": 2,
       "type": "audio",
       "answerMode": "autocomplete",
-      "title": "Jour 2 - Extrait musical",
-      "prompt": "Devinez le titre de cette chanson d'Ado à partir de l'extrait audio.",
-      "answer": "usseewa",
-      "aliases": ["Usseewa", "うっせぇわ"],
-      "revealLabel": "Usseewa (うっせぇわ) - Exemple audio",
+      "title": "Jour 2 - Extrait audio",
+      "prompt": "Devinez le titre de cette chanson !",
+      "answer": "rasen",
+      "aliases": ["Rasen", "Spiral", "らせん", "蝸旋"],
+      "revealLabel": "Rasen (蝸旋)",
       "media": {
-        "sourceFile": "sample-audio.wav",
+        "sourceFile": "day2_audio.mp3",
         "extension": "mp3",
-        "startTime": 0,
-        "durations": [0.5, 1, 2, 5, 10],
-        "revealDuration": 14
+        "startTime": 103.5,
+        "durations": [0.5, 1.5, 3, 7, 10],
+        "revealDuration": 60
       }
     },
     {
