@@ -2,171 +2,1053 @@
   {
     "id": "usseewa",
     "title": "Usseewa (うっせぇわ)",
-    "aliases": ["Usseewa", "うっせぇわ", "Shut Up"]
+    "aliases": [
+      "Usseewa",
+      "Ussewa",
+      "うっせぇわ",
+      "Shut Up"
+    ]
   },
   {
     "id": "odo",
     "title": "Odo (踊)",
-    "aliases": ["Odo", "踊", "Dance"]
+    "aliases": [
+      "Odo",
+      "踊",
+      "Dance"
+    ]
   },
   {
     "id": "gira-gira",
     "title": "Gira Gira (ギラギラ)",
-    "aliases": ["Gira Gira", "ギラギラ", "Dazzling"]
+    "aliases": [
+      "Gira Gira",
+      "Giragira",
+      "ギラギラ",
+      "Dazzling"
+    ]
   },
   {
     "id": "readymade",
     "title": "Readymade (レディメイド)",
-    "aliases": ["Readymade", "レディメイド"]
+    "aliases": [
+      "Readymade",
+      "Ready Made",
+      "レディメイド"
+    ]
   },
   {
     "id": "yoru-no-pierrot",
     "title": "Yoru no Pierrot (夜のピエロ)",
-    "aliases": ["Yoru no Pierrot", "夜のピエロ", "Pierrot of the Night"]
+    "aliases": [
+      "Yoru no Pierrot",
+      "Yoru no Piero",
+      "Yorunopierrot",
+      "Yorunopiero",
+      "夜のピエロ",
+      "Pierrot of the Night"
+    ]
   },
   {
     "id": "aitakute",
     "title": "Aitakute (会いたくて)",
-    "aliases": ["Aitakute", "会いたくて", "I Want to See You"]
+    "aliases": [
+      "Aitakute",
+      "会いたくて",
+      "I Want to See You"
+    ]
   },
   {
     "id": "ashura-chan",
     "title": "Ashura-chan (阿修羅ちゃん)",
-    "aliases": ["Ashura-chan", "阿修羅ちゃん", "Ashura"]
+    "aliases": [
+      "Ashura-chan",
+      "Ashura chan",
+      "Ashurachan",
+      "阿修羅ちゃん",
+      "Ashura"
+    ]
   },
   {
     "id": "kokoro-to-iu-na-no-fukakai",
-    "title": "Kokoro to Iu Na no Fukakai (心という名の不可解)",
-    "aliases": ["Kokoro to Iu Na no Fukakai", "心という名の不可解", "Mystery Called Heart"]
+    "title": "KokoroToIuNaNoFukakai (心という名の不可解)",
+    "aliases": [
+      "Kokoro to Iu Na no Fukakai",
+      "KokoroToIuNaNoFukakai",
+      "心という名の不可解",
+      "Mystery Called Heart",
+      "The Mystery Called Heart"
+    ]
   },
   {
     "id": "new-genesis",
     "title": "New Genesis (新時代)",
-    "aliases": ["New Genesis", "Shinjidai", "新時代", "Uta"]
+    "aliases": [
+      "New Genesis",
+      "Shinjidai",
+      "Shin Jidai",
+      "新時代"
+    ]
   },
   {
     "id": "im-invincible",
     "title": "I'm Invincible (私は最強)",
-    "aliases": ["I'm Invincible", "Watashi wa Saikyou", "私は最強"]
+    "aliases": [
+      "I'm Invincible",
+      "Im Invincible",
+      "Watashi wa Saikyou",
+      "Watashi wa Saikyo",
+      "私は最強"
+    ]
   },
   {
     "id": "backlight",
     "title": "Backlight (逆光)",
-    "aliases": ["Backlight", "Gyakkou", "逆光"]
+    "aliases": [
+      "Backlight",
+      "Gyakkou",
+      "Gyakko",
+      "逆光"
+    ]
   },
   {
     "id": "fleeting-lullaby",
     "title": "Fleeting Lullaby (ウタカタララバイ)",
-    "aliases": ["Fleeting Lullaby", "Utakata Lullaby", "ウタカタララバイ"]
+    "aliases": [
+      "Fleeting Lullaby",
+      "Utakata Lullaby",
+      "Utakata Rarabai",
+      "ウタカタララバイ"
+    ]
   },
   {
     "id": "tot-musica",
     "title": "Tot Musica (トットムジカ)",
-    "aliases": ["Tot Musica", "トットムジカ"]
+    "aliases": [
+      "Tot Musica",
+      "トットムジカ"
+    ]
   },
   {
     "id": "where-the-wind-blows",
     "title": "Where the Wind Blows (風のゆくえ)",
-    "aliases": ["Where the Wind Blows", "Kaze no Yukue", "風のゆくえ"]
+    "aliases": [
+      "Where the Wind Blows",
+      "Kaze no Yukue",
+      "風のゆくえ"
+    ]
   },
   {
     "id": "the-worlds-continuation",
     "title": "The World's Continuation (世界のつづき)",
-    "aliases": ["The World's Continuation", "Sekai no Tsuzuki", "世界のつづき"]
+    "aliases": [
+      "The World's Continuation",
+      "The Worlds Continuation",
+      "Sekai no Tsuzuki",
+      "世界のつづき"
+    ]
   },
   {
-    "id": "binchotan",
+    "id": "rebellion",
     "title": "Rebellion (リベリオン)",
-    "aliases": ["Rebellion", "リベリオン"]
+    "aliases": [
+      "Rebellion",
+      "Riberion",
+      "リベリオン"
+    ]
   },
   {
     "id": "missing",
     "title": "Missing (行方知れず)",
-    "aliases": ["Missing", "Yukue Shirezu", "行方知れず"]
+    "aliases": [
+      "Missing",
+      "Yukue Shirezu",
+      "Yukueshirezu",
+      "行方知れず"
+    ]
   },
   {
     "id": "im-a-controversy",
     "title": "I'm a Controversy (アタシは問題作)",
-    "aliases": ["I'm a Controversy", "Atashi wa Mondaisaku", "アタシは問題作"]
+    "aliases": [
+      "I'm a Controversy",
+      "Im a Controversy",
+      "Atashi wa Mondaisaku",
+      "アタシは問題作"
+    ]
   },
   {
     "id": "ibara",
     "title": "Ibara (いばら)",
-    "aliases": ["Ibara", "いばら", "Thorns"]
+    "aliases": [
+      "Ibara",
+      "いばら",
+      "Thorns"
+    ]
   },
   {
     "id": "himawari",
     "title": "Himawari (向日葵)",
-    "aliases": ["Himawari", "向日葵", "Sunflower"]
+    "aliases": [
+      "Himawari",
+      "向日葵",
+      "Sunflower"
+    ]
   },
   {
     "id": "show",
     "title": "Show (唱)",
-    "aliases": ["Show", "Sho", "唱"]
+    "aliases": [
+      "Show",
+      "Sho",
+      "Shou",
+      "唱"
+    ]
   },
   {
     "id": "kura-kura",
     "title": "Kura Kura (クラクラ)",
-    "aliases": ["Kura Kura", "クラクラ", "Spy x Family"]
+    "aliases": [
+      "Kura Kura",
+      "Kurakura",
+      "クラクラ",
+      "Dizzy"
+    ]
   },
   {
     "id": "all-night-radio",
     "title": "All Night Radio (オールナイトレディオ)",
-    "aliases": ["All Night Radio", "オールナイトレディオ"]
+    "aliases": [
+      "All Night Radio",
+      "オールナイトレディオ"
+    ]
   },
   {
     "id": "chocolat-cadabra",
     "title": "Chocolat Cadabra (ショコラカタブラ)",
-    "aliases": ["Chocolat Cadabra", "ショコラカタブラ"]
+    "aliases": [
+      "Chocolat Cadabra",
+      "Chocolat Kadabra",
+      "Chocolat Katabra",
+      "ショコラカタブラ"
+    ]
   },
   {
     "id": "value",
     "title": "Value",
-    "aliases": ["Value", "バリュー"]
+    "aliases": [
+      "Value",
+      "バリュー"
+    ]
   },
   {
     "id": "mirror",
     "title": "Mirror",
-    "aliases": ["Mirror", "ミラー"]
+    "aliases": [
+      "Mirror",
+      "MIRROR",
+      "ミラー"
+    ]
   },
   {
-    "id": "ruLe",
+    "id": "rule",
     "title": "RuLe (ルル)",
-    "aliases": ["RuLe", "Ruru", "ルル"]
+    "aliases": [
+      "RuLe",
+      "Rule",
+      "Ruru",
+      "ルル"
+    ]
   },
   {
     "id": "nukegara",
     "title": "Nukegara (抜け空)",
-    "aliases": ["Nukegara", "抜け空"]
+    "aliases": [
+      "Nukegara",
+      "抜け空",
+      "Hollow",
+      "Empty Shell"
+    ]
   },
   {
     "id": "sakura-biyori",
     "title": "Sakura Biyori and Time Machine (桜日和とタイムマシン)",
-    "aliases": ["Sakura Biyori and Time Machine", "Sakura Biyori", "桜日和とタイムマシン"]
+    "aliases": [
+      "Sakura Biyori and Time Machine",
+      "Sakura Biyori",
+      "Sakura Biyori to Time Machine",
+      "桜日和とタイムマシン",
+      "桜日和とタイムマシン with 初音ミク"
+    ]
   },
   {
     "id": "elf",
     "title": "Elf (エルフ)",
-    "aliases": ["Elf", "エルフ"]
+    "aliases": [
+      "Elf",
+      "Erufu",
+      "エルフ"
+    ]
   },
   {
     "id": "episode-x",
     "title": "Episode X",
-    "aliases": ["Episode X", "エピソードX"]
+    "aliases": [
+      "Episode X",
+      "エピソードX",
+      "Doctor-X"
+    ]
   },
   {
     "id": "aishite-aishite-aishite",
     "title": "Aishite Aishite Aishite (愛して愛して愛して)",
-    "aliases": ["Aishite Aishite Aishite", "愛して愛して愛して", "Love Me Love Me Love Me"]
+    "aliases": [
+      "Aishite Aishite Aishite",
+      "Aishite",
+      "Aishite x3",
+      "愛して愛して愛して",
+      "Love Me Love Me Love Me"
+    ]
   },
   {
     "id": "unravel",
-    "title": "Unravel (cover)",
-    "aliases": ["Unravel", "アンラベル"]
+    "title": "Unravel (アンラベル)",
+    "aliases": [
+      "Unravel",
+      "アンラベル"
+    ]
   },
   {
-    "id": "kazarijanainoyonamidawa",
-    "title": "Kazarijanainoyo Namidawa (飾りじゃないのよ涙は)",
-    "aliases": ["Kazarijanainoyo Namidawa", "飾りじゃないのよ涙は"]
+    "id": "kazarijanainoyo-namidawa",
+    "title": "Kazarijanainoyonamidawa (飾りじゃないのよ涙は)",
+    "aliases": [
+      "Kazarijanainoyo Namidawa",
+      "Kazarijanainoyonamidawa",
+      "Kazari ja Nai no yo Namida wa",
+      "飾りじゃないのよ涙は",
+      "Tears Are Not Decorations"
+    ]
+  },
+  {
+    "id": "domestic-de-violence",
+    "title": "Domestic de Violence (ドメスティックでバイオレンス)",
+    "aliases": [
+      "Domestic de Violence",
+      "ドメスティックでバイオレンス"
+    ]
+  },
+  {
+    "id": "freedom",
+    "title": "FREEDOM",
+    "aliases": [
+      "FREEDOM",
+      "Freedom",
+      "フリーダム"
+    ]
+  },
+  {
+    "id": "fireworks",
+    "title": "Fireworks (花火)",
+    "aliases": [
+      "Fireworks",
+      "Hanabi",
+      "花火"
+    ]
+  },
+  {
+    "id": "lucky-bruto",
+    "title": "Lucky Bruto (ラッキー・ブルート)",
+    "aliases": [
+      "Lucky Bruto",
+      "Rucky Boruto",
+      "ラッキー・ブルート",
+      "ラッキーブルート"
+    ]
+  },
+  {
+    "id": "kagakushu",
+    "title": "Kagakushu (過学習)",
+    "aliases": [
+      "Kagakushu",
+      "Kagakushuu",
+      "過学習",
+      "Overfitting"
+    ]
+  },
+  {
+    "id": "motherland",
+    "title": "Motherland (マザーランド)",
+    "aliases": [
+      "Motherland",
+      "マザーランド"
+    ]
+  },
+  {
+    "id": "binks-no-sake",
+    "title": "Binks' Sake (ビンクスの酒)",
+    "aliases": [
+      "Binks' Sake",
+      "Binks Sake",
+      "Binks no Sake",
+      "Binkusu no Sake",
+      "ビンクスの酒"
+    ]
+  },
+  {
+    "id": "eien-no-akuruhi",
+    "title": "Eien no Akuruhi (永遠のあくる日)",
+    "aliases": [
+      "Eien",
+      "Eien no Akuruhi",
+      "永遠のあくる日",
+      "The Day After Eternity"
+    ]
+  },
+  {
+    "id": "dignity",
+    "title": "DIGNITY",
+    "aliases": [
+      "DIGNITY",
+      "Dignity",
+      "ディグニティ"
+    ]
+  },
+  {
+    "id": "zero",
+    "title": "0",
+    "aliases": [
+      "0",
+      "Zero",
+      "ゼロ"
+    ]
+  },
+  {
+    "id": "shoka",
+    "title": "Shoka (初夏)",
+    "aliases": [
+      "Shoka",
+      "初夏",
+      "Early Summer"
+    ]
+  },
+  {
+    "id": "watashi-ni-hanataba",
+    "title": "Bouquet for Me (わたしに花束)",
+    "aliases": [
+      "Bouquet for Me",
+      "Watashi ni Hanataba",
+      "わたしに花束"
+    ]
+  },
+  {
+    "id": "rockstar",
+    "title": "ROCKSTAR (ロックスター)",
+    "aliases": [
+      "ROCKSTAR",
+      "Rockstar",
+      "Rockustar",
+      "Rockusuta",
+      "Rockusutaa",
+      "ロックスター"
+    ]
+  },
+  {
+    "id": "hello-signals",
+    "title": "Hello Signals (ハローシグナルズ)",
+    "aliases": [
+      "Hello Signals",
+      "ハローシグナルズ"
+    ]
+  },
+  {
+    "id": "gegege-no-kitaro",
+    "title": "GeGeGe no Kitaro (ゲゲゲの鬼太郎)",
+    "aliases": [
+      "GeGeGe no Kitaro",
+      "Gegege no Kitarou",
+      "ゲゲゲの鬼太郎"
+    ]
+  },
+  {
+    "id": "kaze-to-watashi-no-monogatari",
+    "title": "The Story of the Wind and I (風と私の物語)",
+    "aliases": [
+      "The Story of the Wind and I",
+      "Kaze to Watashi no Monogatari",
+      "風と私の物語"
+    ]
+  },
+  {
+    "id": "cats-eye",
+    "title": "CAT'S EYE (キャッツ・アイ)",
+    "aliases": [
+      "CAT'S EYE",
+      "Cat's Eye",
+      "Cats Eye",
+      "キャッツ・アイ",
+      "キャッツアイ"
+    ]
+  },
+  {
+    "id": "magic",
+    "title": "MAGIC",
+    "aliases": [
+      "MAGIC",
+      "Magic",
+      "マジック"
+    ]
+  },
+  {
+    "id": "dry-flower",
+    "title": "Dry Flower (ドライフラワー)",
+    "aliases": [
+      "Dry Flower",
+      "Dorai Furawaa",
+      "ドライフラワー"
+    ]
+  },
+  {
+    "id": "tsumi-to-batsu",
+    "title": "Crime and Punishment (罪と罰)",
+    "aliases": [
+      "Crime and Punishment",
+      "Tsumi to Batsu",
+      "罪と罰"
+    ]
+  },
+  {
+    "id": "kawaikute-gomen",
+    "title": "Kawaikute Gomen (可愛くてごめん)",
+    "aliases": [
+      "Kawaikute Gomen",
+      "Kawaikutegomen",
+      "可愛くてごめん",
+      "Sorry for Being Cute"
+    ]
+  },
+  {
+    "id": "villain",
+    "title": "Villain (ヴィラン)",
+    "aliases": [
+      "Villain",
+      "Viran",
+      "ヴィラン"
+    ]
+  },
+  {
+    "id": "god-ish",
+    "title": "God-ish (神っぽいな)",
+    "aliases": [
+      "God-ish",
+      "Godish",
+      "Kamippoina",
+      "神っぽいな"
+    ]
+  },
+  {
+    "id": "buriki-no-dance",
+    "title": "Buriki no Dance (ブリキノダンス)",
+    "aliases": [
+      "Buriki no Dance",
+      "ブリキノダンス",
+      "Tinplate Dance"
+    ]
+  },
+  {
+    "id": "dawn-and-fireflies",
+    "title": "Dawn and Fireflies (夜明けと蛍)",
+    "aliases": [
+      "Dawn and Fireflies",
+      "Yoake to Hotaru",
+      "夜明けと蛍"
+    ]
+  },
+  {
+    "id": "charles",
+    "title": "Charles (シャルル)",
+    "aliases": [
+      "Charles",
+      "Sharuru",
+      "Charuru",
+      "シャルル"
+    ]
+  },
+  {
+    "id": "senbonzakura",
+    "title": "Senbonzakura (千本桜)",
+    "aliases": [
+      "Senbonzakura",
+      "千本桜",
+      "A Thousand Cherry Trees"
+    ]
+  },
+  {
+    "id": "bocca-della-verita",
+    "title": "Bocca della Verità (ボッカデラベリタ)",
+    "aliases": [
+      "Bocca della Verità",
+      "Bocca della Verita",
+      "ボッカデラベリタ"
+    ]
+  },
+  {
+    "id": "darling-dance",
+    "title": "Darling Dance (ダーリンダンス)",
+    "aliases": [
+      "Darling Dance",
+      "ダーリンダンス"
+    ]
+  },
+  {
+    "id": "otome-kaibou",
+    "title": "Otome Kaibou (乙女解剖)",
+    "aliases": [
+      "Otome Kaibou",
+      "Otome Dissection",
+      "乙女解剖"
+    ]
+  },
+  {
+    "id": "jama",
+    "title": "Jama (邪魔)",
+    "aliases": [
+      "Jama",
+      "邪魔",
+      "In the Way"
+    ]
+  },
+  {
+    "id": "bitter-choco-decoration",
+    "title": "Bitter Choco Decoration (ビターチョコデコレーション)",
+    "aliases": [
+      "Bitter Choco Decoration",
+      "ビターチョコデコレーション"
+    ]
+  },
+  {
+    "id": "call-boy",
+    "title": "Call Boy (コールボーイ)",
+    "aliases": [
+      "Call Boy",
+      "コールボーイ"
+    ]
+  },
+  {
+    "id": "last-resort",
+    "title": "Last Resort (ラストリゾート)",
+    "aliases": [
+      "Last Resort",
+      "ラストリゾート"
+    ]
+  },
+  {
+    "id": "melty-land-nightmare",
+    "title": "Melty Land Nightmare (メルティランドナイトメア)",
+    "aliases": [
+      "Melty Land Nightmare",
+      "メルティランドナイトメア"
+    ]
+  },
+  {
+    "id": "nounai-kakumei-girl",
+    "title": "Brain Revolution Girl (脳内革命ガール)",
+    "aliases": [
+      "Brain Revolution Girl",
+      "Nounai Kakumei Girl",
+      "脳内革命ガール"
+    ]
+  },
+  {
+    "id": "hungry-nicole",
+    "title": "Hungry Nicole (ハングリーニコル)",
+    "aliases": [
+      "Hungry Nicole",
+      "ハングリーニコル"
+    ]
+  },
+  {
+    "id": "kimi-no-taion",
+    "title": "Kimi no Taion (キミの体温)",
+    "aliases": [
+      "Kimi no Taion",
+      "キミの体温",
+      "Your Body Temperature"
+    ]
+  },
+  {
+    "id": "kinmokusei",
+    "title": "Osmanthus (金木犀)",
+    "aliases": [
+      "Osmanthus",
+      "Kinmokusei",
+      "金木犀"
+    ]
+  },
+  {
+    "id": "shikabanese",
+    "title": "Shikabanese (シカバネーゼ)",
+    "aliases": [
+      "Shikabanese",
+      "シカバネーゼ",
+      "Shikabaneze"
+    ]
+  },
+  {
+    "id": "rasen",
+    "title": "Rasen (らせん)",
+    "aliases": [
+      "Rasen",
+      "Spiral",
+      "らせん",
+      "Lost Judgment"
+    ]
+  },
+  {
+    "id": "faking-of-comedy",
+    "title": "Faking of Comedy (フェイキング・オブ・コメディ)",
+    "aliases": [
+      "Faking of Comedy",
+      "フェイキング・オブ・コメディ"
+    ]
+  },
+  {
+    "id": "antisystems",
+    "title": "AntiSystem's (アンチシステムズ)",
+    "aliases": [
+      "AntiSystem's",
+      "AntiSystems",
+      "Anti System's",
+      "アンチシステムズ"
+    ]
+  },
+  {
+    "id": "eat",
+    "title": "Eat (イート)",
+    "aliases": [
+      "Eat",
+      "イート"
+    ]
+  },
+  {
+    "id": "love-ka",
+    "title": "Love Ka? (ラブカ？)",
+    "aliases": [
+      "Love Ka?",
+      "Love Ka",
+      "Rabuka",
+      "ラブカ？",
+      "ラブカ"
+    ]
+  },
+  {
+    "id": "tokyo-cannibalism",
+    "title": "Tokyo Cannibalism (東京カニバリズム)",
+    "aliases": [
+      "Tokyo Cannibalism",
+      "東京カニバリズム"
+    ]
+  },
+  {
+    "id": "shake-it-now",
+    "title": "Shake It Now.",
+    "aliases": [
+      "Shake It Now.",
+      "Shake It Now"
+    ]
+  },
+  {
+    "id": "basket-worm",
+    "title": "Basket Worm (バスケットワーム)",
+    "aliases": [
+      "Basket Worm",
+      "バスケットワーム"
+    ]
+  },
+  {
+    "id": "unforgiven",
+    "title": "UNFORGIVEN (Japanese ver.)",
+    "aliases": [
+      "UNFORGIVEN",
+      "Unforgiven",
+      "Unforgiven (Japanese ver.)"
+    ]
+  },
+  {
+    "id": "take-me-to-the-beach",
+    "title": "Take Me to the Beach (feat. Ado)",
+    "aliases": [
+      "Take Me to the Beach"
+    ]
+  },
+  {
+    "id": "stay-gold",
+    "title": "Stay Gold",
+    "aliases": [
+      "Stay Gold",
+      "ステイ・ゴールド",
+      "Jax Jones",
+      "Beyblade X"
+    ]
+  },
+  {
+    "id": "odoru-onpokorin",
+    "title": "Odoru Ponpokorin (おどるポンポコリン)",
+    "aliases": [
+      "Odoru Ponpokorin",
+      "odoru ponpokorin",
+      "Odoruponpokorin",
+      "おどるポンポコリン"
+    ]
+  },
+  {
+    "id": "soldier-game",
+    "title": "soldier game",
+    "aliases": [
+      "Soldier Game",
+      "soldier game"
+    ]
+  },
+  {
+    "id": "vivarium",
+    "title": "Vivarium (ビバリウム)",
+    "aliases": [
+      "Vivarium",
+      "vivarium",
+      "Bivarium",
+      "bivarium",
+      "viva rium",
+      "ビバリウム",
+      "bibariumu",
+      "vivariumu",
+      "bivarium",
+      "vibarium",
+      "びばりうむ"
+    ]
+  },
+  {
+    "id": "aiaia",
+    "title": "AiAiA (アイ・アイ・ア)",
+    "aliases": [
+      "AiAiA",
+      "aiaia",
+      "アイ・アイ・ア",
+      "アイアイア"
+    ]
+  },
+  {
+    "id": "kira",
+    "title": "KIRA (綺羅)",
+    "aliases": [
+      "KIRA",
+      "kira",
+      "綺羅"
+    ]
+  },
+  {
+    "id": "haru-ni-mau",
+    "title": "Haru Ni Mau (春に舞う)",
+    "aliases": [
+      "Haru Ni Mau",
+      "haru ni mau",
+      "Haru ni Mau",
+      "春に舞う"
+    ]
+  },
+  {
+    "id": "love-me-forever",
+    "title": "Love me forever!",
+    "aliases": [
+      "Love me forever!",
+      "love me forever!",
+      "Love Me Forever!",
+      "love me forever",
+      "Love me forever"
+    ]
+  },
+  {
+    "id": "monstruo",
+    "title": "Monstruo (モンストロ)",
+    "aliases": [
+      "Monstruo",
+      "monstruo",
+      "モンストロ"
+    ]
+  },
+  {
+    "id": "suki-de-ite",
+    "title": "Suki de Ite (好きでいて)",
+    "aliases": [
+      "Suki de Ite",
+      "suki de ite",
+      "好きでいて"
+    ]
+  },
+  {
+    "id": "dnd",
+    "title": "DND (feat. KUROMI)",
+    "aliases": [
+      "DND",
+      "dnd",
+      "DND (feat. KUROMI)"
+    ]
+  },
+  {
+    "id": "raven-sky",
+    "title": "Raven Sky",
+    "aliases": [
+      "Raven Sky",
+      "raven sky"
+    ]
+  },
+  {
+    "id": "patient-a",
+    "title": "Patient A (患者A)",
+    "aliases": [
+      "Patient A",
+      "Patient a",
+      "patient a",
+      "患者A"
+    ]
+  },
+  {
+    "id": "shinka",
+    "title": "Shinka (シンカ)",
+    "aliases": [
+      "Shinka",
+      "shinka",
+      "シンカ"
+    ]
+  },
+  {
+    "id": "and-july",
+    "title": "And July (원곡)",
+    "aliases": [
+      "And July",
+      "and july",
+      "원곡"
+    ]
+  },
+  {
+    "id": "brain",
+    "title": "BRAIN",
+    "aliases": [
+      "brain",
+      "BRAIN"
+    ]
+  },
+  {
+    "id": "fairytale",
+    "title": "Fairytale,",
+    "aliases": [
+      "fairytale,",
+      "Fairytale,"
+    ]
+  },
+  {
+    "id": "angelseek",
+    "title": "Angelseek (エンゼルシーク)",
+    "aliases": [
+      "Angelseek",
+      "Angel seek",
+      "angelseek",
+      "エンゼルシーク"
+    ]
+  },
+  {
+    "id": "ego-rock",
+    "title": "Ego Rock (エゴロック)",
+    "aliases": [
+      "Ego Rock",
+      "ego rock",
+      "ego rokku",
+      "エゴロック"
+    ]
+  },
+  {
+    "id": "juuzoku-fritter",
+    "title": "Juuzoku Fritter (従属ふりったー)",
+    "aliases": [
+      "Juuzoku Fritter",
+      "juuzoku fritter",
+      "Juzoku Fritter",
+      "juzoku-furitta",
+      "Juuzoku furitta",
+      "従属ふりったー"
+    ]
+  },
+  {
+    "id": "kaitou-kubozono-chiyoko-wa-zettai-misura-nai",
+    "title": "Kaitou Kubozono Chiyoko wa Zettai Misura Nai (怪盗・窪園チヨコは絶対ミスらない)",
+    "aliases": [
+      "Kaitou Kubozono Chiyoko wa Zettai Misura Nai",
+      "kaitou kubozono chiyoko wa zettai misura nai",
+      "怪盗・窪園チヨコは絶対ミスらない",
+      "怪盗 窪園チヨコは絶対ミスらない",
+      "怪盗窪園チヨコは絶対ミスらない"
+    ]
+  },
+  {
+    "id": "jukkai",
+    "title": "Jukkai (十戒)",
+    "aliases": [
+      "Jukkai",
+      "jukkai",
+      "十戒"
+    ]
+  },
+  {
+    "id": "daidai-genome",
+    "title": "Daidai Genome (橙ゲノム)",
+    "aliases": [
+      "Daidai Genome",
+      "daidai genome",
+      "橙ゲノム"
+    ]
+  },
+  {
+    "id": "chandelier",
+    "title": "Chandelier",
+    "aliases": [
+      "chandelier",
+      "Chandelier"
+    ]
+  },
+  {
+    "id": "hibana",
+    "title": "Hibana (ヒバナ)",
+    "aliases": [
+      "Hibana",
+      "hibana",
+      "ヒバナ"
+    ]
+  },
+  {
+    "id": "wagamama",
+    "title": "Wagamama (ワガママ)",
+    "aliases": [
+      "Wagamama",
+      "wagamama",
+      "ワガママ"
+    ]
+  },
+  {
+    "id": "kitto-coaster",
+    "title": "Kitto Coaster (きっとコースター)",
+    "aliases": [
+      "Kitto Coaster",
+      "kitto coaster",
+      "きっとコースター"
+    ]
+  },
+  {
+    "id": "wakai-say-yo",
+    "title": "Wakai Say Yo! (和解Say Yo!)",
+    "aliases": [
+      "Wakai Say Yo!",
+      "wakai say yo",
+      "和解Say Yo!",
+      "Say Yo!",
+      "say yo"
+    ]
   }
 ]
