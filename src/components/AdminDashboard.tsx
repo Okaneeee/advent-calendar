@@ -68,6 +68,25 @@ function formatParisDateTime(iso: string | null): string {
   }).format(new Date(iso));
 }
 
+function getDefaultParisAdventDay(): number {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Paris",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    hour12: false,
+  }).formatToParts(new Date());
+
+  const map: Record<string, number> = {};
+  for (const p of parts) {
+    if (p.type !== "literal") map[p.type] = Number(p.value);
+  }
+  if (map.month !== 12) return 1;
+  const hour = map.hour === 24 ? 0 : map.hour;
+  const rawDay = hour < 1 ? map.day - 1 : map.day;
+  return Math.max(1, Math.min(24, rawDay));
+}
+
 function getAvatarSrc(discordId: string, avatar: string | null): string {
   if (!avatar) {
     const idx = Number(BigInt(discordId) >> BigInt(22)) % 6;
@@ -88,12 +107,18 @@ interface DayGroup {
 export function AdminDashboard({ user }: { user: NavbarUser }) {
   const [globalLeaderboard, setGlobalLeaderboard] = useState<GlobalRow[]>([]);
   const [byDay, setByDay] = useState<DayGroup[]>([]);
-  const [selectedDay, setSelectedDay] = useState<number>(1);
+  const [selectedDay, setSelectedDay] = useState<number>(() =>
+    getDefaultParisAdventDay()
+  );
   const [loading, setLoading] = useState(true);
   const [overridingKey, setOverridingKey] = useState<string | null>(null);
   const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
   const [togglingExcludeId, setTogglingExcludeId] = useState<string | null>(null);
-  const [openMenuUserId, setOpenMenuUserId] = useState<string | null>(null);
+  const [openMenu, setOpenMenu] = useState<{
+    row: GlobalRow;
+    top: number;
+    right: number;
+  } | null>(null);
   const [expandedUsers, setExpandedUsers] = useState<Record<string, boolean>>({});
   const [feedback, setFeedback] = useState<string | null>(null);
 
@@ -115,6 +140,17 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
   useEffect(() => {
     fetchDashboard();
   }, [fetchDashboard]);
+
+  useEffect(() => {
+    if (!openMenu) return;
+    const close = () => setOpenMenu(null);
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("resize", close);
+    return () => {
+      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("resize", close);
+    };
+  }, [openMenu]);
 
   const handleOverride = async (userId: string, day: number, step: number) => {
     const key = `${userId}-${day}-${step}`;
@@ -175,7 +211,7 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
       setFeedback("Erreur réseau lors de la suppression.");
     } finally {
       setDeletingUserId(null);
-      setOpenMenuUserId(null);
+      setOpenMenu(null);
     }
   };
 
@@ -204,7 +240,7 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
       setFeedback("Erreur réseau.");
     } finally {
       setTogglingExcludeId(null);
-      setOpenMenuUserId(null);
+      setOpenMenu(null);
     }
   };
 
@@ -301,16 +337,19 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                 </thead>
                 <tbody className="divide-y divide-slate-800/80">
                   {globalLeaderboard.map((row) => (
-                    <tr
-                      key={row.userId}
-                      className={`hover:bg-blue-950/30 ${
-                        row.isExcluded ? "opacity-65" : ""
-                      }`}
-                    >
-                      <td className="py-3 pr-4 font-bold text-[#f5c451]">
+                    <tr key={row.userId} className="hover:bg-blue-950/30">
+                      <td
+                        className={`py-3 pr-4 font-bold text-[#f5c451] ${
+                          row.isExcluded ? "opacity-60" : ""
+                        }`}
+                      >
                         {row.rank !== null ? `#${row.rank}` : "—"}
                       </td>
-                      <td className="py-3 pr-4 font-semibold text-white">
+                      <td
+                        className={`py-3 pr-4 font-semibold text-white ${
+                          row.isExcluded ? "opacity-65" : ""
+                        }`}
+                      >
                         <div className="flex items-center gap-2.5">
                           <img
                             src={getAvatarSrc(row.discordId, row.avatar)}
@@ -338,66 +377,54 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 pr-4 font-mono text-xs text-slate-400">
+                      <td
+                        className={`py-3 pr-4 font-mono text-xs text-slate-400 ${
+                          row.isExcluded ? "opacity-60" : ""
+                        }`}
+                      >
                         {row.discordId}
                       </td>
-                      <td className="py-3 pr-4 font-extrabold text-sky-300">
+                      <td
+                        className={`py-3 pr-4 font-extrabold text-sky-300 ${
+                          row.isExcluded ? "opacity-60" : ""
+                        }`}
+                      >
                         {row.totalScore} pts
                       </td>
-                      <td className="py-3 pr-4 text-emerald-300">{row.wonDays}</td>
-                      <td className="py-3 pr-4 text-slate-300">{row.completedDays}/24</td>
-                      <td className="relative py-3 text-right">
+                      <td
+                        className={`py-3 pr-4 text-emerald-300 ${
+                          row.isExcluded ? "opacity-60" : ""
+                        }`}
+                      >
+                        {row.wonDays}
+                      </td>
+                      <td
+                        className={`py-3 pr-4 text-slate-300 ${
+                          row.isExcluded ? "opacity-60" : ""
+                        }`}
+                      >
+                        {row.completedDays}/24
+                      </td>
+                      <td className="py-3 text-right">
                         <button
                           type="button"
-                          onClick={() =>
-                            setOpenMenuUserId((prev) =>
-                              prev === row.userId ? null : row.userId
-                            )
-                          }
+                          onClick={(ev) => {
+                            if (openMenu?.row.userId === row.userId) {
+                              setOpenMenu(null);
+                              return;
+                            }
+                            const rect = ev.currentTarget.getBoundingClientRect();
+                            setOpenMenu({
+                              row,
+                              top: rect.bottom + 6,
+                              right: window.innerWidth - rect.right,
+                            });
+                          }}
                           aria-label="Actions"
                           className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/20 bg-[#050918]/70 text-slate-300 transition hover:border-blue-400/45 hover:text-white"
                         >
                           <MoreVertical className="h-4 w-4" />
                         </button>
-
-                        {openMenuUserId === row.userId && (
-                          <div className="absolute right-0 top-11 z-30 w-56 rounded-xl border border-blue-400/30 bg-[#09122c] p-1.5 text-left shadow-2xl">
-                            <button
-                              type="button"
-                              disabled={togglingExcludeId === row.userId}
-                              onClick={() => handleToggleExclude(row)}
-                              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-blue-600/30 hover:text-white disabled:opacity-50"
-                            >
-                              {row.isExcluded ? (
-                                <>
-                                  <UserCheck className="h-3.5 w-3.5 text-emerald-400" />
-                                  <span>Réintégrer au classement</span>
-                                </>
-                              ) : (
-                                <>
-                                  <UserX className="h-3.5 w-3.5 text-amber-400" />
-                                  <span>Mettre hors classement</span>
-                                </>
-                              )}
-                            </button>
-
-                            {row.userId !== user.userId && (
-                              <button
-                                type="button"
-                                disabled={deletingUserId === row.userId}
-                                onClick={() => handleDeleteUser(row)}
-                                className="mt-0.5 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20 disabled:opacity-50"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
-                                <span>
-                                  {deletingUserId === row.userId
-                                    ? "Suppression..."
-                                    : "Supprimer le profil"}
-                                </span>
-                              </button>
-                            )}
-                          </div>
-                        )}
                       </td>
                     </tr>
                   ))}
@@ -620,6 +647,55 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
           )}
         </section>
       </main>
+
+      {/* Fixed Kebab Dropdown Portal (opaque, never clipped by table scroll) */}
+      {openMenu && (
+        <>
+          <div
+            className="fixed inset-0 z-40"
+            onClick={() => setOpenMenu(null)}
+          />
+          <div
+            style={{ top: openMenu.top, right: openMenu.right }}
+            className="fixed z-50 w-56 rounded-xl border border-blue-400/35 bg-[#09122c] p-1.5 text-left shadow-2xl"
+          >
+            <button
+              type="button"
+              disabled={togglingExcludeId === openMenu.row.userId}
+              onClick={() => handleToggleExclude(openMenu.row)}
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-blue-600/30 hover:text-white disabled:opacity-50"
+            >
+              {openMenu.row.isExcluded ? (
+                <>
+                  <UserCheck className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>Réintégrer au classement</span>
+                </>
+              ) : (
+                <>
+                  <UserX className="h-3.5 w-3.5 text-amber-400" />
+                  <span>Mettre hors classement</span>
+                </>
+              )}
+            </button>
+
+            {openMenu.row.userId !== user.userId && (
+              <button
+                type="button"
+                disabled={deletingUserId === openMenu.row.userId}
+                onClick={() => handleDeleteUser(openMenu.row)}
+                className="mt-0.5 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20 disabled:opacity-50"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                <span>
+                  {deletingUserId === openMenu.row.userId
+                    ? "Suppression..."
+                    : "Supprimer le profil"}
+                </span>
+              </button>
+            )}
+          </div>
+        </>
+      )}
     </div>
   );
 }
