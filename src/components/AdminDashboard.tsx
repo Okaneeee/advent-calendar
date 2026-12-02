@@ -8,11 +8,14 @@ import {
   ChevronDown,
   Download,
   Eye,
+  MoreVertical,
   Shield,
   Sparkles,
   Trash2,
   Trophy,
+  UserCheck,
   Users,
+  UserX,
   XCircle,
 } from "lucide-react";
 import { Navbar, NavbarUser } from "./Navbar";
@@ -24,6 +27,8 @@ interface GlobalRow {
   globalName: string | null;
   avatar: string | null;
   isAdmin: boolean;
+  isExcluded: boolean;
+  rank: number | null;
   totalScore: number;
   completedDays: number;
   wonDays: number;
@@ -87,6 +92,8 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
   const [loading, setLoading] = useState(true);
   const [overridingKey, setOverridingKey] = useState<string | null>(null);
   const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
+  const [togglingExcludeId, setTogglingExcludeId] = useState<string | null>(null);
+  const [openMenuUserId, setOpenMenuUserId] = useState<string | null>(null);
   const [expandedUsers, setExpandedUsers] = useState<Record<string, boolean>>({});
   const [feedback, setFeedback] = useState<string | null>(null);
 
@@ -168,11 +175,43 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
       setFeedback("Erreur réseau lors de la suppression.");
     } finally {
       setDeletingUserId(null);
+      setOpenMenuUserId(null);
+    }
+  };
+
+  const handleToggleExclude = async (row: GlobalRow) => {
+    const nextExcluded = !row.isExcluded;
+    setTogglingExcludeId(row.userId);
+    setFeedback(null);
+    try {
+      const res = await fetch("/api/admin/toggle-exclude", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: row.userId, isExcluded: nextExcluded }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setFeedback(json.error ?? "Erreur lors de la mise à jour.");
+      } else {
+        setFeedback(
+          nextExcluded
+            ? `@${row.username} est désormais hors classement.`
+            : `@${row.username} a été réintégré au classement.`
+        );
+        await fetchDashboard();
+      }
+    } catch {
+      setFeedback("Erreur réseau.");
+    } finally {
+      setTogglingExcludeId(null);
+      setOpenMenuUserId(null);
     }
   };
 
   const currentDayGroup = byDay.find((d) => d.day === selectedDay);
   const totalParticipations = byDay.reduce((sum, d) => sum + d.entries.length, 0);
+  const topRankedScore =
+    globalLeaderboard.find((r) => !r.isExcluded)?.totalScore ?? 0;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -226,7 +265,7 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
               Meilleur score
             </span>
             <p className="mt-1 text-2xl font-extrabold text-[#f5c451]">
-              {globalLeaderboard[0]?.totalScore ?? 0} pts
+              {topRankedScore} pts
             </p>
           </div>
         </div>
@@ -255,13 +294,22 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                     <th className="py-3 pr-4">Score Total</th>
                     <th className="py-3 pr-4">Jours Réussis</th>
                     <th className="py-3 pr-4">Complétés</th>
-                    <th className="py-3 text-right">Actions</th>
+                    <th className="py-3 text-right">
+                      <span className="sr-only">Menu</span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/80">
-                  {globalLeaderboard.map((row, idx) => (
-                    <tr key={row.userId} className="hover:bg-blue-950/30">
-                      <td className="py-3 pr-4 font-bold text-[#f5c451]">#{idx + 1}</td>
+                  {globalLeaderboard.map((row) => (
+                    <tr
+                      key={row.userId}
+                      className={`hover:bg-blue-950/30 ${
+                        row.isExcluded ? "opacity-65" : ""
+                      }`}
+                    >
+                      <td className="py-3 pr-4 font-bold text-[#f5c451]">
+                        {row.rank !== null ? `#${row.rank}` : "—"}
+                      </td>
                       <td className="py-3 pr-4 font-semibold text-white">
                         <div className="flex items-center gap-2.5">
                           <img
@@ -279,6 +327,11 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                                 <Shield className="h-3.5 w-3.5" />
                               </span>
                             )}
+                            {row.isExcluded && (
+                              <span className="rounded-full border border-slate-500/40 bg-slate-800/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                                Hors classement
+                              </span>
+                            )}
                             <span className="text-xs font-normal text-slate-400">
                               (@{row.username})
                             </span>
@@ -293,20 +346,57 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                       </td>
                       <td className="py-3 pr-4 text-emerald-300">{row.wonDays}</td>
                       <td className="py-3 pr-4 text-slate-300">{row.completedDays}/24</td>
-                      <td className="py-3 text-right">
-                        {row.userId !== user.userId && (
-                          <button
-                            type="button"
-                            disabled={deletingUserId === row.userId}
-                            onClick={() => handleDeleteUser(row)}
-                            title="Supprimer le profil et déconnecter de force"
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-500/35 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/25 disabled:opacity-50"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                            <span>
-                              {deletingUserId === row.userId ? "..." : "Supprimer"}
-                            </span>
-                          </button>
+                      <td className="relative py-3 text-right">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOpenMenuUserId((prev) =>
+                              prev === row.userId ? null : row.userId
+                            )
+                          }
+                          aria-label="Actions"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/20 bg-[#050918]/70 text-slate-300 transition hover:border-blue-400/45 hover:text-white"
+                        >
+                          <MoreVertical className="h-4 w-4" />
+                        </button>
+
+                        {openMenuUserId === row.userId && (
+                          <div className="absolute right-0 top-11 z-30 w-56 rounded-xl border border-blue-400/30 bg-[#09122c] p-1.5 text-left shadow-2xl">
+                            <button
+                              type="button"
+                              disabled={togglingExcludeId === row.userId}
+                              onClick={() => handleToggleExclude(row)}
+                              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-blue-600/30 hover:text-white disabled:opacity-50"
+                            >
+                              {row.isExcluded ? (
+                                <>
+                                  <UserCheck className="h-3.5 w-3.5 text-emerald-400" />
+                                  <span>Réintégrer au classement</span>
+                                </>
+                              ) : (
+                                <>
+                                  <UserX className="h-3.5 w-3.5 text-amber-400" />
+                                  <span>Mettre hors classement</span>
+                                </>
+                              )}
+                            </button>
+
+                            {row.userId !== user.userId && (
+                              <button
+                                type="button"
+                                disabled={deletingUserId === row.userId}
+                                onClick={() => handleDeleteUser(row)}
+                                className="mt-0.5 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20 disabled:opacity-50"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                                <span>
+                                  {deletingUserId === row.userId
+                                    ? "Suppression..."
+                                    : "Supprimer le profil"}
+                                </span>
+                              </button>
+                            )}
+                          </div>
                         )}
                       </td>
                     </tr>

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSessionUser, isAdminDiscordId } from "@/lib/auth";
 import { loadDaysConfig } from "@/lib/config";
 import { prisma } from "@/lib/prisma";
+import { getAdventYear, getDayAvailability } from "@/lib/time";
 
 export async function GET() {
   const user = await getSessionUser();
@@ -40,6 +41,7 @@ export async function GET() {
         globalName: u.globalName,
         avatar: u.avatar,
         isAdmin: isAdminDiscordId(u.discordId),
+        isExcluded: u.isExcluded,
         totalScore,
         completedDays,
         wonDays,
@@ -47,6 +49,7 @@ export async function GET() {
       };
     })
     .sort((a, b) => {
+      if (a.isExcluded !== b.isExcluded) return a.isExcluded ? 1 : -1;
       if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
       if (b.wonDays !== a.wonDays) return b.wonDays - a.wonDays;
       if (a.lastSolvedAt && b.lastSolvedAt) {
@@ -55,8 +58,17 @@ export async function GET() {
       return a.username.localeCompare(b.username);
     });
 
+  let rankCounter = 0;
+  const rankedLeaderboard = globalLeaderboard.map((row) => ({
+    ...row,
+    rank: row.isExcluded ? null : ++rankCounter,
+  }));
+
+  const now = new Date();
+  const adventYear = getAdventYear();
   const daysConfig = loadDaysConfig();
   const byDay = daysConfig.map((dc) => {
+    const availability = getDayAvailability(dc.day, now, adventYear);
     const entries = users
       .map((u) => {
         const p = u.progress.find((item) => item.day === dc.day);
@@ -71,6 +83,9 @@ export async function GET() {
             createdAt: a.createdAt.toISOString(),
           }));
 
+        const effectiveIsPractice =
+          p.isPractice || (p.status === "IN_PROGRESS" && availability !== "ACTIVE");
+
         return {
           userId: u.id,
           discordId: u.discordId,
@@ -78,10 +93,11 @@ export async function GET() {
           globalName: u.globalName,
           avatar: u.avatar,
           isAdmin: isAdminDiscordId(u.discordId),
+          isExcluded: u.isExcluded,
           currentStep: p.currentStep,
           status: p.status,
           score: p.score,
-          isPractice: p.isPractice,
+          isPractice: effectiveIsPractice,
           startedAt: p.createdAt.toISOString(),
           solvedAt: p.solvedAt ? p.solvedAt.toISOString() : null,
           attempts: userAttempts,
@@ -100,7 +116,7 @@ export async function GET() {
   });
 
   return NextResponse.json({
-    globalLeaderboard,
+    globalLeaderboard: rankedLeaderboard,
     byDay,
   });
 }

@@ -75,16 +75,21 @@ export async function GET(request: NextRequest) {
         discordId: u.discordId,
         username: u.username,
         globalName: u.globalName ?? "",
+        isExcluded: u.isExcluded,
         totalScore: u.progress.reduce((s, p) => s + p.score, 0),
         completedDays: u.progress.filter(
           (p) => p.status === "WON" || p.status === "LOST"
         ).length,
         wonDays: u.progress.filter((p) => p.status === "WON").length,
       }))
-      .sort((a, b) => b.totalScore - a.totalScore || b.wonDays - a.wonDays);
+      .sort((a, b) => {
+        if (a.isExcluded !== b.isExcluded) return a.isExcluded ? 1 : -1;
+        return b.totalScore - a.totalScore || b.wonDays - a.wonDays;
+      });
 
-    const rows = ranked.map((r, i) => [
-      i + 1,
+    let rank = 0;
+    const rows = ranked.map((r) => [
+      r.isExcluded ? "Hors classement" : ++rank,
       r.discordId,
       r.username,
       r.globalName,
