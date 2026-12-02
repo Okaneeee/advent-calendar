@@ -24,7 +24,6 @@
       "title": "Jour 2 - Extrait audio",
       "prompt": "Devinez le titre de cette chanson !",
       "answer": "rasen",
-      "aliases": ["Rasen", "Spiral", "らせん", "蝸旋"],
       "revealLabel": "Rasen (蝸旋)",
       "media": {
         "sourceFile": "day2_audio.mp3",
@@ -41,7 +40,6 @@
       "title": "Jour 3 - Extrait vidéo",
       "prompt": "De quel MV provient cet extrait vidéo ?",
       "answer": "usseewa-piano",
-      "aliases": ["Usseewa", "Ussewa", "Usseewa Piano", "Ussewa Piano", "うっせぇわ", "Shut Up"],
       "revealLabel": "Usseewa (うっせぇわ) Piano Ver.",
       "media": {
         "sourceFile": "day3_video.mp4",
