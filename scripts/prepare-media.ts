@@ -235,6 +235,7 @@ function processVideoDay(dayConfig: DayConfig, sourcePath: string, outDir: strin
   const focusX = dayConfig.media.focusX ?? 0.5;
   const focusY = dayConfig.media.focusY ?? 0.5;
   const zoomLevels = dayConfig.media.zoomLevels ?? [0.16, 0.28, 0.45, 0.68, 0.88];
+  const muteClues = Boolean(dayConfig.media.mute);
 
   const { width, height } = getVideoDimensions(sourcePath);
 
@@ -256,6 +257,7 @@ function processVideoDay(dayConfig: DayConfig, sourcePath: string, outDir: strin
     const outH = Math.max(32, Math.floor(((outW * cropH) / cropW) / 2) * 2);
 
     const outFile = path.join(outDir, `step-${i + 1}.${ext}`);
+    const audioArgs = muteClues ? ["-an"] : ["-c:a", "aac"];
     runFfmpeg([
       "-ss",
       String(startTime),
@@ -271,8 +273,7 @@ function processVideoDay(dayConfig: DayConfig, sourcePath: string, outDir: strin
       "libx264",
       "-pix_fmt",
       "yuv420p",
-      "-c:a",
-      "aac",
+      ...audioArgs,
       "-movflags",
       "+faststart",
       outFile,

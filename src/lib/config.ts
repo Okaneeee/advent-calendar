@@ -15,6 +15,7 @@ export interface DayMediaConfig {
   startTime?: number;
   durations?: number[];
   revealDuration?: number;
+  mute?: boolean;
 }
 
 export interface DayConfig {
