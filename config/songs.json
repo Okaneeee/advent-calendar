@@ -10,10 +10,60 @@
     ]
   },
   {
+    "id": "usseewa-giga-remix",
+    "title": "Usseewa (うっせぇわ) [Giga Remix]",
+    "aliases": [
+      "Usseewa",
+      "Ussewa",
+      "Usseewa Remix",
+      "Ussewa Remix",
+      "うっせぇわ",
+      "Shut Up"
+    ]
+  },
+  {
+    "id": "usseewa-first-take",
+    "title": "Usseewa (うっせぇわ) / The First Take",
+    "aliases": [
+      "Usseewa",
+      "Ussewa",
+      "Usseewa The First Take",
+      "Ussewa The First Take",
+      "Usseewa First Take",
+      "Ussewa First Take",
+      "うっせぇわ",
+      "Shut Up"
+    ]
+  },
+  {
+    "id": "usseewa-piano",
+    "title": "Usseewa (うっせぇわ) Piano Ver.",
+    "aliases": [
+      "Usseewa",
+      "Ussewa",
+      "Usseewa Piano",
+      "Ussewa Piano",
+      "うっせぇわ",
+      "Shut Up"
+    ],
+    "link": "https://www.youtube.com/watch?v=G_jdDwi3Otw"
+  },
+  {
     "id": "odo",
     "title": "Odo (踊)",
     "aliases": [
       "Odo",
+      "踊",
+      "Dance"
+    ]
+  },
+  {
+    "id": "odo-bon-odo-remix",
+    "title": "Odo (踊) (Bon-Odo Remix)",
+    "aliases": [
+      "Odo",
+      "Odo Remix",
+      "Bon-Odo",
       "踊",
       "Dance"
     ]
@@ -50,10 +100,37 @@
     ]
   },
   {
+    "id": "yoru-no-pierrot-remix",
+    "title": "Yoru no Pierrot (夜のピエロ) [TeddyLoid Remix]",
+    "aliases": [
+      "Yoru no Pierrot",
+      "Yoru no Piero",
+      "Yoru no Pierrot Remix",
+      "Yoru no Piero Remix",
+      "Yorunopierrot",
+      "Yorunopiero",
+      "夜のピエロ",
+      "Pierrot of the Night"
+    ]
+  },
+  {
     "id": "aitakute",
     "title": "Aitakute (会いたくて)",
     "aliases": [
       "Aitakute",
+      "会いたくて",
+      "I Want to See You"
+    ]
+  },
+  {
+    "id": "aitakute-piano-strings",
+    "title": "Aitakute (会いたくて) (Piano & Strings Version)",
+    "aliases": [
+      "Aitakute",
+      "Aitakute Piano & Strings",
+      "Aitakute Piano Strings",
+      "Aitakute Piano",
+      "Aitakute Strings",
       "会いたくて",
       "I Want to See You"
     ]
@@ -203,6 +280,64 @@
       "Sho",
       "Shou",
       "唱"
+    ]
+  },
+  {
+    "id": "show-remix",
+    "title": "Show (唱) (Jax Jones Remix)",
+    "aliases": [
+      "Show",
+      "Sho",
+      "Shou",
+      "唱",
+      "Show Remix",
+      "Sho Remix",
+      "Shou Remix"
+    ]
+  },
+  {
+    "id": "show-remix-extended-mix",
+    "title": "Show (唱) (Jax Jones Remix / Extended Mix)",
+    "aliases": [
+      "Show",
+      "Sho",
+      "Shou",
+      "唱",
+      "Show Remix",
+      "Sho Remix",
+      "Shou Remix",
+      "Show Extended Mix",
+      "Sho Extended Mix",
+      "Shou Extended Mix"
+    ]
+  },
+  {
+    "id": "show-another-story",
+    "title": "Show (唱) Another Story",
+    "aliases": [
+      "Show",
+      "Sho",
+      "Shou",
+      "唱",
+      "Show Another Story",
+      "Sho Another Story",
+      "Shou Another Story"
+    ]
+  },
+  {
+    "id": "show-slowed-down",
+    "title": "Show (唱) (Slowed Down)",
+    "aliases": [
+      "Show",
+      "Sho",
+      "Shou",
+      "唱",
+      "Show Slowed",
+      "Sho Slowed",
+      "Shou Slowed",
+      "Show Slowed Down",
+      "Sho Slowed Down",
+      "Shou Slowed Down"
     ]
   },
   {
@@ -668,12 +803,13 @@
   },
   {
     "id": "kimi-no-taion",
-    "title": "Kimi no Taion (キミの体温)",
+    "title": "Kimi no Taion (君の体温)",
     "aliases": [
       "Kimi no Taion",
-      "キミの体温",
+      "君の体温",
       "Your Body Temperature"
-    ]
+    ],
+    "link": "https://www.nicovideo.jp/watch/sm30407954"
   },
   {
     "id": "kinmokusei",
@@ -785,9 +921,16 @@
     "title": "Stay Gold",
     "aliases": [
       "Stay Gold",
-      "ステイ・ゴールド",
-      "Jax Jones",
-      "Beyblade X"
+      "ステイ・ゴールド"
+    ]
+  },
+  {
+    "id": "stay-gold-remix",
+    "title": "Stay Gold (Jax Jones Remix)",
+    "aliases": [
+      "Stay Gold",
+      "Stay Gold Remix",
+      "ステイ・ゴールド"
     ]
   },
   {
@@ -1029,7 +1172,8 @@
       "Wagamama",
       "wagamama",
       "ワガママ"
-    ]
+    ],
+    "link": "https://x.com/ado1024imokenp/status/966991102996656128"
   },
   {
     "id": "kitto-coaster",
@@ -1050,5 +1194,139 @@
       "Say Yo!",
       "say yo"
     ]
+  },
+  {
+    "id": "fool-fool-fool",
+    "title": "Fool Fool Fool (フールフールフール)",
+    "aliases": [
+      "Fool Fool Fool",
+      "fool fool fool",
+      "フールフールフール"
+    ]
+  },
+  {
+    "id": "star-night-snow",
+    "title": "Star Night Snow (スターナイトスノウ)",
+    "aliases": [
+      "Star Night Snow",
+      "star night snow",
+      "スターナイトスノウ"
+    ],
+    "link": "https://www.nicovideo.jp/watch/sm31014792"
+  },
+  {
+    "id": "strangers",
+    "title": "Strangers",
+    "aliases": [
+      "Strangers",
+      "strangers"
+    ],
+    "link": "https://www.nicovideo.jp/watch/sm31324700"
+  },
+  {
+    "id": "disease-called-love",
+    "title": "The Disease Called Love (病名は愛だった)",
+    "aliases": [
+      "The Disease Called Love",
+      "the disease called love",
+      "病名は愛だった",
+      "Byoumeiha Aidatta",
+      "byoumeiha aidatta",
+      "Byoumei wa Ai Datta",
+      "byoumei wa ai datta"
+    ],
+    "link": "https://x.com/ado1024imokenp/status/930022264484933633"
+  },
+  {
+    "id": "doting",
+    "title": "Doting (愛及屋烏)",
+    "aliases": [
+      "Doting",
+      "doting",
+      "愛及屋烏",
+      "Aikyuuokuu",
+      "aikyuuokuu",
+      "Aikyuuoku",
+      "aikyuuoku",
+      "Aikyuoku",
+      "aikyuoku",
+      "Aikyuokuu",
+      "aikyuokuu"
+    ],
+    "link": "https://x.com/ado1024imokenp/status/938715853574479872"
+  },
+  {
+    "id": "deep-coma",
+    "title": "deep coma (深昏睡)",
+    "aliases": [
+      "Deep Coma",
+      "deep coma",
+      "深昏睡"
+    ],
+    "link": "https://www.nicovideo.jp/watch/sm32488469"
+  },
+  {
+    "id": "dscf",
+    "title": "DSCF (妄想感傷代償連盟) -One chorus ver.-",
+    "aliases": [
+      "DSCF",
+      "dscf",
+      "MKDR",
+      "mkdr",
+      "妄想感傷代償連盟"
+    ],
+    "link": "https://x.com/ado1024imokenp/status/956844493717712896"
+  },
+  {
+    "id": "watashi-no-r",
+    "title": "Watashi no R (わたしのアール)",
+    "aliases": [
+      "Watashi no R",
+      "watashi no r",
+      "わたしのアール"
+    ],
+    "link": "https://www.nicovideo.jp/watch/sm32677441"
+  },
+  {
+    "id": "liar-dance",
+    "title": "Liar Dance (ライアーダンス)",
+    "aliases": [
+      "Liar Dance",
+      "liar dance",
+      "ライアーダンス"
+    ],
+    "link": "https://x.com/ado1024imokenp/status/961926939194793985"
+  },
+  {
+    "id": "nounai-kakumei-girl",
+    "title": "Nounai Kakumei Girl (脳内革命ガール)",
+    "aliases": [
+      "Nounai Kakumei Girl",
+      "nounai kakumei girl",
+      "脳内革命ガール"
+    ],
+    "link": "https://www.youtube.com/watch?v=tYMSo9gW8Ks"
+  },
+  {
+    "id": "bad-dance-hall",
+    "title": "Bad Dance Hall (バッド・ダンス・ホール)",
+    "aliases": [
+      "Bad Dance Hall",
+      "bad dance hall",
+      "バッド・ダンス・ホール",
+      "バッド ダンス ホール",
+      "バッドダンスホール"
+    ],
+    "link": "https://www.nicovideo.jp/watch/sm32932556"
+  },
+  {
+    "id": "uminaoshi",
+    "title": "Uminaoshi (うみなおし)",
+    "aliases": [
+      "Uminaoshi",
+      "uminaoshi",
+      "うみなおし"
+    ],
+    "link": "https://www.youtube.com/watch?v=cfVYSHvAhaQ"
   }
 ]
