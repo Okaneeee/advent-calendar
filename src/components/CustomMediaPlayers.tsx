@@ -20,14 +20,16 @@ function formatTime(seconds: number): string {
 
 function formatDuration(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
-  if (seconds < 1 || (seconds < 10 && Math.abs(seconds - Math.round(seconds)) >= 0.01)) {
-    const mins = Math.floor(seconds / 60);
-    const rem = seconds % 60;
+  // Trim tiny container/AAC frame-padding overshoots (e.g. 0.54s -> 0.50s, 7.05s -> 7s)
+  const clean = Math.floor(seconds * 10 + 0.001) / 10;
+  if (clean < 1 || (clean < 10 && Math.abs(clean - Math.round(clean)) >= 0.01)) {
+    const mins = Math.floor(clean / 60);
+    const rem = clean % 60;
     const whole = Math.floor(rem);
     const hundredths = Math.round((rem - whole) * 100);
     return `${mins}:${String(whole).padStart(2, "0")}.${String(hundredths).padStart(2, "0")}`;
   }
-  const totalSecs = Math.round(seconds);
+  const totalSecs = Math.round(clean);
   const mins = Math.floor(totalSecs / 60);
   const secs = totalSecs % 60;
   return `${mins}:${String(secs).padStart(2, "0")}`;
