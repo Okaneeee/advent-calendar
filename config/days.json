@@ -38,20 +38,21 @@
       "day": 3,
       "type": "video",
       "answerMode": "autocomplete",
-      "title": "Jour 3 - Extrait MV",
-      "prompt": "Reconnaissez-vous ce clip vidéo (MV) d'Ado ?",
-      "answer": "odo",
-      "aliases": ["Odo", "踊"],
-      "revealLabel": "Odo (踊) - Exemple vidéo",
+      "title": "Jour 3 - Extrait vidéo",
+      "prompt": "De quel MV provient cet extrait vidéo ?",
+      "answer": "usseewa-piano",
+      "aliases": ["Usseewa", "Ussewa", "Usseewa Piano", "Ussewa Piano", "うっせぇわ", "Shut Up"],
+      "revealLabel": "Usseewa (うっせぇわ) Piano Ver.",
       "media": {
-        "sourceFile": "sample-video.mp4",
+        "sourceFile": "day3_video.mp4",
         "extension": "mp4",
-        "startTime": 0,
-        "durations": [0.5, 1, 2, 5, 10],
-        "revealDuration": 14,
-        "focusX": 0.5,
-        "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+        "startTime": 75,
+        "durations": [0.5, 1.5, 3, 7, 10],
+        "revealDuration": 60,
+        "focusX": 0.54,
+        "focusY": 0.28,
+        "zoomLevels": [0.1, 0.24, 0.425, 0.68, 0.88],
+        "mute": true
       }
     },
     {
@@ -68,7 +69,8 @@
         "extension": "png",
         "focusX": 0.5,
         "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
+        "mute": false
       }
     },
     {
@@ -119,7 +121,8 @@
         "extension": "png",
         "focusX": 0.5,
         "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
+        "mute": false
       }
     },
     {
@@ -153,7 +156,8 @@
         "extension": "png",
         "focusX": 0.5,
         "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
+        "mute": false
       }
     },
     {
@@ -204,7 +208,8 @@
         "extension": "png",
         "focusX": 0.5,
         "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
+        "mute": false
       }
     },
     {
@@ -255,7 +260,8 @@
         "extension": "png",
         "focusX": 0.5,
         "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
+        "mute": false
       }
     },
     {
@@ -306,7 +312,8 @@
         "extension": "png",
         "focusX": 0.5,
         "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
+        "mute": false
       }
     },
     {
@@ -357,7 +364,8 @@
         "extension": "png",
         "focusX": 0.5,
         "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
+        "mute": false
       }
     },
     {
