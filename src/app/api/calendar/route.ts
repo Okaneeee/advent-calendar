@@ -52,7 +52,15 @@ export async function GET(request: NextRequest) {
 
   const days = daysConfig.map((d) => {
     const availability = getDayAvailability(d.day, now, adventYear);
-    const prog = progressMap.get(d.day) ?? null;
+    const rawProg = progressMap.get(d.day) ?? null;
+    const prog = rawProg
+      ? {
+          ...rawProg,
+          isPractice:
+            rawProg.isPractice ||
+            (rawProg.status === "IN_PROGRESS" && availability !== "ACTIVE"),
+        }
+      : null;
 
     return {
       day: d.day,
