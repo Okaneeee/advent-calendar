@@ -1,26 +1,13 @@
-import { DayConfig, loadSongsConfig } from "./config";
-import { isFreeTextMatch, normalizeText } from "./matching";
+import { DayConfig } from "./config";
+import { isFreeTextMatch } from "./matching";
 
 export function validateDayGuess(dayConfig: DayConfig, rawGuess: string): boolean {
   const guess = rawGuess.trim();
   if (!guess) return false;
 
   if (dayConfig.answerMode === "autocomplete") {
-    const songs = loadSongsConfig();
-    const targetSong = songs.find((s) => s.id === dayConfig.answer);
-    const candidates: string[] = [dayConfig.answer, ...(dayConfig.aliases ?? [])];
-
-    if (targetSong) {
-      if (guess === targetSong.id) return true;
-      candidates.push(targetSong.title, ...targetSong.aliases);
-    }
-
-    // Exact normalized match or fuzzy match on song titles/aliases
-    const normGuess = normalizeText(guess);
-    for (const c of candidates) {
-      if (normalizeText(c) === normGuess) return true;
-    }
-    return isFreeTextMatch(guess, candidates);
+    // Strictly require exact song ID selected from autocomplete
+    return guess === dayConfig.answer;
   }
 
   // free-text mode

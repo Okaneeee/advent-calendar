@@ -128,7 +128,7 @@ export function DayGame({
     if (!data || submitting) return;
     const guessToSend =
       data.answerMode === "autocomplete"
-        ? selectedSongId || inputValue.trim()
+        ? selectedSongId ?? ""
         : inputValue.trim();
 
     if (!skip && !guessToSend) return;
@@ -464,7 +464,12 @@ export function DayGame({
 
                     <button
                       type="submit"
-                      disabled={submitting || !inputValue.trim()}
+                      disabled={
+                        submitting ||
+                        (data.answerMode === "autocomplete"
+                          ? !selectedSongId
+                          : !inputValue.trim())
+                      }
                       className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Send className="h-4 w-4" />

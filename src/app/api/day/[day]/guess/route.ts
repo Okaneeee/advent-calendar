@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { getDayConfig } from "@/lib/config";
+import { getDayConfig, loadSongsConfig } from "@/lib/config";
 import { calculateScore, validateDayGuess } from "@/lib/game";
 import { prisma } from "@/lib/prisma";
 import { getAdventYear, getDayAvailability } from "@/lib/time";
@@ -54,6 +54,16 @@ export async function POST(
       { error: "Veuillez saisir une réponse ou passer à l'indice suivant." },
       { status: 400 }
     );
+  }
+
+  if (!isSkip && dayConfig.answerMode === "autocomplete") {
+    const validIds = new Set(loadSongsConfig().map((s) => s.id));
+    if (!validIds.has(rawGuess)) {
+      return NextResponse.json(
+        { error: "Veuillez sélectionner une chanson dans la liste proposée." },
+        { status: 400 }
+      );
+    }
   }
 
   // Admin Preview Mode: validate without touching SQLite
