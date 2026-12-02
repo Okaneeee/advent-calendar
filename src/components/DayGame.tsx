@@ -111,6 +111,14 @@ export function DayGame({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [day, preview, previewReady]);
 
+  const songTitleById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const s of data?.songs ?? []) {
+      map.set(s.id, s.title);
+    }
+    return map;
+  }, [data?.songs]);
+
   const filteredSongs = useMemo(() => {
     if (!data || data.answerMode !== "autocomplete") return [];
     const q = inputValue.trim().toLowerCase();
@@ -505,7 +513,9 @@ export function DayGame({
                           Indice {a.step}
                         </span>
                         <span className="font-medium text-slate-200">
-                          {a.isSkip ? "Passé (Skip)" : a.guess}
+                          {a.isSkip
+                            ? "Passé (Skip)"
+                            : (songTitleById.get(a.guess) ?? a.guess)}
                         </span>
                         {a.isCorrect ? (
                           <CheckCircle2 className="h-4 w-4 text-emerald-400" />
