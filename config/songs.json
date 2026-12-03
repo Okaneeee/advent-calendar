@@ -280,19 +280,41 @@
       "Sho",
       "Shou",
       "唱"
-    ]
+    ],
+    "link": "https://www.youtube.com/watch?v=pgXpM4l_MwI"
   },
   {
-    "id": "show-remix",
+    "id": "show-jax-jones-remix",
     "title": "Show (唱) (Jax Jones Remix)",
     "aliases": [
       "Show",
       "Sho",
       "Shou",
       "唱",
+      "唱 Remix",
       "Show Remix",
       "Sho Remix",
-      "Shou Remix"
+      "Shou Remix",
+      "Show Jax Jones Remix",
+      "Sho Jax Jones Remix",
+      "Shou Jax Jones Remix"
+    ]
+  },
+  {
+    "id": "show-teddyloid-remix",
+    "title": "Show (唱) (TeddyLoid Remix)",
+    "aliases": [
+      "Show",
+      "Sho",
+      "Shou",
+      "唱",
+      "唱 Remix",
+      "Show Remix",
+      "Sho Remix",
+      "Shou Remix",
+      "Show TeddyLoid Remix",
+      "Sho TeddyLoid Remix",
+      "Shou TeddyLoid Remix"
     ]
   },
   {
@@ -308,7 +330,10 @@
       "Shou Remix",
       "Show Extended Mix",
       "Sho Extended Mix",
-      "Shou Extended Mix"
+      "Shou Extended Mix",
+      "Show Jax Jones Remix",
+      "Sho Jax Jones Remix",
+      "Shou Jax Jones Remix"
     ]
   },
   {
@@ -325,6 +350,22 @@
     ]
   },
   {
+    "id": "show-sped-up",
+    "title": "Show (唱) (Sped Up)",
+    "aliases": [
+      "Show",
+      "Sho",
+      "Shou",
+      "唱",
+      "Show Sped",
+      "Sho Sped",
+      "Shou Sped",
+      "Show Sped Up",
+      "Sho Sped Up",
+      "Shou Sped Up"
+    ]
+  },
+  {
     "id": "show-slowed-down",
     "title": "Show (唱) (Slowed Down)",
     "aliases": [
@@ -338,6 +379,47 @@
       "Show Slowed Down",
       "Sho Slowed Down",
       "Shou Slowed Down"
+    ]
+  },
+  {
+    "id": "show-stripped",
+    "title": "Show (唱) Stripped",
+    "aliases": [
+      "Show",
+      "Sho",
+      "Shou",
+      "唱",
+      "Show Stripped",
+      "Sho Stripped",
+      "Shou Stripped"
+    ]
+  },
+  {
+    "id": "show-instrumental",
+    "title": "Show (唱) Instrumental",
+    "aliases": [
+      "Show",
+      "Sho",
+      "Shou",
+      "唱",
+      "唱 Instrumental",
+      "Show Instrumental",
+      "Sho Instrumental",
+      "Shou Instrumental"
+    ],
+    "link": "https://www.youtube.com/watch?v=hvMxyUE-XOI"
+  },
+  {
+    "id": "show-a-cappella",
+    "title": "Show (唱) A Cappella",
+    "aliases": [
+      "Show",
+      "Sho",
+      "Shou",
+      "唱",
+      "Show A Cappella",
+      "Sho A Cappella",
+      "Shou A Cappella"
     ]
   },
   {
@@ -1321,5 +1403,25 @@
       "うみなおし"
     ],
     "link": "https://www.youtube.com/watch?v=cfVYSHvAhaQ"
+  },
+  {
+    "id": "sugarvine",
+    "title": "Sugarvine (シュガーバイン)",
+    "aliases": [
+      "Sugarvine",
+      "sugarvine",
+      "シュガーバイン"
+    ],
+    "link": "https://www.youtube.com/watch?v=OyrXt_XnHEE"
+  },
+  {
+    "id": "interviewer",
+    "title": "Interviewer (インタビュア)",
+    "aliases": [
+      "Interviewer",
+      "interviewer",
+      "インタビュア"
+    ],
+    "link": "https://www.youtube.com/watch?v=OyrXt_XnHEE"
   }
 ]
