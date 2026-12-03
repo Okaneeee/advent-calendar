@@ -57,18 +57,17 @@
       "day": 4,
       "type": "image",
       "answerMode": "free-text",
-      "title": "Jour 4 - À configurer",
+      "title": "Jour 4 - Image",
       "prompt": "Indice visuel du jour 4.",
-      "answer": "Chando",
-      "aliases": ["ado", "chando"],
-      "revealLabel": "Jour 4 (Placeholder)",
+      "answer": "Mirage",
+      "aliases": ["ado mirage", "mirage", "Ado Mirage", "Mirage", "蜃気楼", "しんきろう", "Shinkirou", "Ado LIVE TOUR 2022-2023 蜃気楼", "Ado LIVE TOUR 2022-2023", "mirage tour", "Mirage Tour", "Ado LIVE TOUR 2022-2023 Mirage", "Ado Mirage Tour", "ado mirage tour", "tour mirage", "Tour Mirage", "Tour Mirage Ado", "tour mirage ado", "Mirage Ado Tour", "Mirage Ado", "mirage ado", "ado tour mirage", "tour ado mirage"],
+      "revealLabel": "Ado LIVE TOUR 2022-2023 \"Mirage\" (蜃気楼) ",
       "media": {
-        "sourceFile": "source.png",
+        "sourceFile": "day04_image.png",
         "extension": "png",
-        "focusX": 0.5,
-        "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
-        "mute": false
+        "focusX": 0.6,
+        "focusY": 0.35,
+        "zoomLevels": [0.08, 0.2, 0.4, 0.7, 0.91]
       }
     },
     {
