@@ -74,17 +74,17 @@
       "day": 5,
       "type": "audio",
       "answerMode": "autocomplete",
-      "title": "Jour 5 - À configurer",
-      "prompt": "Extrait audio du jour 5.",
-      "answer": "show",
-      "aliases": ["Show", "唱"],
-      "revealLabel": "Jour 5 (Placeholder)",
+      "title": "Jour 5 - Extrait audio",
+      "prompt": "Devinez le titre de cette chanson !",
+      "answer": "show-instrumental",
+      "aliases": ["Show", "Sho", "Shou", "唱", "唱 Instrumental", "Show Instrumental", "Sho Instrumental", "Shou Instrumental"],
+      "revealLabel": "Show (唱) Instrumental",
       "media": {
-        "sourceFile": "source.mp3",
+        "sourceFile": "day05_audio.mp3",
         "extension": "mp3",
-        "startTime": 10,
-        "durations": [0.5, 1, 2, 5, 10],
-        "revealDuration": 20
+        "startTime": 19.3,
+        "durations": [0.5, 1.5, 3, 7, 10],
+        "revealDuration": 60
       }
     },
     {
