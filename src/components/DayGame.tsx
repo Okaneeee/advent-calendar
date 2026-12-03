@@ -119,6 +119,14 @@ export function DayGame({
     return map;
   }, [data?.songs]);
 
+  const guessedSongIds = useMemo(() => {
+    const set = new Set<string>();
+    for (const a of data?.attempts ?? []) {
+      if (!a.isSkip) set.add(a.guess);
+    }
+    return set;
+  }, [data?.attempts]);
+
   const filteredSongs = useMemo(() => {
     if (!data || data.answerMode !== "autocomplete") return [];
     const q = inputValue.trim().toLowerCase();
@@ -126,11 +134,12 @@ export function DayGame({
     return data.songs
       .filter(
         (s) =>
-          s.title.toLowerCase().includes(q) ||
-          s.aliases.some((a) => a.toLowerCase().includes(q))
+          !guessedSongIds.has(s.id) &&
+          (s.title.toLowerCase().includes(q) ||
+            s.aliases.some((a) => a.toLowerCase().includes(q)))
       )
       .slice(0, 10);
-  }, [data, inputValue]);
+  }, [data, inputValue, guessedSongIds]);
 
   const submitGuess = async (skip: boolean) => {
     if (!data || submitting) return;

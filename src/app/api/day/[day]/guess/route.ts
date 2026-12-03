@@ -114,6 +114,16 @@ export async function POST(
       return { error: "Ce jour est déjà terminé.", status: 400 as const };
     }
 
+    if (!isSkip && dayConfig.answerMode === "autocomplete") {
+      const alreadyTried = await tx.attempt.findFirst({
+        where: { userId: user.userId, day, guess: rawGuess, isSkip: false },
+        select: { id: true },
+      });
+      if (alreadyTried) {
+        return { error: "Vous avez déjà proposé cette chanson.", status: 400 as const };
+      }
+    }
+
     const step = progress.currentStep;
     const isPractice = progress.isPractice || availability !== "ACTIVE";
     const isCorrect = isSkip ? false : validateDayGuess(dayConfig, rawGuess);
