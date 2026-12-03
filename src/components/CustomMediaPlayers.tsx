@@ -274,31 +274,39 @@ export function CustomVideoPlayer({ src }: { src: string }) {
     <div
       ref={containerRef}
       onContextMenu={(e) => e.preventDefault()}
-      className="group relative w-full overflow-hidden rounded-2xl border border-amber-400/25 bg-black"
+      className={`group relative flex w-full flex-col overflow-hidden bg-black ${
+        isFullscreen
+          ? "h-screen w-screen"
+          : "rounded-2xl border border-amber-400/25"
+      }`}
     >
-      <video
-        ref={videoRef}
-        src={src}
-        playsInline
-        disablePictureInPicture
-        onClick={togglePlay}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
-        onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-        onEnded={() => setPlaying(false)}
-        className="max-h-[420px] w-full cursor-pointer object-contain"
-      />
-
-      {/* Center Play Overlay when paused */}
-      {!playing && (
-        <button
-          type="button"
+      <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-black">
+        <video
+          ref={videoRef}
+          src={src}
+          playsInline
+          disablePictureInPicture
           onClick={togglePlay}
-          aria-label="Lire la vidéo"
-          className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full border border-amber-300/60 bg-[#071029]/85 text-[#f5c451] shadow-xl backdrop-blur-sm transition hover:scale-110"
-        >
-          <Play className="ml-1 h-7 w-7 fill-current" />
-        </button>
-      )}
+          onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
+          onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+          onEnded={() => setPlaying(false)}
+          className={`w-full cursor-pointer object-contain ${
+            isFullscreen ? "h-full" : "max-h-[420px]"
+          }`}
+        />
+
+        {/* Center Play Overlay when paused */}
+        {!playing && (
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-label="Lire la vidéo"
+            className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full border border-amber-300/60 bg-[#071029]/85 text-[#f5c451] shadow-xl backdrop-blur-sm transition hover:scale-110"
+          >
+            <Play className="ml-1 h-7 w-7 fill-current" />
+          </button>
+        )}
+      </div>
 
       {/* Custom Bottom Controls */}
       <div className="flex flex-col gap-2 border-t border-blue-500/20 bg-[#071029]/95 px-4 py-2.5 backdrop-blur-md">
