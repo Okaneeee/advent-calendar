@@ -91,17 +91,20 @@
       "day": 6,
       "type": "video",
       "answerMode": "autocomplete",
-      "title": "Jour 6 - À configurer",
-      "prompt": "Extrait vidéo du jour 6.",
-      "answer": "new-genesis",
-      "aliases": ["New Genesis", "新時代"],
-      "revealLabel": "Jour 6 (Placeholder)",
+      "title": "Jour 6 - Extrait vidéo",
+      "prompt": "De quel MV provient cet extrait vidéo ?",
+      "answer": "gegege-no-kitaro",
+      "revealLabel": "GeGeGe no Kitaro (ゲゲゲの鬼太郎)",
       "media": {
-        "sourceFile": "source.mp4",
+        "sourceFile": "day06_video.mp4",
         "extension": "mp4",
-        "startTime": 15,
+        "startTime": 0,
         "durations": [0.5, 1, 2, 5, 10],
-        "revealDuration": 20
+        "revealDuration": 60,
+        "focusX": 0.05,
+        "focusY": 0.13,
+        "zoomLevels": [0.08, 0.24, 0.43, 0.7, 0.88],
+        "mute": true
       }
     },
     {
