@@ -152,6 +152,7 @@ npm run prepare-media -- --day=4
 
 # Ou depuis un jour spéciique (ex. jour 7 et les suivants)
 npm run prepare-media -- --from=7
+#(Accepte aussi --from=day7 ou --from-day=7)
 ```
 
 Les 5 indices découpés/rognés et la révélation sont générés dans `/storage/media/day-XX/` (hors de `/public`, servis uniquement via `/api/media/[day]/[step]`).
