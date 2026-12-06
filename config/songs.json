@@ -1158,7 +1158,8 @@
     "aliases": [
       "fairytale,",
       "Fairytale,"
-    ]
+    ],
+    "link": "https://www.youtube.com/watch?v=MhViuFoLkbs"
   },
   {
     "id": "angelseek",
@@ -1423,5 +1424,16 @@
       "インタビュア"
     ],
     "link": "https://www.youtube.com/watch?v=OyrXt_XnHEE"
+  },
+  {
+    "id": "overdose",
+    "title": "Overdose",
+    "aliases": [
+      "Overdose",
+      "overdose",
+      "Overdose Cover",
+      "overdose cover"
+    ],
+    "link": "https://www.youtube.com/watch?v=sGNkT6XyQRc"
   }
 ]
