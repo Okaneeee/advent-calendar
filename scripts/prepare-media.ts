@@ -308,7 +308,15 @@ async function main() {
   const args = process.argv.slice(2);
   const shouldGenerateSamples = args.includes("--generate-samples");
   const dayArg = args.find((a) => a.startsWith("--day="));
-  const targetDay = dayArg ? Number(dayArg.split("=")[1]) : null;
+  const fromArg = args.find(
+    (a) => a.startsWith("--from=") || a.startsWith("--from-day=")
+  );
+  const targetDay = dayArg
+    ? Number(dayArg.split("=")[1].replace(/^day/i, ""))
+    : null;
+  const fromDay = fromArg
+    ? Number(fromArg.split("=")[1].replace(/^day/i, ""))
+    : null;
 
   if (shouldGenerateSamples) {
     await generateSampleRawMedia();
@@ -322,6 +330,9 @@ async function main() {
 
   for (const dayConfig of days) {
     if (targetDay !== null && dayConfig.day !== targetDay) {
+      continue;
+    }
+    if (fromDay !== null && dayConfig.day < fromDay) {
       continue;
     }
 
