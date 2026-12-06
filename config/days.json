@@ -129,7 +129,7 @@
       "type": "video",
       "answerMode": "autocomplete",
       "title": "Jour 8 - Extrait vidéo",
-      "prompt": "Extrait vidéo du jour 8.",
+      "prompt": "De quel MV provient cet extrait vidéo ?",
       "answer": "fairytale",
       "revealLabel": "Fairytale,",
       "media": {
@@ -149,7 +149,7 @@
       "type": "audio",
       "answerMode": "autocomplete",
       "title": "Jour 9 - Extrait audio",
-      "prompt": "Indice visuel du jour 9.",
+      "prompt": "Devinez le titre de cette chanson !",
       "answer": "sugarvine",
       "revealLabel": "Sugarvine (シュガーバイン)",
       "media": {
