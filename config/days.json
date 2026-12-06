@@ -110,54 +110,54 @@
     {
       "day": 7,
       "type": "image",
-      "answerMode": "free-text",
-      "title": "Jour 7 - À configurer",
-      "prompt": "Indice visuel du jour 7.",
-      "answer": "Gira Gira",
-      "aliases": ["gira gira", "ギラギラ"],
-      "revealLabel": "Jour 7 (Placeholder)",
+      "answerMode": "autocomplete",
+      "title": "Jour 7 - Image",
+      "prompt": "De quel MV provient cette image ?",
+      "answer": "yoru-no-pierrot-remix",
+      "revealLabel": "Yoru no Pierrot (夜のピエロ) [TeddyLoid Remix]",
       "media": {
-        "sourceFile": "source.png",
+        "sourceFile": "day07_image.jpg",
         "extension": "png",
-        "focusX": 0.5,
-        "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
+        "focusX": 0.89,
+        "focusY": 0.3,
+        "zoomLevels": [0.12, 0.28, 0.45, 0.7, 0.89],
         "mute": false
       }
     },
     {
       "day": 8,
-      "type": "audio",
+      "type": "video",
       "answerMode": "autocomplete",
-      "title": "Jour 8 - À configurer",
-      "prompt": "Extrait audio du jour 8.",
-      "answer": "ashura-chan",
-      "aliases": ["Ashura-chan", "阿修羅ちゃん"],
-      "revealLabel": "Jour 8 (Placeholder)",
+      "title": "Jour 8 - Extrait vidéo",
+      "prompt": "Extrait vidéo du jour 8.",
+      "answer": "fairytale",
+      "revealLabel": "Fairytale,",
       "media": {
-        "sourceFile": "source.mp3",
-        "extension": "mp3",
-        "startTime": 5,
+        "sourceFile": "day08_video.mp4",
+        "extension": "mp4",
+        "startTime": 95,
         "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 20
-      }
-    },
-    {
-      "day": 9,
-      "type": "image",
-      "answerMode": "free-text",
-      "title": "Jour 9 - À configurer",
-      "prompt": "Indice visuel du jour 9.",
-      "answer": "Kyougen",
-      "aliases": ["kyogen", "狂言"],
-      "revealLabel": "Jour 9 (Placeholder)",
-      "media": {
-        "sourceFile": "source.png",
-        "extension": "png",
+        "revealDuration": 60,
         "focusX": 0.5,
         "focusY": 0.5,
         "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
         "mute": false
+      }
+    },
+    {
+      "day": 9,
+      "type": "audio",
+      "answerMode": "autocomplete",
+      "title": "Jour 9 - Extrait audio",
+      "prompt": "Indice visuel du jour 9.",
+      "answer": "sugarvine",
+      "revealLabel": "Sugarvine (シュガーバイン)",
+      "media": {
+        "sourceFile": "day09_audio.mp3",
+        "extension": "mp3",
+        "startTime": 102,
+        "durations": [0.5, 1.5, 3, 7, 10],
+        "revealDuration": 60
       }
     },
     {
@@ -174,7 +174,7 @@
         "extension": "mp4",
         "startTime": 10,
         "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 20
+        "revealDuration": 60
       }
     },
     {
