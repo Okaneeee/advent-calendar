@@ -61,12 +61,35 @@ export function getAdventYear(): number {
 }
 
 export function getDayUnlockDate(day: number, year = getAdventYear()): Date {
-  return parisWallClockToUtc(year, 12, day, 1, 0, 0);
+  return parisWallClockToUtc(year, 12, day, 0, 0, 0);
 }
 
 export function getDayWindowEndDate(day: number, year = getAdventYear()): Date {
-  // Dec 24 ends on Dec 25 at 01:00 Europe/Paris
-  return parisWallClockToUtc(year, 12, day + 1, 1, 0, 0);
+  // Dec 24 ends on Dec 25 at 00:00 Europe/Paris
+  return parisWallClockToUtc(year, 12, day + 1, 0, 0, 0);
+}
+
+export function getBonusUnlockDate(day: number, year = getAdventYear()): Date {
+  return parisWallClockToUtc(year, 12, day, 18, 30, 0);
+}
+
+export function isBonusUnlocked(
+  day: number,
+  now: Date = new Date(),
+  year = getAdventYear()
+): boolean {
+  return now.getTime() >= getBonusUnlockDate(day, year).getTime();
+}
+
+export function getBonusHintUnlockDate(
+  day: number,
+  hhmm: string,
+  year = getAdventYear()
+): Date {
+  const [hhStr, mmStr] = hhmm.split(":");
+  const hh = Number(hhStr) || 19;
+  const mm = Number(mmStr) || 0;
+  return parisWallClockToUtc(year, 12, day, hh, mm, 0);
 }
 
 export function getDayAvailability(
