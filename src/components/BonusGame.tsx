@@ -127,6 +127,44 @@ export function BonusGame({
     return () => clearInterval(interval);
   }, [data, day, previewQuery]);
 
+  // Poll while waiting for another solver to claim or pass the gift
+  useEffect(() => {
+    if (
+      !data ||
+      data.isAdminPreview ||
+      !data.solved ||
+      data.isHolder ||
+      data.isClaimedByMe ||
+      data.passed ||
+      data.claimStatus === "CLAIMED"
+    ) {
+      return;
+    }
+
+    const interval = setInterval(() => {
+      fetch(`/api/bonus/${day}${previewQuery}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((fresh: BonusPayload | null) => {
+          if (fresh) {
+            setData((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    claimStatus: fresh.claimStatus,
+                    isHolder: fresh.isHolder,
+                    isClaimedByMe: fresh.isClaimedByMe,
+                    giftUrl: fresh.giftUrl,
+                  }
+                : fresh
+            );
+          }
+        })
+        .catch(() => {});
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [data, day, previewQuery]);
+
   const handleRevealHint = async (hint: BonusHintItem) => {
     if (hint.unlocked && hint.text !== null) {
       setRevealedHints((prev) => ({ ...prev, [hint.time]: true }));

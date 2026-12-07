@@ -42,10 +42,24 @@ export async function GET(
     );
   }
 
-  const claim = await prisma.bonusClaim.findUnique({ where: { day } });
+  let claim = await prisma.bonusClaim.findUnique({ where: { day } });
   const solve = await prisma.bonusSolve.findUnique({
     where: { userId_day: { userId: user.userId, day } },
   });
+
+  // If gift is OPEN and someone already solved it without passing, promote earliest solver
+  if (claim && claim.status === "OPEN" && solve && !solve.passed) {
+    const nextWinner = await prisma.bonusSolve.findFirst({
+      where: { day, passed: false },
+      orderBy: { solvedAt: "asc" },
+    });
+    if (nextWinner) {
+      claim = await prisma.bonusClaim.update({
+        where: { day },
+        data: { status: "PENDING_CHOICE", holderUserId: nextWinner.userId },
+      });
+    }
+  }
   const solveCount = await prisma.bonusSolve.count({ where: { day } });
   const expired =
     isBonus3DaysElapsed(day, now, year) && solveCount > 0;

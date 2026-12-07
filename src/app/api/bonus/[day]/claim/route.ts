@@ -57,23 +57,37 @@ export async function POST(
       };
     }
 
-    // Pass the gift to the next person who answers correctly
+    // Pass the gift to the next solver in queue (if any), otherwise reopen
     await tx.bonusSolve.updateMany({
       where: { userId: user.userId, day },
       data: { passed: true },
     });
 
+    const nextWinner = await tx.bonusSolve.findFirst({
+      where: {
+        day,
+        passed: false,
+        userId: { not: user.userId },
+      },
+      orderBy: { solvedAt: "asc" },
+    });
+
     await tx.bonusClaim.update({
       where: { day },
-      data: {
-        status: "OPEN",
-        holderUserId: null,
-      },
+      data: nextWinner
+        ? {
+            status: "PENDING_CHOICE",
+            holderUserId: nextWinner.userId,
+          }
+        : {
+            status: "OPEN",
+            holderUserId: null,
+          },
     });
 
     return {
       status: 200 as const,
-      claimStatus: "OPEN",
+      claimStatus: nextWinner ? "PENDING_CHOICE" : "OPEN",
       giftUrl: null,
     };
   });
