@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUser, isAdminDiscordId } from "@/lib/auth";
-import { loadDaysConfig } from "@/lib/config";
+import { loadBonusConfig, loadDaysConfig } from "@/lib/config";
 import { prisma } from "@/lib/prisma";
 import { getAdventYear, getDayAvailability } from "@/lib/time";
 
@@ -17,6 +17,9 @@ export async function GET() {
       },
       attempts: {
         orderBy: [{ day: "asc" }, { step: "asc" }],
+      },
+      bonusAttempts: {
+        orderBy: [{ day: "asc" }, { createdAt: "asc" }],
       },
     },
   });
@@ -115,8 +118,53 @@ export async function GET() {
     };
   });
 
+  const bonusConfig = loadBonusConfig();
+  const bonusClaims = await prisma.bonusClaim.findMany();
+  const bonusSolves = await prisma.bonusSolve.findMany();
+
+  const bonuses = bonusConfig.map((bc) => {
+    const claim = bonusClaims.find((c) => c.day === bc.day);
+    const entries = users
+      .map((u) => {
+        const userBonusAttempts = u.bonusAttempts.filter((a) => a.day === bc.day);
+        const solve = bonusSolves.find(
+          (s) => s.userId === u.id && s.day === bc.day
+        );
+        if (userBonusAttempts.length === 0 && !solve) return null;
+
+        return {
+          userId: u.id,
+          discordId: u.discordId,
+          username: u.username,
+          globalName: u.globalName,
+          avatar: u.avatar,
+          isAdmin: isAdminDiscordId(u.discordId),
+          solved: Boolean(solve),
+          passed: Boolean(solve?.passed),
+          isHolder: Boolean(claim && claim.holderUserId === u.id),
+          isClaimedByMe: Boolean(claim && claim.claimedByUserId === u.id),
+          attempts: userBonusAttempts.map((a) => ({
+            id: a.id,
+            guess: a.guess,
+            isCorrect: a.isCorrect,
+            createdAt: a.createdAt.toISOString(),
+          })),
+        };
+      })
+      .filter((e): e is NonNullable<typeof e> => e !== null)
+      .sort((a, b) => Number(b.solved) - Number(a.solved));
+
+    return {
+      day: bc.day,
+      title: bc.title,
+      claimStatus: claim?.status ?? "OPEN",
+      entries,
+    };
+  });
+
   return NextResponse.json({
     globalLeaderboard: rankedLeaderboard,
     byDay,
+    bonuses,
   });
 }

@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Download,
   Eye,
+  Gift,
   MoreVertical,
   Shield,
   Sparkles,
@@ -104,12 +105,45 @@ interface DayGroup {
   entries: DayEntry[];
 }
 
+interface BonusAttemptEntry {
+  id: string;
+  guess: string;
+  isCorrect: boolean;
+  createdAt: string;
+}
+
+interface BonusAdminEntry {
+  userId: string;
+  discordId: string;
+  username: string;
+  globalName: string | null;
+  avatar: string | null;
+  isAdmin: boolean;
+  solved: boolean;
+  passed: boolean;
+  isHolder: boolean;
+  isClaimedByMe: boolean;
+  attempts: BonusAttemptEntry[];
+}
+
+interface BonusAdminGroup {
+  day: number;
+  title: string;
+  claimStatus: string;
+  entries: BonusAdminEntry[];
+}
+
 export function AdminDashboard({ user }: { user: NavbarUser }) {
   const [globalLeaderboard, setGlobalLeaderboard] = useState<GlobalRow[]>([]);
   const [byDay, setByDay] = useState<DayGroup[]>([]);
+  const [bonuses, setBonuses] = useState<BonusAdminGroup[]>([]);
   const [selectedDay, setSelectedDay] = useState<number>(() =>
     getDefaultParisAdventDay()
   );
+  const [selectedBonusDay, setSelectedBonusDay] = useState<number>(7);
+  const [expandedBonusUsers, setExpandedBonusUsers] = useState<Record<string, boolean>>({});
+  const [overridingBonusId, setOverridingBonusId] = useState<string | null>(null);
+  const [bonusFeedback, setBonusFeedback] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [overridingKey, setOverridingKey] = useState<string | null>(null);
   const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
@@ -132,6 +166,7 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
       const json = await r.json();
       setGlobalLeaderboard(json.globalLeaderboard ?? []);
       setByDay(json.byDay ?? []);
+      setBonuses(json.bonuses ?? []);
     } finally {
       setLoading(false);
     }
@@ -245,7 +280,31 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
   };
 
   const currentDayGroup = byDay.find((d) => d.day === selectedDay);
+  const currentBonusGroup = bonuses.find((b) => b.day === selectedBonusDay);
   const totalParticipations = byDay.reduce((sum, d) => sum + d.entries.length, 0);
+
+  const handleOverrideBonus = async (attemptId: string) => {
+    setOverridingBonusId(attemptId);
+    setBonusFeedback(null);
+    try {
+      const res = await fetch("/api/admin/override-bonus-attempt", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ attemptId }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setBonusFeedback(json.error ?? "Erreur lors de la validation.");
+      } else {
+        setBonusFeedback("Réponse bonus validée manuellement.");
+        await fetchDashboard();
+      }
+    } catch {
+      setBonusFeedback("Erreur réseau lors de la validation.");
+    } finally {
+      setOverridingBonusId(null);
+    }
+  };
   const topRankedScore =
     globalLeaderboard.find((r) => !r.isExcluded)?.totalScore ?? 0;
 
@@ -643,6 +702,190 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
           ) : (
             <p className="text-sm text-slate-400">
               Aucune participation enregistrée pour le Jour {selectedDay}.
+            </p>
+          )}
+        </section>
+
+        {/* Bonus Days Details + Manual Validation */}
+        <section className="rounded-3xl border border-amber-400/25 bg-[#0b1430]/90 p-6">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+                <Gift className="h-5 w-5 text-[#f5c451]" />
+                Détail des Cases Bonus
+              </h2>
+              {currentBonusGroup && (
+                <p className="mt-1 text-xs text-slate-400">
+                  {currentBonusGroup.title} • Statut du cadeau :{" "}
+                  <span className="font-semibold text-[#f5c451]">
+                    {currentBonusGroup.claimStatus === "CLAIMED"
+                      ? "Récupéré"
+                      : currentBonusGroup.claimStatus === "PENDING_CHOICE"
+                      ? "En attente de choix"
+                      : "Disponible"}
+                  </span>
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={selectedBonusDay}
+                onChange={(e) => {
+                  setSelectedBonusDay(Number(e.target.value));
+                  setExpandedBonusUsers({});
+                  setBonusFeedback(null);
+                }}
+                className="rounded-xl border border-amber-400/35 bg-[#050918] px-3 py-2 text-xs font-semibold text-white"
+              >
+                <option value={7}>Bonus 7 déc.</option>
+                <option value={14}>Bonus 14 déc.</option>
+                <option value={21}>Bonus 21 déc.</option>
+              </select>
+
+              <Link
+                href={`/bonus/${selectedBonusDay}`}
+                onClick={() => sessionStorage.setItem("ado_admin_preview", "1")}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3.5 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-500/25"
+              >
+                <Eye className="h-3.5 w-3.5" />
+                Tester en Preview
+              </Link>
+            </div>
+          </div>
+
+          {bonusFeedback && (
+            <div className="mb-4 flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-950/35 px-4 py-2.5 text-xs font-semibold text-emerald-200">
+              <Sparkles className="h-4 w-4 text-[#f5c451]" />
+              <span>{bonusFeedback}</span>
+            </div>
+          )}
+
+          {currentBonusGroup && currentBonusGroup.entries.length > 0 ? (
+            <div className="space-y-3">
+              {currentBonusGroup.entries.map((e) => {
+                const isExpanded = Boolean(expandedBonusUsers[e.userId]);
+                return (
+                  <div
+                    key={e.userId}
+                    className="overflow-hidden rounded-2xl border border-amber-400/20 bg-[#060c1f]/80 transition hover:border-amber-400/40"
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedBonusUsers((prev) => ({
+                          ...prev,
+                          [e.userId]: !prev[e.userId],
+                        }))
+                      }
+                      className="flex w-full flex-wrap items-center justify-between gap-3 p-4 text-left"
+                    >
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <img
+                          src={getAvatarSrc(e.discordId, e.avatar)}
+                          alt={e.username}
+                          className="h-7 w-7 shrink-0 rounded-full border border-amber-400/40 object-cover"
+                        />
+                        <span className="font-bold text-white">
+                          {e.globalName || e.username}
+                        </span>
+                        {e.isAdmin && (
+                          <span
+                            title="Administrateur"
+                            className="inline-flex items-center rounded-md border border-amber-400/40 bg-amber-500/15 p-0.5 text-[#f5c451]"
+                          >
+                            <Shield className="h-3.5 w-3.5" />
+                          </span>
+                        )}
+                        <span className="font-mono text-xs text-slate-400">
+                          ({e.discordId})
+                        </span>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                            e.solved
+                              ? "bg-emerald-500/20 text-emerald-300"
+                              : "bg-slate-700/50 text-slate-300"
+                          }`}
+                        >
+                          {e.solved ? "Trouvé" : "En cours"}
+                        </span>
+                        {e.isClaimedByMe && (
+                          <span className="rounded-full border border-amber-400/40 bg-amber-500/20 px-2.5 py-0.5 text-xs font-bold text-[#f5c451]">
+                            Cadeau récupéré
+                          </span>
+                        )}
+                        {e.isHolder && (
+                          <span className="rounded-full border border-sky-400/40 bg-sky-500/20 px-2.5 py-0.5 text-xs font-bold text-sky-200">
+                            Choix en cours
+                          </span>
+                        )}
+                        {e.passed && (
+                          <span className="rounded-full border border-blue-400/30 bg-blue-500/15 px-2.5 py-0.5 text-xs font-semibold text-blue-200">
+                            Cadeau laissé
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-3 text-xs text-slate-400">
+                        <span>{e.attempts.length} essai{e.attempts.length > 1 ? "s" : ""}</span>
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform duration-200 ${
+                            isExpanded ? "rotate-180 text-[#f5c451]" : ""
+                          }`}
+                        />
+                      </div>
+                    </button>
+
+                    {isExpanded && (
+                      <div className="space-y-1.5 border-t border-slate-800/80 px-4 pb-4 pt-3">
+                        {e.attempts.length === 0 ? (
+                          <p className="text-xs text-slate-500">
+                            Aucune tentative enregistrée.
+                          </p>
+                        ) : (
+                          e.attempts.map((a) => (
+                            <div
+                              key={a.id}
+                              className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#0b1430]/70 px-3 py-1.5 text-xs"
+                            >
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-[11px] text-slate-500">
+                                  {formatParisDateTime(a.createdAt)}
+                                </span>
+                                <span className="font-medium text-slate-100">
+                                  &quot;{a.guess}&quot;
+                                </span>
+                                {a.isCorrect ? (
+                                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                                ) : (
+                                  <XCircle className="h-3.5 w-3.5 text-rose-400" />
+                                )}
+                              </div>
+
+                              {!a.isCorrect && !e.solved && (
+                                <button
+                                  type="button"
+                                  disabled={overridingBonusId === a.id}
+                                  onClick={() => handleOverrideBonus(a.id)}
+                                  className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-200 transition hover:bg-emerald-500/30 disabled:opacity-50"
+                                >
+                                  {overridingBonusId === a.id
+                                    ? "Validation..."
+                                    : "Valider la réponse"}
+                                </button>
+                              )}
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-sm text-slate-400">
+              Aucune participation enregistrée pour le Bonus {selectedBonusDay} déc.
             </p>
           )}
         </section>
