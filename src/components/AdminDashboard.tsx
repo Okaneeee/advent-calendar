@@ -10,6 +10,7 @@ import {
   Eye,
   Gift,
   MoreVertical,
+  RotateCcw,
   Shield,
   Sparkles,
   Trash2,
@@ -143,6 +144,7 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
   const [selectedBonusDay, setSelectedBonusDay] = useState<number>(7);
   const [expandedBonusUsers, setExpandedBonusUsers] = useState<Record<string, boolean>>({});
   const [overridingBonusId, setOverridingBonusId] = useState<string | null>(null);
+  const [redistributingBonus, setRedistributingBonus] = useState(false);
   const [bonusFeedback, setBonusFeedback] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [overridingKey, setOverridingKey] = useState<string | null>(null);
@@ -303,6 +305,40 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
       setBonusFeedback("Erreur réseau lors de la validation.");
     } finally {
       setOverridingBonusId(null);
+    }
+  };
+
+  const handleRedistributeBonus = async (day: number) => {
+    if (
+      !window.confirm(
+        `Redistribuer le cadeau du Bonus ${day} déc. au prochain gagnant (ou le remettre en jeu) ?`
+      )
+    ) {
+      return;
+    }
+    setRedistributingBonus(true);
+    setBonusFeedback(null);
+    try {
+      const res = await fetch("/api/admin/redistribute-bonus", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ day }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setBonusFeedback(json.error ?? "Erreur lors de la redistribution.");
+      } else {
+        setBonusFeedback(
+          json.assignedToNext
+            ? "Cadeau redistribué au prochain gagnant dans la file."
+            : "Cadeau remis en jeu pour le prochain joueur qui trouvera."
+        );
+        await fetchDashboard();
+      }
+    } catch {
+      setBonusFeedback("Erreur réseau lors de la redistribution.");
+    } finally {
+      setRedistributingBonus(false);
     }
   };
   const topRankedScore =
@@ -751,6 +787,20 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                 <Eye className="h-3.5 w-3.5" />
                 Tester en Preview
               </Link>
+
+              {currentBonusGroup &&
+                (currentBonusGroup.claimStatus === "CLAIMED" ||
+                  currentBonusGroup.claimStatus === "PENDING_CHOICE") && (
+                  <button
+                    type="button"
+                    disabled={redistributingBonus}
+                    onClick={() => handleRedistributeBonus(selectedBonusDay)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-rose-400/40 bg-rose-500/15 px-3.5 py-2 text-xs font-bold text-rose-200 transition hover:bg-rose-500/25 disabled:opacity-50"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    {redistributingBonus ? "Redistribution..." : "Redistribuer le cadeau"}
+                  </button>
+                )}
             </div>
           </div>
 
