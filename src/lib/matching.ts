@@ -60,3 +60,48 @@ export function isFreeTextMatch(
 
   return false;
 }
+
+const STOP_WORDS = new Set([
+  "le", "la", "les", "l", "de", "du", "des", "d", "un", "une",
+  "par", "pour", "en", "et", "au", "aux", "a", "sur", "dans",
+  "the", "of", "by", "for", "a", "an", "in", "on", "at", "c", "est",
+]);
+
+function extractKeywords(text: string): string[] {
+  return normalizeText(text)
+    .split(" ")
+    .filter((w) => w.length > 0 && !STOP_WORDS.has(w));
+}
+
+function wordMatchesToken(keyword: string, guessWords: string[]): boolean {
+  const maxDist = keyword.length <= 4 ? 0 : 1;
+  return guessWords.some((gw) => {
+    if (gw === keyword) return true;
+    return maxDist > 0 && levenshtein(gw, keyword) <= maxDist;
+  });
+}
+
+/**
+ * Lenient keyword-based matching for Bonus levels:
+ * Matches if all essential keywords of any accepted candidate phrase
+ * appear in the user's guess (order-independent, stop-words ignored).
+ */
+export function isBonusKeywordMatch(
+  guess: string,
+  acceptedAnswers: string[]
+): boolean {
+  if (isFreeTextMatch(guess, acceptedAnswers)) return true;
+
+  const guessWords = extractKeywords(guess);
+  if (guessWords.length === 0) return false;
+
+  for (const candidate of acceptedAnswers) {
+    const keywords = extractKeywords(candidate);
+    if (keywords.length === 0) continue;
+    if (keywords.every((kw) => wordMatchesToken(kw, guessWords))) {
+      return true;
+    }
+  }
+
+  return false;
+}

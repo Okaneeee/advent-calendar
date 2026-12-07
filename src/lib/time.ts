@@ -81,6 +81,15 @@ export function isBonusUnlocked(
   return now.getTime() >= getBonusUnlockDate(day, year).getTime();
 }
 
+export function isBonus3DaysElapsed(
+  day: number,
+  now: Date = new Date(),
+  year = getAdventYear()
+): boolean {
+  const unlockAt = getBonusUnlockDate(day, year).getTime();
+  return now.getTime() >= unlockAt + 3 * 24 * 60 * 60 * 1000;
+}
+
 export function getBonusHintUnlockDate(
   day: number,
   hhmm: string,

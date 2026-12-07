@@ -65,3 +65,41 @@ export function getMediaFilePath(day: number, step: number | "reveal", ext: stri
   const name = step === "reveal" ? `reveal.${ext}` : `step-${step}.${ext}`;
   return path.join(dir, name);
 }
+
+export interface BonusHintConfig {
+  time: string; // e.g. "19:00"
+  text: string;
+}
+
+export interface BonusConfig {
+  day: number; // 7 | 14 | 21
+  title: string;
+  prompt: string;
+  answer: string;
+  aliases?: string[];
+  revealLabel: string;
+  giftUrl: string;
+  link?: string;
+  hints: BonusHintConfig[];
+  media: {
+    sourceFile: string;
+    extension: string;
+  };
+}
+
+export function loadBonusConfig(): BonusConfig[] {
+  const filePath = path.join(CONFIG_DIR, "bonus.json");
+  if (!fs.existsSync(filePath)) return [];
+  const raw = fs.readFileSync(filePath, "utf-8");
+  const parsed = JSON.parse(raw) as { bonuses: BonusConfig[] };
+  return parsed.bonuses ?? [];
+}
+
+export function getBonusConfig(day: number): BonusConfig | undefined {
+  return loadBonusConfig().find((b) => b.day === day);
+}
+
+export function getBonusMediaFilePath(day: number, ext: string): string {
+  const padded = String(day).padStart(2, "0");
+  return path.join(process.cwd(), "storage", "media", `bonus-${padded}`, `image.${ext}`);
+}
