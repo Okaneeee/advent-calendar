@@ -37,6 +37,7 @@ interface BonusPayload {
   claimStatus: "OPEN" | "PENDING_CHOICE" | "CLAIMED";
   isHolder: boolean;
   isClaimedByMe: boolean;
+  giftName?: string;
   giftUrl: string | null;
   revealLabel: string | null;
   proofLink: string | null;
@@ -211,6 +212,7 @@ export function BonusGame({
                 claimStatus: json.claimStatus,
                 isHolder: Boolean(json.isHolder),
                 isClaimedByMe: Boolean(json.isClaimedByMe),
+                giftName: json.giftName ?? prev.giftName,
                 giftUrl: json.giftUrl ?? prev.giftUrl,
                 revealLabel: json.revealLabel,
                 proofLink: json.proofLink ?? prev.proofLink,
@@ -442,8 +444,12 @@ export function BonusGame({
                         <span>Tu es le premier à trouver !</span>
                       </div>
                       <p className="mt-1 text-sm text-slate-200">
-                        Tu peux récupérer le cadeau Discord Nitro dès maintenant ou choisir
-                        de le laisser pour le prochain joueur qui trouvera la bonne réponse.
+                        Tu peux récupérer le cadeau{" "}
+                        <strong className="text-white">
+                          {data.giftName ?? "Discord Nitro"}
+                        </strong>{" "}
+                        dès maintenant ou choisir de le laisser pour le prochain joueur qui
+                        trouvera la bonne réponse.
                       </p>
                       <div className="mt-4 flex flex-wrap gap-3">
                         <button
@@ -471,7 +477,8 @@ export function BonusGame({
                   {data.isClaimedByMe && data.giftUrl && (
                     <div className="rounded-2xl border border-amber-400/60 bg-amber-500/10 p-5">
                       <h4 className="flex items-center gap-2 text-sm font-extrabold text-[#f5c451]">
-                        <Gift className="h-4 w-4" /> Ton cadeau Discord Nitro :
+                        <Gift className="h-4 w-4" /> Ton cadeau{" "}
+                        {data.giftName ?? "Discord Nitro"} :
                       </h4>
                       <div className="mt-3 flex flex-wrap items-center gap-2">
                         <a

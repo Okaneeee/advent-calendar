@@ -93,6 +93,7 @@ export async function GET(
     claimStatus: claim?.status ?? "OPEN",
     isHolder: Boolean(claim && claim.holderUserId === user.userId),
     isClaimedByMe,
+    giftName: bonusConfig.giftName ?? "Discord Nitro",
     giftUrl: isClaimedByMe ? bonusConfig.giftUrl : null,
     revealLabel: canSeeAnswer ? bonusConfig.revealLabel : null,
     proofLink: canSeeAnswer ? (bonusConfig.link ?? null) : null,

@@ -78,6 +78,7 @@ export interface BonusConfig {
   answer: string;
   aliases?: string[];
   revealLabel: string;
+  giftName?: string;
   giftUrl: string;
   link?: string;
   hints: BonusHintConfig[];

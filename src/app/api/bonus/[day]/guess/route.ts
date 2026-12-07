@@ -63,6 +63,7 @@ export async function POST(
       previewOnly: true,
       claimStatus: "OPEN",
       isHolder: isCorrect,
+      giftName: bonusConfig.giftName ?? "Discord Nitro",
       revealLabel: isCorrect ? bonusConfig.revealLabel : null,
       proofLink: isCorrect ? (bonusConfig.link ?? null) : null,
     });
@@ -110,6 +111,7 @@ export async function POST(
     claimStatus: result.status,
     isHolder: result.holderUserId === user.userId,
     isClaimedByMe: result.claimedByUserId === user.userId,
+    giftName: bonusConfig.giftName ?? "Discord Nitro",
     giftUrl: result.claimedByUserId === user.userId ? bonusConfig.giftUrl : null,
     revealLabel: bonusConfig.revealLabel,
     proofLink: bonusConfig.link ?? null,
