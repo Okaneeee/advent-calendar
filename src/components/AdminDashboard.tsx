@@ -343,7 +343,7 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                           row.isExcluded ? "opacity-60" : ""
                         }`}
                       >
-                        {row.rank !== null ? `#${row.rank}` : "—"}
+                        {row.rank !== null ? `#${row.rank}` : "-"}
                       </td>
                       <td
                         className={`py-3 pr-4 font-semibold text-white ${

@@ -273,7 +273,7 @@ export function DayGame({
               <div className="flex items-center gap-3 rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 text-sm font-medium text-amber-200">
                 <AlertTriangle className="h-5 w-5 shrink-0 text-[#f5c451]" />
                 <span>
-                  Mode entraînement (hors classement — 0 pt)
+                  Mode entraînement (hors classement - 0 pt)
                 </span>
               </div>
             )}
@@ -371,7 +371,7 @@ export function DayGame({
                     label={
                       viewedStep === "reveal"
                         ? "Extrait Révélation"
-                        : `Extrait Audio — Indice ${viewedStep}`
+                        : `Extrait Audio - Indice ${viewedStep}`
                     }
                   />
                 )}
