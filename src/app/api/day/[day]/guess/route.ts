@@ -51,7 +51,7 @@ export async function POST(
 
   if (!isSkip && !rawGuess) {
     return NextResponse.json(
-      { error: "Veuillez saisir une réponse ou passer à l'indice suivant." },
+      { error: "Saisis une réponse ou passe à l'indice suivant." },
       { status: 400 }
     );
   }
@@ -60,7 +60,7 @@ export async function POST(
     const validIds = new Set(loadSongsConfig().map((s) => s.id));
     if (!validIds.has(rawGuess)) {
       return NextResponse.json(
-        { error: "Veuillez sélectionner une chanson dans la liste proposée." },
+        { error: "Sélectionne une chanson dans la liste proposée." },
         { status: 400 }
       );
     }
@@ -120,7 +120,7 @@ export async function POST(
         select: { id: true },
       });
       if (alreadyTried) {
-        return { error: "Vous avez déjà proposé cette chanson.", status: 400 as const };
+        return { error: "Tu as déjà proposé cette chanson.", status: 400 as const };
       }
     }
 

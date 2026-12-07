@@ -35,7 +35,7 @@ export async function POST(
       claim.holderUserId !== user.userId
     ) {
       return {
-        error: "Vous n'êtes pas le détenteur actuel du cadeau.",
+        error: "Tu n'es pas le détenteur actuel du cadeau.",
         status: 403 as const,
       };
     }

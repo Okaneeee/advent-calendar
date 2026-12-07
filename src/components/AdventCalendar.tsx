@@ -175,7 +175,7 @@ export function AdventCalendar() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
         {authError && (
           <div className="mb-6 rounded-2xl border border-rose-500/40 bg-rose-950/40 px-4 py-3 text-sm text-rose-200">
-            <strong>Erreur de connexion Discord ({authError})</strong> : vérifiez que{" "}
+            <strong>Erreur de connexion Discord ({authError})</strong> : vérifie que{" "}
             <code className="rounded bg-rose-900/60 px-1.5 py-0.5">
               https://advent.owokane.xyz/api/auth/callback
             </code>{" "}
@@ -222,7 +222,7 @@ export function AdventCalendar() {
                 </h1>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
                   Chaque jour à <strong className="text-white">00h00 (Paris)</strong>, une nouvelle case
-                  s&apos;ouvre: image zoomée, extrait audio ou extrait vidéo. Trouvez la réponse en un minimum
+                  s&apos;ouvre: image zoomée, extrait audio ou extrait vidéo. Trouve la réponse en un minimum
                   d&apos;essais pour marquer des points ! Les meilleurs auront un cadeau le 25 👀
                 </p>
 
@@ -235,7 +235,7 @@ export function AdventCalendar() {
                       Se connecter avec Discord pour jouer
                     </a>
                     <span className="text-xs text-slate-400">
-                      Connexion requise pour sauvegarder votre score.
+                      Connexion requise pour sauvegarder ton score.
                     </span>
                   </div>
                 )}
@@ -262,7 +262,7 @@ export function AdventCalendar() {
                 <div className="flex items-center gap-2 text-xs text-blue-200 sm:text-sm">
                   <Eye className="h-4 w-4 text-[#f5c451]" />
                   <span>
-                    <strong>Mode Preview Admin</strong> : testez toutes les cases (même futures) sans attendre décembre.
+                    <strong>Mode Preview Admin</strong> : teste toutes les cases (même futures) sans attendre décembre.
                   </span>
                 </div>
                 <button

@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
 
   if (userId === admin.userId) {
     return NextResponse.json(
-      { error: "Vous ne pouvez pas supprimer votre propre compte admin." },
+      { error: "Tu ne peux pas supprimer ton propre compte admin." },
       { status: 400 }
     );
   }

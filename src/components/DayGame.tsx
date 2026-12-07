@@ -451,7 +451,7 @@ export function DayGame({
                         placeholder={
                           data.answerMode === "autocomplete"
                             ? "Rechercher une chanson d'Ado..."
-                            : "Saisissez votre réponse..."
+                            : "Saisis ta réponse..."
                         }
                         className="w-full rounded-xl border border-blue-500/35 bg-[#050918] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
                       />

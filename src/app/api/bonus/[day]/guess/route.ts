@@ -49,7 +49,7 @@ export async function POST(
 
   const rawGuess = typeof body.guess === "string" ? body.guess.trim() : "";
   if (!rawGuess) {
-    return NextResponse.json({ error: "Veuillez saisir une réponse." }, { status: 400 });
+    return NextResponse.json({ error: "Saisis une réponse." }, { status: 400 });
   }
 
   const isCorrect = isBonusKeywordMatch(rawGuess, [

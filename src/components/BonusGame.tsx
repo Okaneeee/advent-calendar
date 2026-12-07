@@ -112,7 +112,7 @@ export function BonusGame({
       if (!res.ok) {
         setWrongMsg(json.error ?? "Erreur lors de la validation.");
       } else if (!json.isCorrect) {
-        setWrongMsg("Mauvaise réponse, essayez encore !");
+        setWrongMsg("Mauvaise réponse, essaie encore !");
       } else {
         setGuess("");
         setData((prev) =>
@@ -314,10 +314,10 @@ export function BonusGame({
                     <div className="rounded-2xl border border-amber-400/50 bg-gradient-to-br from-amber-950/50 to-[#0b1430] p-5">
                       <div className="flex items-center gap-2 text-base font-extrabold text-[#f5c451]">
                         <Sparkles className="h-5 w-5" />
-                        <span>Vous êtes le premier à trouver !</span>
+                        <span>Tu es le premier à trouver !</span>
                       </div>
                       <p className="mt-1 text-sm text-slate-200">
-                        Vous pouvez récupérer le cadeau Discord Nitro dès maintenant ou choisir
+                        Tu peux récupérer le cadeau Discord Nitro dès maintenant ou choisir
                         de le laisser pour le prochain joueur qui trouvera la bonne réponse.
                       </p>
                       <div className="mt-4 flex flex-wrap gap-3">
@@ -346,7 +346,7 @@ export function BonusGame({
                   {data.isClaimedByMe && data.giftUrl && (
                     <div className="rounded-2xl border border-amber-400/60 bg-amber-500/10 p-5">
                       <h4 className="flex items-center gap-2 text-sm font-extrabold text-[#f5c451]">
-                        <Gift className="h-4 w-4" /> Votre cadeau Discord Nitro :
+                        <Gift className="h-4 w-4" /> Ton cadeau Discord Nitro :
                       </h4>
                       <div className="mt-3 flex flex-wrap items-center gap-2">
                         <a
@@ -371,7 +371,7 @@ export function BonusGame({
 
                   {data.passed && (
                     <div className="rounded-2xl border border-blue-400/30 bg-blue-950/35 p-4 text-sm text-blue-200">
-                      Vous avez choisi de laisser le cadeau au prochain gagnant. Merci pour votre générosité !
+                      Tu as choisi de laisser le cadeau au prochain gagnant. Merci pour ta générosité !
                     </div>
                   )}
 
@@ -379,7 +379,7 @@ export function BonusGame({
                     <div className="rounded-2xl border border-slate-700/60 bg-slate-900/50 p-4 text-sm text-slate-300">
                       {data.claimStatus === "CLAIMED"
                         ? "Le cadeau bonus a déjà été récupéré par un autre joueur."
-                        : "Un joueur qui a trouvé avant vous est actuellement en train de décider s'il récupère ou laisse le cadeau."}
+                        : "Un joueur qui a trouvé avant toi est actuellement en train de décider s'il récupère ou laisse le cadeau."}
                     </div>
                   )}
                 </div>
@@ -393,7 +393,7 @@ export function BonusGame({
                       type="text"
                       value={guess}
                       onChange={(e) => setGuess(e.target.value)}
-                      placeholder="Saisissez votre réponse (free-text)..."
+                      placeholder="Saisis ta réponse (free-text)..."
                       className="flex-1 rounded-xl border border-blue-500/35 bg-[#050918] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
                     />
                     <button
