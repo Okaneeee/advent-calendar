@@ -1,13 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { loadDaysConfig } from "@/lib/config";
+import { loadBonusConfig, loadDaysConfig } from "@/lib/config";
 import { prisma } from "@/lib/prisma";
 import {
   getAdventYear,
+  getBonusUnlockDate,
   getDayAvailability,
   getDayUnlockDate,
   getDayWindowEndDate,
   getParisNowString,
+  isBonus3DaysElapsed,
+  isBonusUnlocked,
 } from "@/lib/time";
 
 export async function GET(request: NextRequest) {
@@ -83,6 +86,37 @@ export async function GET(request: NextRequest) {
     (p) => p.status === "WON" || p.status === "LOST"
   ).length;
 
+  const bonusConfig = loadBonusConfig();
+  const bonusClaims = await prisma.bonusClaim.findMany();
+  const bonusSolves = user
+    ? await prisma.bonusSolve.findMany({ where: { userId: user.userId } })
+    : [];
+  const solveCounts = await prisma.bonusSolve.groupBy({
+    by: ["day"],
+    _count: { _all: true },
+  });
+  const solveCountMap = new Map(solveCounts.map((s) => [s.day, s._count._all]));
+
+  const bonuses = bonusConfig.map((b) => {
+    const unlocked = isBonusUnlocked(b.day, now, adventYear);
+    const claim = bonusClaims.find((c) => c.day === b.day);
+    const solve = bonusSolves.find((s) => s.day === b.day);
+    const expired =
+      isBonus3DaysElapsed(b.day, now, adventYear) &&
+      (solveCountMap.get(b.day) ?? 0) > 0;
+    return {
+      day: b.day,
+      title: unlocked || isAdminPreview ? b.title : `Bonus ${b.day} déc.`,
+      unlocked,
+      expired,
+      canPlay: Boolean(user) && (unlocked || isAdminPreview),
+      unlockAt: getBonusUnlockDate(b.day, adventYear).toISOString(),
+      claimStatus: claim?.status ?? "OPEN",
+      solvedByUser: Boolean(solve),
+      claimedByUser: Boolean(user && claim?.claimedByUserId === user.userId),
+    };
+  });
+
   return NextResponse.json({
     user,
     isAdminPreview,
@@ -91,5 +125,6 @@ export async function GET(request: NextRequest) {
     totalScore,
     completedCount,
     days,
+    bonuses,
   });
 }

@@ -1,0 +1,84 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getSessionUser } from "@/lib/auth";
+import { getBonusConfig } from "@/lib/config";
+import { prisma } from "@/lib/prisma";
+import {
+  getAdventYear,
+  getBonusHintUnlockDate,
+  isBonus3DaysElapsed,
+  isBonusUnlocked,
+} from "@/lib/time";
+
+export async function GET(
+  request: NextRequest,
+  context: { params: Promise<{ day: string }> }
+) {
+  const user = await getSessionUser();
+  if (!user) {
+    return NextResponse.json(
+      { error: "Connexion Discord requise pour jouer." },
+      { status: 401 }
+    );
+  }
+
+  const { day: dayStr } = await context.params;
+  const day = Number(dayStr);
+  const bonusConfig = getBonusConfig(day);
+  if (!bonusConfig) {
+    return NextResponse.json({ error: "Niveau bonus introuvable." }, { status: 404 });
+  }
+
+  const preview = request.nextUrl.searchParams.get("preview") === "1";
+  const isAdminPreview = user.isAdmin && preview;
+
+  const now = new Date();
+  const year = getAdventYear();
+  const unlocked = isBonusUnlocked(day, now, year);
+
+  if (!unlocked && !isAdminPreview) {
+    return NextResponse.json(
+      { error: `Ce niveau bonus ouvre le ${day} décembre à 18h30 (Paris).` },
+      { status: 403 }
+    );
+  }
+
+  const claim = await prisma.bonusClaim.findUnique({ where: { day } });
+  const solve = await prisma.bonusSolve.findUnique({
+    where: { userId_day: { userId: user.userId, day } },
+  });
+  const solveCount = await prisma.bonusSolve.count({ where: { day } });
+  const expired =
+    isBonus3DaysElapsed(day, now, year) && solveCount > 0;
+
+  const hints = bonusConfig.hints.map((h) => {
+    const hintUnlocked =
+      isAdminPreview ||
+      expired ||
+      now.getTime() >= getBonusHintUnlockDate(day, h.time, year).getTime();
+    return {
+      time: h.time,
+      unlocked: hintUnlocked,
+      text: hintUnlocked ? h.text : null,
+    };
+  });
+
+  const isClaimedByMe = Boolean(claim && claim.claimedByUserId === user.userId);
+  const canSeeAnswer = Boolean(solve) || expired;
+
+  return NextResponse.json({
+    day: bonusConfig.day,
+    title: bonusConfig.title,
+    prompt: bonusConfig.prompt,
+    isAdminPreview,
+    expired,
+    hints,
+    solved: Boolean(solve),
+    passed: Boolean(solve?.passed),
+    claimStatus: claim?.status ?? "OPEN",
+    isHolder: Boolean(claim && claim.holderUserId === user.userId),
+    isClaimedByMe,
+    giftUrl: isClaimedByMe ? bonusConfig.giftUrl : null,
+    revealLabel: canSeeAnswer ? bonusConfig.revealLabel : null,
+    proofLink: canSeeAnswer ? (bonusConfig.link ?? null) : null,
+  });
+}
