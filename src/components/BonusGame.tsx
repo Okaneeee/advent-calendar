@@ -240,7 +240,7 @@ export function BonusGame({
               {/* Timed Hints (19h00 / 19h30 / 20h00) */}
               <div className="mt-6 space-y-2">
                 <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-200/90">
-                  <Clock className="h-3.5 w-3.5 text-[#f5c451]" /> Indices textuels
+                  <Clock className="h-3.5 w-3.5 text-[#f5c451]" /> Indices
                 </h2>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   {data.hints.map((h) => (
