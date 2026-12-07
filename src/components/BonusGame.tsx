@@ -254,7 +254,7 @@ export function BonusGame({
                     >
                       <div className="mb-1 flex items-center justify-between font-bold">
                         <span className={h.unlocked ? "text-[#f5c451]" : "text-slate-500"}>
-                          {h.time.replace(":", "h")} (Paris)
+                          {h.time.replace(":", "h")}
                         </span>
                         {!h.unlocked && <Lock className="h-3.5 w-3.5" />}
                       </div>
