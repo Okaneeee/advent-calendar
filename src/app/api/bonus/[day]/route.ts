@@ -51,12 +51,14 @@ export async function GET(
     isBonus3DaysElapsed(day, now, year) && solveCount > 0;
 
   const hints = bonusConfig.hints.map((h) => {
+    const unlockDate = getBonusHintUnlockDate(day, h.time, year);
     const hintUnlocked =
       isAdminPreview ||
       expired ||
-      now.getTime() >= getBonusHintUnlockDate(day, h.time, year).getTime();
+      now.getTime() >= unlockDate.getTime();
     return {
       time: h.time,
+      unlockAt: unlockDate.toISOString(),
       unlocked: hintUnlocked,
       text: hintUnlocked ? h.text : null,
     };

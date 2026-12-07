@@ -20,6 +20,7 @@ import { Navbar, NavbarUser } from "./Navbar";
 
 interface BonusHintItem {
   time: string;
+  unlockAt: string;
   unlocked: boolean;
   text: string | null;
 }
@@ -59,6 +60,8 @@ export function BonusGame({
   const [submitting, setSubmitting] = useState(false);
   const [claiming, setClaiming] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>({});
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
   useEffect(() => {
     const isPrev =
@@ -96,6 +99,53 @@ export function BonusGame({
     loadBonus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [day, preview, previewReady]);
+
+  // Live-check hint unlock times so a player at 18:59 unlocks 19:00 without reloading
+  useEffect(() => {
+    if (!data) return;
+    const hasLocked = data.hints.some((h) => !h.unlocked);
+    if (!hasLocked) return;
+
+    const interval = setInterval(() => {
+      const current = Date.now();
+      setNowMs(current);
+      const newlyReady = data.hints.some(
+        (h) => !h.unlocked && current >= Date.parse(h.unlockAt)
+      );
+      if (newlyReady) {
+        fetch(`/api/bonus/${day}${previewQuery}`, { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((fresh: BonusPayload | null) => {
+            if (fresh) {
+              setData((prev) => (prev ? { ...prev, hints: fresh.hints } : fresh));
+            }
+          })
+          .catch(() => {});
+      }
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, [data, day, previewQuery]);
+
+  const handleRevealHint = async (hint: BonusHintItem) => {
+    if (hint.unlocked && hint.text !== null) {
+      setRevealedHints((prev) => ({ ...prev, [hint.time]: true }));
+      return;
+    }
+    if (nowMs >= Date.parse(hint.unlockAt)) {
+      const res = await fetch(`/api/bonus/${day}${previewQuery}`, {
+        cache: "no-store",
+      }).catch(() => null);
+      if (res && res.ok) {
+        const fresh = (await res.json()) as BonusPayload;
+        setData((prev) => (prev ? { ...prev, hints: fresh.hints } : fresh));
+        const updated = fresh.hints.find((h) => h.time === hint.time);
+        if (updated?.unlocked) {
+          setRevealedHints((prev) => ({ ...prev, [hint.time]: true }));
+        }
+      }
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -243,24 +293,61 @@ export function BonusGame({
                   <Clock className="h-3.5 w-3.5 text-[#f5c451]" /> Indices
                 </h2>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  {data.hints.map((h) => (
-                    <div
-                      key={h.time}
-                      className={`rounded-xl border p-3 text-xs ${
-                        h.unlocked
-                          ? "border-amber-400/30 bg-[#0b1738] text-slate-100"
-                          : "border-slate-800 bg-[#050918]/70 text-slate-500"
-                      }`}
-                    >
-                      <div className="mb-1 flex items-center justify-between font-bold">
-                        <span className={h.unlocked ? "text-[#f5c451]" : "text-slate-500"}>
-                          {h.time.replace(":", "h")}
-                        </span>
-                        {!h.unlocked && <Lock className="h-3.5 w-3.5" />}
+                  {data.hints.map((h) => {
+                    const isTimeReady =
+                      h.unlocked || nowMs >= Date.parse(h.unlockAt);
+                    const isRevealed = Boolean(revealedHints[h.time]);
+
+                    if (!isTimeReady) {
+                      return (
+                        <div
+                          key={h.time}
+                          className="rounded-xl border border-slate-800 bg-[#050918]/70 p-3 text-xs text-slate-500"
+                        >
+                          <div className="mb-1 flex items-center justify-between font-bold">
+                            <span>{h.time.replace(":", "h")}</span>
+                            <Lock className="h-3.5 w-3.5" />
+                          </div>
+                          <p>Indice verrouillé...</p>
+                        </div>
+                      );
+                    }
+
+                    if (!isRevealed) {
+                      return (
+                        <button
+                          key={h.time}
+                          type="button"
+                          onClick={() => handleRevealHint(h)}
+                          className="rounded-xl border border-amber-400/35 bg-[#0b1738]/90 p-3 text-left text-xs text-slate-200 transition hover:border-[#f5c451] hover:bg-[#0f1f4a]"
+                        >
+                          <div className="mb-1 flex items-center justify-between font-bold">
+                            <span className="text-[#f5c451]">
+                              {h.time.replace(":", "h")}
+                            </span>
+                            <Eye className="h-3.5 w-3.5 text-amber-300" />
+                          </div>
+                          <p className="font-medium text-amber-200/90">
+                            Cliquer pour révéler l&apos;indice
+                          </p>
+                        </button>
+                      );
+                    }
+
+                    return (
+                      <div
+                        key={h.time}
+                        className="rounded-xl border border-amber-400/40 bg-[#0b1738] p-3 text-xs text-slate-100"
+                      >
+                        <div className="mb-1 flex items-center justify-between font-bold">
+                          <span className="text-[#f5c451]">
+                            {h.time.replace(":", "h")}
+                          </span>
+                        </div>
+                        <p>{h.text}</p>
                       </div>
-                      <p>{h.unlocked ? h.text : "Indice verrouillé..."}</p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
