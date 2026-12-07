@@ -1,0 +1,70 @@
+{
+  "bonuses": [
+    {
+      "day": 7,
+      "title": "Case Bonus - 7 Décembre",
+      "prompt": "Jour bonus ! À quoi correspond cette image ? (Soyez précis)",
+      "answer": "Sketch Shinzou Tenue Ado Orihara",
+      "aliases": ["sketch shinzou tenue", "sketch shinzou tenue orihara", "tenue premier jour shinzou", "tenue shinzou orihara", "sketch orihara shinzou",
+                  "tenue du premier jour de shinzou", "sketch par orihara de la tenue du premier jour de shinzou", "sketch de la tenue du premier jour de shinzou par orihara",
+                  "sketch de la tenue du premier jour de shinzou", "sketch de la tenue du premier jour de shinzou par orihara",
+                  "sketch shinzou outfit", "sketch shinzou outfit orihara", "outfit premier jour shinzou", "outfit shinzou orihara", "sketch orihara shinzou",
+                  "outfit du premier jour de shinzou", "sketch par orihara de l'outfit du premier jour de shinzou", "sketch de l'outfit du premier jour de shinzou par orihara",
+                  "sketch de l'outfit du premier jour de shinzou", "sketch de l'outfit du premier jour de shinzou par orihara",
+                  "sketch shinzou robe", "sketch shinzou robe orihara", "robe premier jour shinzou", "robe shinzou orihara", "sketch orihara shinzou",
+                  "robe du premier jour de shinzou", "sketch par orihara de la robe du premier jour de shinzou", "sketch de la robe du premier jour de shinzou par orihara",
+                  "sketch de la robe du premier jour de shinzou", "sketch de la robe du premier jour de shinzou par orihara",
+                  "sketch shinzou tenue ado", "sketch shinzou tenue ado orihara", "tenue ado premier jour shinzou", "tenue ado shinzou orihara", "sketch orihara tenue shinzou",
+                  "tenue d'Ado du premier jour de shinzou", "sketch par orihara de la tenue d'Ado du premier jour de shinzou", "sketch de la tenue d'Ado du premier jour de shinzou par orihara",
+                  "sketch de la tenue d'Ado du premier jour de shinzou", "sketch de la tenue d'Ado du premier jour de shinzou par orihara"],
+      "revealLabel": "Sketch par Orihara de la tenue du premier jour de Shinzou (心臓)",
+      "giftUrl": "https://discord.gift/28HecBH2kaXxpDrm",
+      "hints": [
+        { "time": "19:00", "text": "Indice 1: 2024" },
+        { "time": "19:30", "text": "Indice 2: Orihara" },
+        { "time": "20:00", "text": "Indice 3: Tenue" }
+      ],
+      "media": {
+        "sourceFile": "bonus_07.png",
+        "extension": "png"
+      },
+      "link": "https://x.com/ewkkyorhr/status/1784840930794840285/photo/1"
+    },
+    {
+      "day": 14,
+      "title": "Case Bonus - 14 Décembre",
+      "prompt": "Énigme bonus spéciale ! Trouvez la réponse pour tenter de remporter le cadeau.",
+      "answer": "Réponse Bonus 14",
+      "aliases": ["bonus 14"],
+      "revealLabel": "Réponse Bonus du 14 Décembre",
+      "giftUrl": "https://discord.gift/REMPLACER_PAR_LIEN_NITRO_14_DEC",
+      "hints": [
+        { "time": "19:00", "text": "Indice 1: À configurer dans config/bonus.json" },
+        { "time": "19:30", "text": "Indice 2: À configurer dans config/bonus.json" },
+        { "time": "20:00", "text": "Indice 3: À configurer dans config/bonus.json" }
+      ],
+      "media": {
+        "sourceFile": "bonus_14.png",
+        "extension": "png"
+      }
+    },
+    {
+      "day": 21,
+      "title": "Case Bonus - 21 Décembre",
+      "prompt": "Énigme bonus spéciale ! Trouvez la réponse pour tenter de remporter le cadeau.",
+      "answer": "Réponse Bonus 21",
+      "aliases": ["bonus 21"],
+      "revealLabel": "Réponse Bonus du 21 Décembre",
+      "giftUrl": "https://discord.gift/REMPLACER_PAR_LIEN_NITRO_21_DEC",
+      "hints": [
+        { "time": "19:00", "text": "Indice 1: À configurer dans config/bonus.json" },
+        { "time": "19:30", "text": "Indice 2: À configurer dans config/bonus.json" },
+        { "time": "20:00", "text": "Indice 3: À configurer dans config/bonus.json" }
+      ],
+      "media": {
+        "sourceFile": "bonus_21.png",
+        "extension": "png"
+      }
+    }
+  ]
+}
