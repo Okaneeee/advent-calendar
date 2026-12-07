@@ -2,10 +2,11 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import type { DayConfig } from "../src/lib/config";
+import type { BonusConfig, DayConfig } from "../src/lib/config";
 
 const ROOT = process.cwd();
 const CONFIG_PATH = path.join(ROOT, "config", "days.json");
+const BONUS_CONFIG_PATH = path.join(ROOT, "config", "bonus.json");
 const RAW_MEDIA_ROOT = path.join(ROOT, "raw-media");
 const STORAGE_MEDIA_ROOT = path.join(ROOT, "storage", "media");
 
@@ -362,6 +363,28 @@ async function main() {
 
     console.log(`  ✓ 5 indices + reveal générés dans storage/media/day-${padded}/`);
     processed++;
+  }
+
+  // Process Bonus levels (7, 14, 21) if config/bonus.json & raw-media/bonus-XX exist
+  if (targetDay === null && fromDay === null && fs.existsSync(BONUS_CONFIG_PATH)) {
+    const rawBonus = fs.readFileSync(BONUS_CONFIG_PATH, "utf-8");
+    const { bonuses } = JSON.parse(rawBonus) as { bonuses: BonusConfig[] };
+    for (const bonus of bonuses ?? []) {
+      const padded = padDay(bonus.day);
+      const rawDir = path.join(RAW_MEDIA_ROOT, `bonus-${padded}`);
+      const sourcePath = path.join(rawDir, bonus.media.sourceFile);
+      if (!fs.existsSync(sourcePath)) continue;
+
+      const outDir = path.join(STORAGE_MEDIA_ROOT, `bonus-${padded}`);
+      ensureDir(outDir);
+      const ext = bonus.media.extension.toLowerCase();
+      const outFile = path.join(outDir, `image.${ext}`);
+      await sharp(sourcePath)
+        .resize(1200, 1200, { fit: "inside", withoutEnlargement: true })
+        .toFile(outFile);
+      console.log(`  ✓ Bonus ${bonus.day} déc. préparé dans storage/media/bonus-${padded}/image.${ext}`);
+      processed++;
+    }
   }
 
   console.log(`\nTerminé : ${processed} jour(s) traité(s), ${skipped} ignoré(s) (fichier brut absent).`);
