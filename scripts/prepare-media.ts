@@ -308,6 +308,13 @@ function processVideoDay(dayConfig: DayConfig, sourcePath: string, outDir: strin
 async function main() {
   const args = process.argv.slice(2);
   const shouldGenerateSamples = args.includes("--generate-samples");
+  const bonusFlag = args.find((a) => a === "--bonus" || a.startsWith("--bonus="));
+  const onlyBonus = Boolean(bonusFlag);
+  const targetBonusDay =
+    bonusFlag && bonusFlag.includes("=")
+      ? Number(bonusFlag.split("=")[1].replace(/^bonus-?/i, ""))
+      : null;
+
   const dayArg = args.find((a) => a.startsWith("--day="));
   const fromArg = args.find(
     (a) => a.startsWith("--from=") || a.startsWith("--from-day=")
@@ -329,51 +336,59 @@ async function main() {
   let processed = 0;
   let skipped = 0;
 
-  for (const dayConfig of days) {
-    if (targetDay !== null && dayConfig.day !== targetDay) {
-      continue;
+  if (!onlyBonus) {
+    for (const dayConfig of days) {
+      if (targetDay !== null && dayConfig.day !== targetDay) {
+        continue;
+      }
+      if (fromDay !== null && dayConfig.day < fromDay) {
+        continue;
+      }
+
+      const padded = padDay(dayConfig.day);
+      const rawDir = path.join(RAW_MEDIA_ROOT, `day-${padded}`);
+      const sourcePath = path.join(rawDir, dayConfig.media.sourceFile);
+
+      if (!fs.existsSync(sourcePath)) {
+        skipped++;
+        continue;
+      }
+
+      const outDir = path.join(STORAGE_MEDIA_ROOT, `day-${padded}`);
+      ensureDir(outDir);
+
+      console.log(
+        `Traitement Jour ${dayConfig.day} (${dayConfig.type}) depuis ${path.relative(ROOT, sourcePath)}...`
+      );
+
+      if (dayConfig.type === "image") {
+        await processImageDay(dayConfig, sourcePath, outDir);
+      } else if (dayConfig.type === "audio") {
+        processAudioDay(dayConfig, sourcePath, outDir);
+      } else if (dayConfig.type === "video") {
+        processVideoDay(dayConfig, sourcePath, outDir);
+      }
+
+      console.log(`  ✓ 5 indices + reveal générés dans storage/media/day-${padded}/`);
+      processed++;
     }
-    if (fromDay !== null && dayConfig.day < fromDay) {
-      continue;
-    }
-
-    const padded = padDay(dayConfig.day);
-    const rawDir = path.join(RAW_MEDIA_ROOT, `day-${padded}`);
-    const sourcePath = path.join(rawDir, dayConfig.media.sourceFile);
-
-    if (!fs.existsSync(sourcePath)) {
-      skipped++;
-      continue;
-    }
-
-    const outDir = path.join(STORAGE_MEDIA_ROOT, `day-${padded}`);
-    ensureDir(outDir);
-
-    console.log(
-      `Traitement Jour ${dayConfig.day} (${dayConfig.type}) depuis ${path.relative(ROOT, sourcePath)}...`
-    );
-
-    if (dayConfig.type === "image") {
-      await processImageDay(dayConfig, sourcePath, outDir);
-    } else if (dayConfig.type === "audio") {
-      processAudioDay(dayConfig, sourcePath, outDir);
-    } else if (dayConfig.type === "video") {
-      processVideoDay(dayConfig, sourcePath, outDir);
-    }
-
-    console.log(`  ✓ 5 indices + reveal générés dans storage/media/day-${padded}/`);
-    processed++;
   }
 
   // Process Bonus levels (7, 14, 21) if config/bonus.json & raw-media/bonus-XX exist
-  if (targetDay === null && fromDay === null && fs.existsSync(BONUS_CONFIG_PATH)) {
+  if ((onlyBonus || (targetDay === null && fromDay === null)) && fs.existsSync(BONUS_CONFIG_PATH)) {
     const rawBonus = fs.readFileSync(BONUS_CONFIG_PATH, "utf-8");
     const { bonuses } = JSON.parse(rawBonus) as { bonuses: BonusConfig[] };
     for (const bonus of bonuses ?? []) {
+      if (targetBonusDay !== null && bonus.day !== targetBonusDay) {
+        continue;
+      }
       const padded = padDay(bonus.day);
       const rawDir = path.join(RAW_MEDIA_ROOT, `bonus-${padded}`);
       const sourcePath = path.join(rawDir, bonus.media.sourceFile);
-      if (!fs.existsSync(sourcePath)) continue;
+      if (!fs.existsSync(sourcePath)) {
+        if (onlyBonus) skipped++;
+        continue;
+      }
 
       const outDir = path.join(STORAGE_MEDIA_ROOT, `bonus-${padded}`);
       ensureDir(outDir);
