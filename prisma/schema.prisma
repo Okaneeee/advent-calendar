@@ -15,9 +15,10 @@ model User {
   avatar     String?
   isExcluded Boolean       @default(false)
   createdAt  DateTime      @default(now())
-  updatedAt  DateTime      @updatedAt
-  progress   DayProgress[]
-  attempts   Attempt[]
+  updatedAt     DateTime       @updatedAt
+  progress      DayProgress[]
+  attempts      Attempt[]
+  bonusAttempts BonusAttempt[]
 }
 
 model DayProgress {
@@ -70,5 +71,19 @@ model BonusSolve {
   solvedAt  DateTime @default(now())
 
   @@unique([userId, day])
+  @@index([day])
+}
+
+model BonusAttempt {
+  id        String   @id @default(cuid())
+  userId    String
+  day       Int
+  guess     String
+  isCorrect Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, day])
   @@index([day])
 }

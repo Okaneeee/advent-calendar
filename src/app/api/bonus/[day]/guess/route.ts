@@ -68,6 +68,15 @@ export async function POST(
     });
   }
 
+  await prisma.bonusAttempt.create({
+    data: {
+      userId: user.userId,
+      day,
+      guess: rawGuess.slice(0, 150),
+      isCorrect,
+    },
+  });
+
   if (!isCorrect) {
     return NextResponse.json({ isCorrect: false });
   }
