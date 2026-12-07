@@ -52,3 +52,23 @@ model Attempt {
 
   @@index([userId, day])
 }
+
+model BonusClaim {
+  day             Int       @id // 7, 14, 21
+  status          String    @default("OPEN") // OPEN | PENDING_CHOICE | CLAIMED
+  holderUserId    String?
+  claimedByUserId String?
+  claimedAt       DateTime?
+  updatedAt       DateTime  @updatedAt
+}
+
+model BonusSolve {
+  id        String   @id @default(cuid())
+  userId    String
+  day       Int
+  passed    Boolean  @default(false)
+  solvedAt  DateTime @default(now())
+
+  @@unique([userId, day])
+  @@index([day])
+}
