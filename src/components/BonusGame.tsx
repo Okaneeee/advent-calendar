@@ -304,7 +304,7 @@ export function BonusGame({
                           className="inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/15 px-4 py-2 text-xs font-bold text-sky-200 transition hover:bg-sky-500/30 hover:text-white"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
-                          Voir la source / preuve
+                          Source
                         </a>
                       )}
                     </div>
