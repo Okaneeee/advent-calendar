@@ -7,6 +7,7 @@ import {
   Clock,
   Eye,
   Film,
+  Gift,
   Image as ImageIcon,
   Lock,
   Music,
@@ -33,6 +34,18 @@ interface DaySummary {
   } | null;
 }
 
+interface BonusSummary {
+  day: number;
+  title: string;
+  unlocked: boolean;
+  expired?: boolean;
+  canPlay: boolean;
+  unlockAt: string;
+  claimStatus: "OPEN" | "PENDING_CHOICE" | "CLAIMED";
+  solvedByUser: boolean;
+  claimedByUser: boolean;
+}
+
 interface CalendarPayload {
   user: NavbarUser | null;
   isAdminPreview: boolean;
@@ -41,6 +54,7 @@ interface CalendarPayload {
   totalScore: number;
   completedCount: number;
   days: DaySummary[];
+  bonuses?: BonusSummary[];
 }
 
 function TypeIcon({ type }: { type: DaySummary["type"] }) {
@@ -76,6 +90,36 @@ export function AdventCalendar() {
       setPreviewMode(true);
     }
   }, []);
+
+  const [expandedBonus, setExpandedBonus] = useState<Record<number, boolean>>({});
+  const [unwrappingBonus, setUnwrappingBonus] = useState<Record<number, boolean>>({});
+
+  useEffect(() => {
+    if (!data?.user || !data.bonuses) return;
+    const map: Record<number, boolean> = {};
+    for (const b of data.bonuses) {
+      if (
+        localStorage.getItem(`ado_bonus_unwrapped_${data.user.userId}_${b.day}`) ===
+        "1"
+      ) {
+        map[b.day] = true;
+      }
+    }
+    setExpandedBonus(map);
+  }, [data?.user, data?.bonuses]);
+
+  const handleUnwrapBonus = (day: number) => {
+    if (!data?.user || unwrappingBonus[day]) return;
+    setUnwrappingBonus((prev) => ({ ...prev, [day]: true }));
+    setTimeout(() => {
+      localStorage.setItem(
+        `ado_bonus_unwrapped_${data.user!.userId}_${day}`,
+        "1"
+      );
+      setExpandedBonus((prev) => ({ ...prev, [day]: true }));
+      setUnwrappingBonus((prev) => ({ ...prev, [day]: false }));
+    }, 720);
+  };
 
   const togglePreviewMode = () => {
     setPreviewMode((prev) => {
@@ -177,7 +221,7 @@ export function AdventCalendar() {
                   </span>{" "}
                 </h1>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                  Chaque jour à <strong className="text-white">01h00 (Paris)</strong>, une nouvelle case
+                  Chaque jour à <strong className="text-white">00h00 (Paris)</strong>, une nouvelle case
                   s&apos;ouvre: image zoomée, extrait audio ou extrait vidéo. Trouvez la réponse en un minimum
                   d&apos;essais pour marquer des points ! Les meilleurs auront un cadeau le 25 👀
                 </p>
@@ -334,7 +378,7 @@ export function AdventCalendar() {
                         {!data.user && d.availability !== "LOCKED" ? (
                           <span className="text-blue-300/80">Connexion requise</span>
                         ) : (
-                          <span>{d.day} déc. • 01h00</span>
+                          <span>{d.day} déc. • 00h00</span>
                         )}
                       </div>
                     ) : isPractice ? (
@@ -365,6 +409,112 @@ export function AdventCalendar() {
               );
             })}
           </div>
+        )}
+
+        {/* Bonus Levels Section (7, 14, 21 Dec at 18:30) */}
+        {!loading && data?.bonuses && data.bonuses.length > 0 && (
+          <section className="mt-10">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 text-lg font-extrabold text-white">
+                <Gift className="h-5 w-5 text-[#f5c451]" />
+                Cases Bonus - Cadeaux Supplémentaires
+              </h2>
+              <span className="text-xs text-slate-400">
+                7, 14 &amp; 21 déc. à 18h30 • Hors classement • Cadeau au 1er gagnant
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {data.bonuses.map((b) => {
+                const isUnwrapped = Boolean(expandedBonus[b.day]);
+                const isFalling = Boolean(unwrappingBonus[b.day]);
+
+                if (!b.canPlay) {
+                  return (
+                    <div
+                      key={b.day}
+                      className="advent-door relative flex h-36 flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/50 bg-[#080f24]/75 p-4 text-slate-400"
+                    >
+                      <div className="flex items-start justify-between">
+                        <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-black/20 px-2.5 py-1 text-sm font-extrabold">
+                          Bonus {b.day} déc.
+                        </span>
+                        <Lock className="h-4 w-4 text-slate-500" />
+                      </div>
+                      <div className="text-xs text-slate-500">
+                        {!data.user && b.unlocked
+                          ? "Connexion requise"
+                          : `${b.day} déc. • 18h30`}
+                      </div>
+                    </div>
+                  );
+                }
+
+                if (!isUnwrapped) {
+                  return (
+                    <button
+                      key={b.day}
+                      type="button"
+                      onClick={() => handleUnwrapBonus(b.day)}
+                      className="advent-door group relative flex h-36 flex-col justify-between overflow-hidden rounded-2xl border border-amber-400/55 bg-gradient-to-br from-rose-950/80 via-[#1f0c24] to-[#0b1430] p-4 text-left text-white shadow-lg transition hover:-translate-y-0.5 hover:border-[#f5c451]"
+                    >
+                      {/* Gift Wrapping Ribbon Overlay */}
+                      <div
+                        className={`pointer-events-none absolute inset-0 ${
+                          isFalling ? "animate-gift-fall" : ""
+                        }`}
+                      >
+                        <div className="absolute inset-y-0 left-1/2 w-4 -translate-x-1/2 bg-gradient-to-b from-amber-300/80 via-[#f5c451]/85 to-amber-500/80 shadow" />
+                        <div className="absolute inset-x-0 top-1/2 h-4 -translate-y-1/2 bg-gradient-to-r from-amber-300/80 via-[#f5c451]/85 to-amber-500/80 shadow" />
+                        <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-amber-200 bg-[#f5c451] text-slate-950 shadow-md transition-transform group-hover:scale-110">
+                          <Gift className="h-5 w-5" />
+                        </div>
+                      </div>
+
+                      <div className="relative z-10 flex w-full items-start justify-between">
+                        <span className="rounded-xl bg-black/45 px-2.5 py-1 text-xs font-extrabold text-[#f5c451] backdrop-blur-sm">
+                          Bonus {b.day} déc.
+                        </span>
+                      </div>
+                      <span className="relative z-10 rounded-lg bg-black/45 px-2.5 py-1 text-[11px] font-bold text-amber-100 backdrop-blur-sm">
+                        Clique pour déballer le cadeau !
+                      </span>
+                    </button>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={b.day}
+                    href={`/bonus/${b.day}`}
+                    className="advent-door relative flex h-36 flex-col justify-between overflow-hidden rounded-2xl border border-amber-400/60 bg-gradient-to-br from-amber-950/40 via-[#12193b] to-[#081029] p-4 text-white shadow-lg transition hover:-translate-y-0.5 hover:border-[#f5c451]"
+                  >
+                    <div className="flex items-start justify-between">
+                      <span className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/30 bg-black/25 px-2.5 py-1 text-sm font-extrabold text-[#f5c451]">
+                        Bonus {b.day} décembre
+                      </span>
+                      <Gift className="h-5 w-5 text-[#f5c451]" />
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs font-bold">
+                      {b.claimedByUser ? (
+                        <span className="text-emerald-300">Cadeau récupéré !</span>
+                      ) : b.solvedByUser ? (
+                        <span className="text-emerald-300">Résolu</span>
+                      ) : b.expired ? (
+                        <span className="text-amber-300">Terminé • Voir la réponse</span>
+                      ) : b.claimStatus === "CLAIMED" ? (
+                        <span className="text-slate-300">Cadeau déjà pris • Jouable</span>
+                      ) : (
+                        <span className="text-amber-200">Cadeau disponible !</span>
+                      )}
+                      <span className="text-sky-300">Ouvrir →</span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
         )}
       </main>
     </div>
