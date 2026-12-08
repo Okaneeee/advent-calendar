@@ -120,8 +120,7 @@
         "extension": "png",
         "focusX": 0.89,
         "focusY": 0.3,
-        "zoomLevels": [0.12, 0.28, 0.45, 0.7, 0.89],
-        "mute": false
+        "zoomLevels": [0.12, 0.28, 0.45, 0.7, 0.89]
       }
     },
     {
@@ -162,19 +161,22 @@
     },
     {
       "day": 10,
-      "type": "video",
-      "answerMode": "autocomplete",
-      "title": "Jour 10 - À configurer",
-      "prompt": "Extrait vidéo du jour 10.",
-      "answer": "backlight",
-      "aliases": ["Backlight", "逆光"],
-      "revealLabel": "Jour 10 (Placeholder)",
+      "type": "image",
+      "answerMode": "free-text",
+      "title": "Jour 10 - Image",
+      "prompt": "D'où provient cette image liée à Ado ?",
+      "answer": "Sound & Recording Octobre 2024",
+      "aliases": ["Sound and Recording Octobre 2024", "Sound & Recording Magazine Octobre 2024", "Sound and Recording Magazine Octobre 2024",
+                  "Sound & Recording Magazine October 2024", "Sound and Recording Magazine October 2024", "Sound and Recording October 2024", "Sound & Recording October 2024",
+                  "Magazine Sound & Recording Octobre 2024", "Magazine Sound and Recording Octobre 2024", "Magazine Sound & Recording October 2024", "Magazine Sound and Recording October 2024",
+                  "Sound & Recording", "Sound and Recording", "Magazine Sound & Recording", "Magazine Sound and Recording", "Sound & Recording Magazine", "Sound and Recording Magazine"],
+      "revealLabel": "Magazine 「Sound & Recording」 d'Octobre 2024",
       "media": {
-        "sourceFile": "source.mp4",
-        "extension": "mp4",
-        "startTime": 10,
-        "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 60
+        "sourceFile": "day10_image.jpg",
+        "extension": "png",
+        "focusX": 0.45,
+        "focusY": 0.45,
+        "zoomLevels": [0.09, 0.2, 0.43, 0.63, 0.8]
       }
     },
     {
