@@ -75,8 +75,6 @@ function getDefaultParisAdventDay(): number {
     timeZone: "Europe/Paris",
     month: "numeric",
     day: "numeric",
-    hour: "numeric",
-    hour12: false,
   }).formatToParts(new Date());
 
   const map: Record<string, number> = {};
@@ -84,9 +82,7 @@ function getDefaultParisAdventDay(): number {
     if (p.type !== "literal") map[p.type] = Number(p.value);
   }
   if (map.month !== 12) return 1;
-  const hour = map.hour === 24 ? 0 : map.hour;
-  const rawDay = hour < 1 ? map.day - 1 : map.day;
-  return Math.max(1, Math.min(24, rawDay));
+  return Math.max(1, Math.min(24, map.day));
 }
 
 function getAvatarSrc(discordId: string, avatar: string | null): string {
