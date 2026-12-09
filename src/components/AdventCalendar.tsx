@@ -31,6 +31,7 @@ interface DaySummary {
     status: "IN_PROGRESS" | "WON" | "LOST";
     score: number;
     isPractice: boolean;
+    isInvalidated?: boolean;
   } | null;
 }
 
@@ -313,15 +314,19 @@ export function AdventCalendar() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {data?.days.map((d) => {
               const status = d.progress?.status;
-              const isWon = status === "WON";
-              const isLost = status === "LOST";
+              const isInvalidated = Boolean(d.progress?.isInvalidated);
+              const isWon = !isInvalidated && status === "WON";
+              const isLost = !isInvalidated && status === "LOST";
               const isPractice =
                 d.availability === "PRACTICE" || Boolean(d.progress?.isPractice);
               const isLocked = !d.canPlay;
 
               let cardClasses =
                 "border-slate-700/50 bg-[#080f24]/75 text-slate-400";
-              if (isWon) {
+              if (isInvalidated) {
+                cardClasses =
+                  "border-rose-500/60 bg-gradient-to-br from-rose-950/65 to-[#0b1430] text-rose-100 hover:border-rose-400";
+              } else if (isWon) {
                 cardClasses =
                   "border-emerald-400/45 bg-gradient-to-br from-emerald-950/60 to-[#0b1430] text-white shadow-[0_0_20px_rgba(16,185,129,0.18)] hover:border-emerald-300";
               } else if (isLost) {
@@ -357,7 +362,14 @@ export function AdventCalendar() {
 
                   {/* Center / Bottom status */}
                   <div>
-                    {isWon ? (
+                    {isInvalidated ? (
+                      <div className="flex items-center justify-between text-xs font-bold text-rose-300">
+                        <span className="inline-flex items-center gap-1">
+                          <XCircle className="h-4 w-4" /> Invalidé
+                        </span>
+                        <span>0 pt</span>
+                      </div>
+                    ) : isWon ? (
                       <div className="flex items-center justify-between text-xs font-bold text-emerald-300">
                         <span className="inline-flex items-center gap-1">
                           <CheckCircle2 className="h-4 w-4" /> Réussi

@@ -29,6 +29,7 @@ export async function GET(request: NextRequest) {
       status: string;
       score: number;
       isPractice: boolean;
+      isInvalidated: boolean;
     }
   >();
 
@@ -41,6 +42,7 @@ export async function GET(request: NextRequest) {
         status: true,
         score: true,
         isPractice: true,
+        isInvalidated: true,
       },
     });
     for (const r of rows) {
@@ -49,6 +51,7 @@ export async function GET(request: NextRequest) {
         status: r.status,
         score: r.score,
         isPractice: r.isPractice,
+        isInvalidated: r.isInvalidated,
       });
     }
   }

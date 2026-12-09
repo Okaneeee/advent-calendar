@@ -43,6 +43,8 @@ interface DayPayload {
     status: "IN_PROGRESS" | "WON" | "LOST";
     score: number;
     isPractice: boolean;
+    isInvalidated?: boolean;
+    invalidationReason?: string | null;
     solvedAt: string | null;
   };
   attempts: AttemptItem[];
@@ -268,6 +270,21 @@ export function DayGame({
           </div>
         ) : data ? (
           <div className="space-y-6">
+            {/* Invalidation Notice (shown only on invalidated day) */}
+            {data.progress.isInvalidated && (
+              <div className="rounded-2xl border border-rose-500/50 bg-rose-950/50 px-5 py-4 text-sm text-rose-100 shadow-lg">
+                <div className="flex items-center gap-2 font-extrabold text-rose-300">
+                  <XCircle className="h-5 w-5 shrink-0" />
+                  <span>Participation invalidée - 0 pt</span>
+                </div>
+                {data.progress.invalidationReason && (
+                  <p className="mt-1.5 text-xs text-rose-200/90 sm:text-sm">
+                    <strong>Motif :</strong> {data.progress.invalidationReason}
+                  </p>
+                )}
+              </div>
+            )}
+
             {/* Practice Mode Warning */}
             {data.progress.isPractice && (
               <div className="flex items-center gap-3 rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 text-sm font-medium text-amber-200">
@@ -382,7 +399,7 @@ export function DayGame({
               </div>
 
               {/* Result Banner OR Guess Form */}
-              {isFinished ? (
+              {isFinished || data.progress.isInvalidated ? (
                 <div
                   className={`mt-6 rounded-2xl border p-5 ${
                     data.progress.status === "WON"

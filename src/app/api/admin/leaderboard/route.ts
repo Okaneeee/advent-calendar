@@ -101,6 +101,8 @@ export async function GET() {
           status: p.status,
           score: p.score,
           isPractice: effectiveIsPractice,
+          isInvalidated: p.isInvalidated,
+          invalidationReason: p.invalidationReason,
           startedAt: p.createdAt.toISOString(),
           solvedAt: p.solvedAt ? p.solvedAt.toISOString() : null,
           attempts: userAttempts,

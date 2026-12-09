@@ -110,6 +110,13 @@ export async function POST(
       });
     }
 
+    if (progress.isInvalidated) {
+      return {
+        error: "Ta participation pour ce jour a été invalidée par un administrateur.",
+        status: 403 as const,
+      };
+    }
+
     if (progress.status !== "IN_PROGRESS") {
       return { error: "Ce jour est déjà terminé.", status: 400 as const };
     }
@@ -205,6 +212,8 @@ export async function POST(
       status: result.progress.status,
       score: result.progress.score,
       isPractice: result.progress.isPractice,
+      isInvalidated: result.progress.isInvalidated,
+      invalidationReason: result.progress.invalidationReason,
       solvedAt: result.progress.solvedAt,
     },
     attempts: result.attempts,

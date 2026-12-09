@@ -128,6 +128,8 @@ export async function GET(
       status: progress.status,
       score: progress.score,
       isPractice: progress.isPractice,
+      isInvalidated: progress.isInvalidated,
+      invalidationReason: progress.invalidationReason,
       solvedAt: progress.solvedAt,
     },
     attempts,

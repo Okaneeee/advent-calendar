@@ -26,10 +26,12 @@ model DayProgress {
   userId      String
   day         Int
   currentStep Int       @default(1) // 1..5 = clue step unlocked
-  status      String    @default("IN_PROGRESS") // IN_PROGRESS | WON | LOST
-  score       Int       @default(0) // 0..5
-  isPractice  Boolean   @default(false) // true when played outside the 24h window
-  solvedAt    DateTime?
+  status             String    @default("IN_PROGRESS") // IN_PROGRESS | WON | LOST
+  score              Int       @default(0) // 0..5
+  isPractice         Boolean   @default(false) // true when played outside the 24h window
+  isInvalidated      Boolean   @default(false)
+  invalidationReason String?
+  solvedAt           DateTime?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 

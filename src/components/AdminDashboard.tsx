@@ -56,6 +56,8 @@ interface DayEntry {
   status: string;
   score: number;
   isPractice: boolean;
+  isInvalidated: boolean;
+  invalidationReason: string | null;
   startedAt: string;
   solvedAt: string | null;
   attempts: AttemptEntry[];
@@ -144,6 +146,7 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
   const [bonusFeedback, setBonusFeedback] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [overridingKey, setOverridingKey] = useState<string | null>(null);
+  const [invalidatingKey, setInvalidatingKey] = useState<string | null>(null);
   const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
   const [togglingExcludeId, setTogglingExcludeId] = useState<string | null>(null);
   const [openMenu, setOpenMenu] = useState<{
@@ -210,6 +213,59 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
       setFeedback("Erreur réseau lors de la validation.");
     } finally {
       setOverridingKey(null);
+    }
+  };
+
+  const handleToggleInvalidate = async (
+    userId: string,
+    day: number,
+    currentlyInvalidated: boolean
+  ) => {
+    let reason = "";
+    if (!currentlyInvalidated) {
+      const input = window.prompt(
+        `Motif de l'invalidation pour le Jour ${day} (visible par le joueur) :`,
+        "Triche détectée"
+      );
+      if (input === null) return;
+      reason = input.trim();
+      if (!reason) {
+        setFeedback("Un motif est obligatoire pour invalider une participation.");
+        return;
+      }
+    }
+
+    const key = `${userId}-${day}`;
+    setInvalidatingKey(key);
+    setFeedback(null);
+    try {
+      const res = await fetch("/api/admin/invalidate-day", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId,
+          day,
+          invalidate: !currentlyInvalidated,
+          reason,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setFeedback(json.error ?? "Erreur lors de la mise à jour.");
+      } else {
+        setFeedback(
+          !currentlyInvalidated
+            ? `Participation du Jour ${day} invalidée (0 pt).`
+            : `Participation du Jour ${day} revalidée (${json.progress.score} pt${
+                json.progress.score > 1 ? "s" : ""
+              }).`
+        );
+        await fetchDashboard();
+      }
+    } catch {
+      setFeedback("Erreur réseau.");
+    } finally {
+      setInvalidatingKey(null);
     }
   };
 
@@ -636,6 +692,11 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                       <span className="text-xs text-slate-400">
                         {e.isPractice ? "Rattrapage" : "Classé"}
                       </span>
+                      {e.isInvalidated && (
+                        <span className="rounded-full border border-rose-500/45 bg-rose-500/20 px-2.5 py-0.5 text-xs font-bold text-rose-200">
+                          Invalidé
+                        </span>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 text-xs">
@@ -670,6 +731,42 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                   {/* Player's attempt details (shown on click) */}
                   {isExpanded && (
                     <div className="space-y-1.5 border-t border-slate-800/80 px-4 pb-4 pt-3">
+                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#050918]/70 px-3 py-2 text-xs">
+                        {e.isInvalidated ? (
+                          <span className="text-rose-200">
+                            <strong className="text-rose-300">Invalidé :</strong>{" "}
+                            {e.invalidationReason}
+                          </span>
+                        ) : (
+                          <span className="text-slate-400">
+                            Participation valide
+                          </span>
+                        )}
+
+                        <button
+                          type="button"
+                          disabled={invalidatingKey === `${e.userId}-${selectedDay}`}
+                          onClick={() =>
+                            handleToggleInvalidate(
+                              e.userId,
+                              selectedDay,
+                              e.isInvalidated
+                            )
+                          }
+                          className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition disabled:opacity-50 ${
+                            e.isInvalidated
+                              ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/30"
+                              : "border-rose-400/40 bg-rose-500/15 text-rose-200 hover:bg-rose-500/30"
+                          }`}
+                        >
+                          {invalidatingKey === `${e.userId}-${selectedDay}`
+                            ? "..."
+                            : e.isInvalidated
+                            ? "Revalider la question"
+                            : "Invalider la question (0 pt)"}
+                        </button>
+                      </div>
+
                       {e.attempts.length === 0 ? (
                         <p className="text-xs text-slate-500">
                           Aucune réponse enregistrée pour le moment.
