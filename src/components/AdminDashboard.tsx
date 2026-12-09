@@ -538,7 +538,7 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                   {currentDayGroup.title} • Mode :{" "}
                   <span className="font-semibold text-sky-300">
                     {currentDayGroup.answerMode === "free-text"
-                      ? "Saisie libre (validation manuelle possible)"
+                      ? "Saisie libre"
                       : "Autocomplétion"}
                   </span>
                 </p>
