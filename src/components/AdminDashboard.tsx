@@ -694,7 +694,7 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                       </span>
                       {e.isInvalidated && (
                         <span className="rounded-full border border-rose-500/45 bg-rose-500/20 px-2.5 py-0.5 text-xs font-bold text-rose-200">
-                          Invalidé
+                          Invalidée
                         </span>
                       )}
                     </div>
@@ -734,7 +734,7 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#050918]/70 px-3 py-2 text-xs">
                         {e.isInvalidated ? (
                           <span className="text-rose-200">
-                            <strong className="text-rose-300">Invalidé :</strong>{" "}
+                            <strong className="text-rose-300">Invalidée:</strong>{" "}
                             {e.invalidationReason}
                           </span>
                         ) : (

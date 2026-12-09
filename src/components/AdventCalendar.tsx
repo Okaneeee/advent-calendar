@@ -365,7 +365,7 @@ export function AdventCalendar() {
                     {isInvalidated ? (
                       <div className="flex items-center justify-between text-xs font-bold text-rose-300">
                         <span className="inline-flex items-center gap-1">
-                          <XCircle className="h-4 w-4" /> Invalidé
+                          <XCircle className="h-4 w-4" /> Invalidée
                         </span>
                         <span>0 pt</span>
                       </div>
