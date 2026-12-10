@@ -831,8 +831,11 @@
     "aliases": [
       "Jama",
       "邪魔",
-      "In the Way"
-    ]
+      "Annoyance",
+      "jama",
+      "annoyance"
+    ],
+    "link": "https://www.youtube.com/watch?v=6uR_UxqGoug"
   },
   {
     "id": "bitter-choco-decoration",
@@ -863,8 +866,10 @@
     "title": "Melty Land Nightmare (メルティランドナイトメア)",
     "aliases": [
       "Melty Land Nightmare",
+      "melty land nightmare",
       "メルティランドナイトメア"
-    ]
+    ],
+    "link": "https://www.youtube.com/watch?v=OZYqBsmtwuA"
   },
   {
     "id": "hungry-nicole",
@@ -1179,7 +1184,8 @@
       "ego rock",
       "ego rokku",
       "エゴロック"
-    ]
+    ],
+    "link": "https://www.youtube.com/watch?v=TbOLDRuKsgA"
   },
   {
     "id": "juuzoku-fritter",
@@ -1435,5 +1441,82 @@
       "overdose cover"
     ],
     "link": "https://www.youtube.com/watch?v=sGNkT6XyQRc"
+  },
+  {
+    "id": "on-the-rocks",
+    "title": "on the rocks",
+    "aliases": [
+      "On the Rocks",
+      "on the rocks",
+      "On the Rocks Cover",
+      "on the rocks cover"
+    ],
+    "link": "https://x.com/ado1024imokenp/status/1022798785422872577"
+  },
+  {
+    "id": "love-trial",
+    "title": "Love Trial (恋愛裁判)",
+    "aliases": [
+      "Love Trial",
+      "love trial",
+      "恋愛裁判"
+    ],
+    "link": "https://www.nicovideo.jp/watch/sm33404706"
+  },
+  {
+    "id": "accident-coordinator",
+    "title": "Accident Coordinator (アクシデントコーディネイター)",
+    "aliases": [
+      "Accident Coordinator",
+      "accident coordinator",
+      "アクシデントコーディネイター"
+    ],
+    "link": "https://www.youtube.com/watch?v=R8SsFdv35Dg"
+  },
+  {
+    "id": "mabel",
+    "title": "Mabel (メーベル)",
+    "aliases": [
+      "Mabel",
+      "mabel",
+      "メーベル"
+    ],
+    "link": "https://www.youtube.com/watch?v=CdcSSJZS89w"
+  },
+  {
+    "id": "additional-memory",
+    "title": "Additional Memory (アディショナルメモリー)",
+    "aliases": [
+      "Additional Memory",
+      "additional memory",
+      "アディショナルメモリー"
+    ],
+    "link": "https://www.youtube.com/watch?v=h1q7BNK5U9A"
+  },
+  {
+    "id": "secret-answer",
+    "title": "Secret Answer",
+    "aliases": [
+      "Secret Answer",
+      "secret answer",
+      "Secret Answer Girls Edition",
+      "secret answer girls edition"
+    ],
+    "link": "https://www.nicovideo.jp/watch/sm34895646"
+  },
+  {
+    "id": "matoryoshka",
+    "title": "Matoryoshka (マトリョシカ) w/ Rib (りぶ)",
+    "aliases": [
+      "Matoryoshka",
+      "matoryoshka",
+      "Matoryoshka Rib",
+      "matoryoshka rib",
+      "Matryoshka",
+      "matryoshka",
+      "Matryoshka Rib",
+      "matryoshka rib"
+    ],
+    "link": "https://www.youtube.com/watch?v=o_opsP79Am0"
   }
 ]
