@@ -14,9 +14,10 @@ export async function POST(request: NextRequest) {
     userId?: string;
     day?: number;
     step?: number;
+    revert?: boolean;
   };
 
-  const { userId, day, step } = body;
+  const { userId, day, step, revert } = body;
   if (
     typeof userId !== "string" ||
     !userId ||
@@ -60,12 +61,51 @@ export async function POST(request: NextRequest) {
       };
     }
 
+    if (revert) {
+      await tx.attempt.update({
+        where: { id: attempt.id },
+        data: { isCorrect: false },
+      });
+
+      const allAttempts = await tx.attempt.findMany({
+        where: { userId, day },
+        orderBy: { step: "asc" },
+      });
+
+      const stillWon = allAttempts.find((a) => a.isCorrect);
+      if (stillWon) {
+        const score = progress.isInvalidated
+          ? 0
+          : calculateScore(stillWon.step, progress.isPractice);
+        const updatedProgress = await tx.dayProgress.update({
+          where: { id: progress.id },
+          data: { status: "WON", currentStep: stillWon.step, score },
+        });
+        return { status: 200 as const, progress: updatedProgress };
+      }
+
+      const maxStep = allAttempts.reduce((m, a) => Math.max(m, a.step), 0);
+      const isLost = maxStep >= 5;
+      const updatedProgress = await tx.dayProgress.update({
+        where: { id: progress.id },
+        data: {
+          status: isLost ? "LOST" : "IN_PROGRESS",
+          currentStep: isLost ? 5 : Math.min(5, maxStep + 1),
+          score: 0,
+          solvedAt: isLost ? (progress.solvedAt ?? new Date()) : null,
+        },
+      });
+      return { status: 200 as const, progress: updatedProgress };
+    }
+
     await tx.attempt.update({
       where: { id: attempt.id },
       data: { isCorrect: true },
     });
 
-    const newScore = calculateScore(step, progress.isPractice);
+    const newScore = progress.isInvalidated
+      ? 0
+      : calculateScore(step, progress.isPractice);
 
     const updatedProgress = await tx.dayProgress.update({
       where: { id: progress.id },

@@ -188,7 +188,12 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
     };
   }, [openMenu]);
 
-  const handleOverride = async (userId: string, day: number, step: number) => {
+  const handleOverride = async (
+    userId: string,
+    day: number,
+    step: number,
+    revert = false
+  ) => {
     const key = `${userId}-${day}-${step}`;
     setOverridingKey(key);
     setFeedback(null);
@@ -196,16 +201,18 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
       const res = await fetch("/api/admin/override-attempt", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId, day, step }),
+        body: JSON.stringify({ userId, day, step, revert }),
       });
       const json = await res.json();
       if (!res.ok) {
         setFeedback(json.error ?? "Erreur lors de la validation.");
       } else {
         setFeedback(
-          `Réponse validée à l'indice ${step} (nouveau score : ${json.progress.score} pt${
-            json.progress.score > 1 ? "s" : ""
-          }).`
+          revert
+            ? `Réponse à l'indice ${step} dévalidée.`
+            : `Réponse validée à l'indice ${step} (nouveau score : ${json.progress.score} pt${
+                json.progress.score > 1 ? "s" : ""
+              }).`
         );
         await fetchDashboard();
       }
@@ -773,10 +780,14 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                         </p>
                       ) : (
                         e.attempts.map((a) => {
-                          const canOverride =
+                          const canValidate =
                             currentDayGroup.answerMode === "free-text" &&
                             !a.isSkip &&
                             !a.isCorrect;
+                          const canRevert =
+                            currentDayGroup.answerMode === "free-text" &&
+                            !a.isSkip &&
+                            a.isCorrect;
                           const ptsIfValidated = e.isPractice ? 0 : 6 - a.step;
                           const key = `${e.userId}-${selectedDay}-${a.step}`;
 
@@ -802,12 +813,12 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                                 )}
                               </div>
 
-                              {canOverride && (
+                              {canValidate && (
                                 <button
                                   type="button"
                                   disabled={overridingKey === key}
                                   onClick={() =>
-                                    handleOverride(e.userId, selectedDay, a.step)
+                                    handleOverride(e.userId, selectedDay, a.step, false)
                                   }
                                   className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-200 transition hover:bg-emerald-500/30 disabled:opacity-50"
                                 >
@@ -816,6 +827,19 @@ export function AdminDashboard({ user }: { user: NavbarUser }) {
                                     : `Valider (+${ptsIfValidated} pt${
                                         ptsIfValidated > 1 ? "s" : ""
                                       })`}
+                                </button>
+                              )}
+
+                              {canRevert && (
+                                <button
+                                  type="button"
+                                  disabled={overridingKey === key}
+                                  onClick={() =>
+                                    handleOverride(e.userId, selectedDay, a.step, true)
+                                  }
+                                  className="rounded-lg border border-rose-400/35 bg-rose-500/10 px-2.5 py-1 text-[11px] font-bold text-rose-200 transition hover:bg-rose-500/25 disabled:opacity-50"
+                                >
+                                  {overridingKey === key ? "..." : "Dévalider"}
                                 </button>
                               )}
                             </div>
