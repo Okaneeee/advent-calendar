@@ -38,7 +38,7 @@
       "type": "video",
       "answerMode": "autocomplete",
       "title": "Jour 3 - Extrait vidéo",
-      "prompt": "De quel MV provient cet extrait vidéo ?",
+      "prompt": "De quelle MV provient cet extrait vidéo ?",
       "answer": "usseewa-piano",
       "revealLabel": "Usseewa (うっせぇわ) Piano Ver.",
       "media": {
@@ -92,7 +92,7 @@
       "type": "video",
       "answerMode": "autocomplete",
       "title": "Jour 6 - Extrait vidéo",
-      "prompt": "De quel MV provient cet extrait vidéo ?",
+      "prompt": "De quelle MV provient cet extrait vidéo ?",
       "answer": "gegege-no-kitaro",
       "revealLabel": "GeGeGe no Kitaro (ゲゲゲの鬼太郎)",
       "media": {
@@ -112,7 +112,7 @@
       "type": "image",
       "answerMode": "autocomplete",
       "title": "Jour 7 - Image",
-      "prompt": "De quel MV provient cette image ?",
+      "prompt": "De quelle MV provient cette image ?",
       "answer": "yoru-no-pierrot-remix",
       "revealLabel": "Yoru no Pierrot (夜のピエロ) [TeddyLoid Remix]",
       "media": {
@@ -128,7 +128,7 @@
       "type": "video",
       "answerMode": "autocomplete",
       "title": "Jour 8 - Extrait vidéo",
-      "prompt": "De quel MV provient cet extrait vidéo ?",
+      "prompt": "De quelle MV provient cet extrait vidéo ?",
       "answer": "fairytale",
       "revealLabel": "Fairytale,",
       "media": {
@@ -218,30 +218,28 @@
     },
     {
       "day": 13,
-      "type": "audio",
+      "type": "image",
       "answerMode": "autocomplete",
-      "title": "Jour 13 - À configurer",
-      "prompt": "Extrait audio du jour 13.",
-      "answer": "fleeting-lullaby",
-      "aliases": ["Fleeting Lullaby", "ウタカタララバイ"],
-      "revealLabel": "Jour 13 (Placeholder)",
+      "title": "Jour 13 - Image",
+      "prompt": "De quelle MV provient cette image ?",
+      "answer": "hello-signals",
+      "revealLabel": "Hello Signals",
       "media": {
-        "sourceFile": "source.mp3",
-        "extension": "mp3",
-        "startTime": 10,
-        "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 20
+        "sourceFile": "day13_image.png",
+        "extension": "png",
+        "focusX": 0.37,
+        "focusY": 0.29,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
       }
     },
     {
       "day": 14,
       "type": "video",
       "answerMode": "autocomplete",
-      "title": "Jour 14 - À configurer",
+      "title": "Jour 14 - Extrait vidéo",
       "prompt": "Extrait vidéo du jour 14.",
-      "answer": "ruLe",
-      "aliases": ["RuLe", "ルル"],
-      "revealLabel": "Jour 14 (Placeholder)",
+      "answer": "magic",
+      "revealLabel": "MAGIC",
       "media": {
         "sourceFile": "source.mp4",
         "extension": "mp4",
@@ -252,12 +250,11 @@
     },
     {
       "day": 15,
-      "type": "image",
-      "answerMode": "free-text",
-      "title": "Jour 15 - À configurer",
+      "type": "audio",
+      "answerMode": "autocomplete",
+      "title": "Jour 15 - Extrait audio",
       "prompt": "Indice visuel du jour 15.",
       "answer": "Mars",
-      "aliases": ["マーズ"],
       "revealLabel": "Jour 15 (Placeholder)",
       "media": {
         "sourceFile": "source.png",
