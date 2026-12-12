@@ -243,13 +243,13 @@
       "media": {
         "sourceFile": "day14_video.mp4",
         "extension": "mp4",
-        "startTime": 17,
+        "startTime": 86.3,
         "durations": [0.5, 1.5, 3, 7, 10],
         "revealDuration": 60,
-        "focusX": 0.51,
-        "focusY": 0.47,
-        "zoomLevels": [0.14, 0.24, 0.46, 0.69, 0.9],
-        "mute": false
+        "focusX": 0.9,
+        "focusY": 0.35,
+        "zoomLevels": [0.16, 0.28, 0.42, 0.65, 0.87],
+        "mute": true
       }
     },
     {
