@@ -602,14 +602,17 @@
   },
   {
     "id": "binks-no-sake",
-    "title": "Binks' Sake (ビンクスの酒)",
+    "title": "BINKUSUNO SAKE (ビンクスの酒)",
     "aliases": [
       "Binks' Sake",
       "Binks Sake",
       "Binks no Sake",
       "Binkusu no Sake",
+      "BINKUSUNO SAKE",
+      "BINKSNO SAKE",
       "ビンクスの酒"
-    ]
+    ],
+    "link": "https://www.youtube.com/watch?v=Z-WdGYi9Pv4"
   },
   {
     "id": "eien-no-akuruhi",
@@ -671,11 +674,14 @@
   },
   {
     "id": "hello-signals",
-    "title": "Hello Signals (ハローシグナルズ)",
+    "title": "Hello Signals",
     "aliases": [
       "Hello Signals",
-      "ハローシグナルズ"
-    ]
+      "hello signals",
+      "Hello Signal",
+      "hello signal"
+    ],
+    "link": "https://www.youtube.com/watch?v=WEYTjr4z70o"
   },
   {
     "id": "gegege-no-kitaro",
