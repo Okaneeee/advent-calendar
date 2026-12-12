@@ -237,15 +237,19 @@
       "type": "video",
       "answerMode": "autocomplete",
       "title": "Jour 14 - Extrait vidéo",
-      "prompt": "Extrait vidéo du jour 14.",
+      "prompt": "À quelle musique correspond cet extrait vidéo ?",
       "answer": "magic",
       "revealLabel": "MAGIC",
       "media": {
-        "sourceFile": "source.mp4",
+        "sourceFile": "day14_video.mp4",
         "extension": "mp4",
-        "startTime": 10,
+        "startTime": 17,
         "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 20
+        "revealDuration": 60,
+        "focusX": 0.51,
+        "focusY": 0.47,
+        "zoomLevels": [0.14, 0.24, 0.46, 0.69, 0.9],
+        "mute": false
       }
     },
     {
@@ -253,16 +257,15 @@
       "type": "audio",
       "answerMode": "autocomplete",
       "title": "Jour 15 - Extrait audio",
-      "prompt": "Indice visuel du jour 15.",
-      "answer": "Mars",
-      "revealLabel": "Jour 15 (Placeholder)",
+      "prompt": "Devine le titre de cette chanson !",
+      "answer": "secret-answer",
+      "revealLabel": "Secret Answer",
       "media": {
-        "sourceFile": "source.png",
-        "extension": "png",
-        "focusX": 0.5,
-        "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
-        "mute": false
+        "sourceFile": "day15_audio.mp3",
+        "extension": "mp3",
+        "startTime": 75,
+        "durations": [0.5, 1.5, 3, 7, 10],
+        "revealDuration": 60
       }
     },
     {
@@ -277,9 +280,9 @@
       "media": {
         "sourceFile": "source.mp3",
         "extension": "mp3",
-        "startTime": 10,
+        "startTime": 133,
         "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 20
+        "revealDuration": 60
       }
     },
     {
