@@ -679,7 +679,8 @@
       "Hello Signals",
       "hello signals",
       "Hello Signal",
-      "hello signal"
+      "hello signal",
+      "ハローシグナルズ"
     ],
     "link": "https://www.youtube.com/watch?v=WEYTjr4z70o"
   },
@@ -844,14 +845,6 @@
     "link": "https://www.youtube.com/watch?v=6uR_UxqGoug"
   },
   {
-    "id": "bitter-choco-decoration",
-    "title": "Bitter Choco Decoration (ビターチョコデコレーション)",
-    "aliases": [
-      "Bitter Choco Decoration",
-      "ビターチョコデコレーション"
-    ]
-  },
-  {
     "id": "call-boy",
     "title": "Call Boy (コールボーイ)",
     "aliases": [
@@ -1004,8 +997,7 @@
     "id": "stay-gold",
     "title": "Stay Gold",
     "aliases": [
-      "Stay Gold",
-      "ステイ・ゴールド"
+      "Stay Gold"
     ]
   },
   {
@@ -1013,8 +1005,7 @@
     "title": "Stay Gold (Jax Jones Remix)",
     "aliases": [
       "Stay Gold",
-      "Stay Gold Remix",
-      "ステイ・ゴールド"
+      "Stay Gold Remix"
     ]
   },
   {
