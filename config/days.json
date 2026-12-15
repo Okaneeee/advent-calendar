@@ -270,19 +270,18 @@
     },
     {
       "day": 16,
-      "type": "audio",
+      "type": "image",
       "answerMode": "autocomplete",
-      "title": "Jour 16 - À configurer",
-      "prompt": "Extrait audio du jour 16.",
-      "answer": "kura-kura",
-      "aliases": ["Kura Kura", "クラクラ"],
-      "revealLabel": "Jour 16 (Placeholder)",
+      "title": "Jour 16 - Image",
+      "prompt": "De quelle MV provient cette image ?",
+      "answer": "angelseek",
+      "revealLabel": "Angelseek (エンゼルシーク)",
       "media": {
-        "sourceFile": "source.mp3",
-        "extension": "mp3",
-        "startTime": 133,
-        "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 60
+        "sourceFile": "day16_image.png",
+        "extension": "png",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
       }
     },
     {
