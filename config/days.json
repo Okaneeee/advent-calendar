@@ -322,105 +322,106 @@
     },
     {
       "day": 19,
-      "type": "audio",
+      "type": "image",
       "answerMode": "autocomplete",
-      "title": "Jour 19 - À configurer",
-      "prompt": "Extrait audio du jour 19.",
-      "answer": "tot-musica",
-      "aliases": ["Tot Musica", "トットムジカ"],
-      "revealLabel": "Jour 19 (Placeholder)",
+      "title": "Jour 19 - Image",
+      "prompt": "TODO",
+      "answer": "TODO",
+      "revealLabel": "TODO",
       "media": {
-        "sourceFile": "source.mp3",
-        "extension": "mp3",
-        "startTime": 10,
-        "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 20
+        "sourceFile": "day19_image.png",
+        "extension": "png",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
       }
     },
     {
       "day": 20,
-      "type": "video",
+      "type": "audio",
       "answerMode": "autocomplete",
-      "title": "Jour 20 - À configurer",
-      "prompt": "Extrait vidéo du jour 20.",
-      "answer": "value",
-      "aliases": ["Value"],
-      "revealLabel": "Jour 20 (Placeholder)",
+      "title": "Jour 20 - Extrait audio",
+      "prompt": "Devine le titre de cette chanson !",
+      "answer": "TODO",
+      "revealLabel": "TODO",
       "media": {
-        "sourceFile": "source.mp4",
-        "extension": "mp4",
-        "startTime": 10,
+        "sourceFile": "day20_audio.mp3",
+        "extension": "mp3",
+        "startTime": 0,
         "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 20
+        "revealDuration": 60
       }
     },
     {
       "day": 21,
-      "type": "image",
-      "answerMode": "free-text",
-      "title": "Jour 21 - À configurer",
-      "prompt": "Indice visuel du jour 21.",
-      "answer": "Mona Lisa",
-      "aliases": ["mona lisa"],
-      "revealLabel": "Jour 21 (Placeholder)",
+      "type": "video",
+      "answerMode": "autocomplete",
+      "title": "Jour 21 - Extrait vidéo",
+      "prompt": "À quelle musique correspond cet extrait vidéo ?",
+      "answer": "TODO",
+      "revealLabel": "TODO",
       "media": {
-        "sourceFile": "source.png",
-        "extension": "png",
+        "sourceFile": "day21_video.mp4",
+        "extension": "mp4",
+        "startTime": 0,
+        "durations": [0.5, 1.5, 3, 7, 10],
+        "revealDuration": 60,
         "focusX": 0.5,
         "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
-        "mute": false
+        "zoomLevels": [0.16, 0.28, 0.45, 0.65, 0.87],
+        "mute": true
       }
     },
     {
       "day": 22,
-      "type": "audio",
+      "type": "image",
       "answerMode": "autocomplete",
-      "title": "Jour 22 - À configurer",
-      "prompt": "Extrait audio du jour 22.",
-      "answer": "mirror",
-      "aliases": ["Mirror"],
-      "revealLabel": "Jour 22 (Placeholder)",
+      "title": "Jour 22 - Image",
+      "prompt": "TODO",
+      "answer": "TODO",
+      "revealLabel": "TODO",
       "media": {
-        "sourceFile": "source.mp3",
-        "extension": "mp3",
-        "startTime": 10,
-        "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 20
+        "sourceFile": "day22_image.png",
+        "extension": "png",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
       }
     },
     {
       "day": 23,
       "type": "video",
       "answerMode": "autocomplete",
-      "title": "Jour 23 - À configurer",
-      "prompt": "Extrait vidéo du jour 23.",
-      "answer": "elf",
-      "aliases": ["Elf", "エルフ"],
-      "revealLabel": "Jour 23 (Placeholder)",
+      "title": "Jour 23 - Extrait vidéo",
+      "prompt": "À quelle musique correspond cet extrait vidéo ?",
+      "answer": "TODO",
+      "revealLabel": "TODO",
       "media": {
-        "sourceFile": "source.mp4",
+        "sourceFile": "day23_video.mp4",
         "extension": "mp4",
-        "startTime": 10,
+        "startTime": 0,
         "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 20
+        "revealDuration": 60,
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.65, 0.87],
+        "mute": true
       }
     },
     {
       "day": 24,
       "type": "audio",
       "answerMode": "autocomplete",
-      "title": "Jour 24 - Grand Final de Noël",
-      "prompt": "Dernière case du calendrier ! Quelle est cette chanson ?",
-      "answer": "im-invincible",
-      "aliases": ["I'm Invincible", "私は最強"],
-      "revealLabel": "Jour 24 (Placeholder)",
+      "title": "Jour 24 - Extrait audio",
+      "prompt": "Devine le titre de cette chanson !",
+      "answer": "TODO",
+      "revealLabel": "TODO",
       "media": {
-        "sourceFile": "source.mp3",
+        "sourceFile": "day24_audio.mp3",
         "extension": "mp3",
-        "startTime": 10,
+        "startTime": 0,
         "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 20
+        "revealDuration": 60
       }
     }
   ]
