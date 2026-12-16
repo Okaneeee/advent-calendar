@@ -325,15 +325,15 @@
       "type": "image",
       "answerMode": "autocomplete",
       "title": "Jour 19 - Image",
-      "prompt": "TODO",
-      "answer": "TODO",
-      "revealLabel": "TODO",
+      "prompt": "De quelle MV provient cette image ?",
+      "answer": "bocca-della-verita",
+      "revealLabel": "Bocca della Verità (ボッカデラベリタ)",
       "media": {
         "sourceFile": "day19_image.png",
         "extension": "png",
         "focusX": 0.5,
-        "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+        "focusY": 0.53,
+        "zoomLevels": [0.1, 0.25, 0.42, 0.67, 0.89]
       }
     },
     {
