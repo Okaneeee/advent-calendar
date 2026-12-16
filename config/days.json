@@ -77,7 +77,6 @@
       "title": "Jour 5 - Extrait audio",
       "prompt": "Devine le titre de cette chanson !",
       "answer": "show-instrumental",
-      "aliases": ["Show", "Sho", "Shou", "唱", "唱 Instrumental", "Show Instrumental", "Sho Instrumental", "Shou Instrumental"],
       "revealLabel": "Show (唱) Instrumental",
       "media": {
         "sourceFile": "day05_audio.mp3",
@@ -342,12 +341,12 @@
       "answerMode": "autocomplete",
       "title": "Jour 20 - Extrait audio",
       "prompt": "Devine le titre de cette chanson !",
-      "answer": "TODO",
-      "revealLabel": "TODO",
+      "answer": "show",
+      "revealLabel": "Show (唱)",
       "media": {
         "sourceFile": "day20_audio.mp3",
         "extension": "mp3",
-        "startTime": 0,
+        "startTime": 19.3,
         "durations": [0.5, 1.5, 3, 7, 10],
         "revealDuration": 60
       }
