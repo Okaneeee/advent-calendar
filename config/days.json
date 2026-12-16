@@ -288,35 +288,36 @@
       "day": 17,
       "type": "video",
       "answerMode": "autocomplete",
-      "title": "Jour 17 - À configurer",
-      "prompt": "Extrait vidéo du jour 17.",
-      "answer": "chocolat-cadabra",
-      "aliases": ["Chocolat Cadabra", "ショコラカタブラ"],
-      "revealLabel": "Jour 17 (Placeholder)",
+      "title": "Jour 17 - Extrait vidéo",
+      "prompt": "À quelle musique correspond cet extrait vidéo ?",
+      "answer": "backlight",
+      "revealLabel": "Backlight (逆光)",
       "media": {
-        "sourceFile": "source.mp4",
+        "sourceFile": "day17_video.mp4",
         "extension": "mp4",
-        "startTime": 10,
+        "startTime": 113.6,
         "durations": [0.5, 1.5, 3, 7, 10],
-        "revealDuration": 20
+        "revealDuration": 60,
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomLevels": [0.16, 0.28, 0.45, 0.65, 0.87],
+        "mute": true
       }
     },
     {
       "day": 18,
-      "type": "image",
-      "answerMode": "free-text",
-      "title": "Jour 18 - À configurer",
-      "prompt": "Indice visuel du jour 18.",
-      "answer": "Shinzou",
-      "aliases": ["心臓"],
-      "revealLabel": "Jour 18 (Placeholder)",
+      "type": "audio",
+      "answerMode": "autocomplete",
+      "title": "Jour 18 - Extrait audio",
+      "prompt": "Devine le titre de cette chanson !",
+      "answer": "haru-ni-mau",
+      "revealLabel": "Haru Ni Mau (春に舞う)",
       "media": {
-        "sourceFile": "source.png",
-        "extension": "png",
-        "focusX": 0.5,
-        "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88],
-        "mute": false
+        "sourceFile": "day18_audio.mp3",
+        "extension": "mp3",
+        "startTime": 148.1,
+        "durations": [0.5, 1.5, 3, 7, 10],
+        "revealDuration": 60
       }
     },
     {
