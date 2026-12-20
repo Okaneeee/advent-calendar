@@ -1506,7 +1506,7 @@
   },
   {
     "id": "matoryoshka",
-    "title": "Matoryoshka (マトリョシカ) w/ Rib (りぶ)",
+    "title": "Matoryoshka (マトリョシカ) ft. Rib (りぶ)",
     "aliases": [
       "Matoryoshka",
       "matoryoshka",
@@ -1518,5 +1518,17 @@
       "matryoshka rib"
     ],
     "link": "https://www.youtube.com/watch?v=o_opsP79Am0"
+  },
+  {
+    "id": "comet-train-bell-rings",
+    "title": "The Comet Train's Bell Rings (彗星列車のベルが鳴る)",
+      "aliases": [
+        "The Comet Train's Bell Rings",
+        "the comet train's bell rings",
+        "彗星列車のベルが鳴る",
+        "Suiseiressha no Bell ga naru",
+        "suiseiressha no bell ga naru"
+    ],
+    "link": "https://www.youtube.com/watch?v=j3nwow5QXkw" 
   }
 ]
