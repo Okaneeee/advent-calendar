@@ -357,16 +357,16 @@
       "answerMode": "autocomplete",
       "title": "Jour 21 - Extrait vidéo",
       "prompt": "À quelle musique correspond cet extrait vidéo ?",
-      "answer": "TODO",
-      "revealLabel": "TODO",
+      "answer": "odoru-onpokorin",
+      "revealLabel": "Odoru Ponpokorin (おどるポンポコリン)",
       "media": {
         "sourceFile": "day21_video.mp4",
         "extension": "mp4",
-        "startTime": 0,
+        "startTime": 15.6,
         "durations": [0.5, 1.5, 3, 7, 10],
         "revealDuration": 60,
-        "focusX": 0.5,
-        "focusY": 0.5,
+        "focusX": 0.77,
+        "focusY": 0.76,
         "zoomLevels": [0.16, 0.28, 0.45, 0.65, 0.87],
         "mute": true
       }
@@ -376,15 +376,15 @@
       "type": "image",
       "answerMode": "autocomplete",
       "title": "Jour 22 - Image",
-      "prompt": "TODO",
-      "answer": "TODO",
-      "revealLabel": "TODO",
+      "prompt": "De quelle MV provient cette image ?",
+      "answer": "zero",
+      "revealLabel": "0",
       "media": {
         "sourceFile": "day22_image.png",
         "extension": "png",
-        "focusX": 0.5,
-        "focusY": 0.5,
-        "zoomLevels": [0.16, 0.28, 0.45, 0.68, 0.88]
+        "focusX": 0.47,
+        "focusY": 0.47,
+        "zoomLevels": [0.12, 0.27, 0.45, 0.68, 0.88]
       }
     },
     {
@@ -393,16 +393,16 @@
       "answerMode": "autocomplete",
       "title": "Jour 23 - Extrait vidéo",
       "prompt": "À quelle musique correspond cet extrait vidéo ?",
-      "answer": "TODO",
-      "revealLabel": "TODO",
+      "answer": "additional-memory",
+      "revealLabel": "Additional Memory (アディショナルメモリー)",
       "media": {
         "sourceFile": "day23_video.mp4",
         "extension": "mp4",
-        "startTime": 0,
+        "startTime": 142.8,
         "durations": [0.5, 1.5, 3, 7, 10],
         "revealDuration": 60,
-        "focusX": 0.5,
-        "focusY": 0.5,
+        "focusX": 0.35,
+        "focusY": 0.53,
         "zoomLevels": [0.16, 0.28, 0.45, 0.65, 0.87],
         "mute": true
       }
@@ -413,12 +413,12 @@
       "answerMode": "autocomplete",
       "title": "Jour 24 - Extrait audio",
       "prompt": "Devine le titre de cette chanson !",
-      "answer": "TODO",
-      "revealLabel": "TODO",
+      "answer": "comet-train-bell-rings",
+      "revealLabel": "The Comet Train's Bell Rings (彗星列車のベルが鳴る)",
       "media": {
         "sourceFile": "day24_audio.mp3",
         "extension": "mp3",
-        "startTime": 0,
+        "startTime": 89.2,
         "durations": [0.5, 1.5, 3, 7, 10],
         "revealDuration": 60
       }
