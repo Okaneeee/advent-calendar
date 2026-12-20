@@ -19,7 +19,7 @@
                   "sketch de la tenue d'Ado du premier jour de shinzou", "sketch de la tenue d'Ado du premier jour de shinzou par orihara"],
       "revealLabel": "Sketch par Orihara de la tenue du premier jour de Shinzou (心臓)",
       "giftName": "Discord Nitro",
-      "giftUrl": "https://discord.gift/28HecBH2kaXxpDrm",
+      "giftUrl": "https://discord.gift/X",
       "hints": [
         { "time": "19:00", "text": "Indice 1: Orihara" },
         { "time": "19:30", "text": "Indice 2: 2024" },
@@ -39,7 +39,7 @@
       "aliases": ["VOGUE JAPAN February 2022 Orihara"],
       "revealLabel": "VOGUE JAPAN Février 2022 - Dessin par Orihara",
       "giftName": "Discord Nitro",
-      "giftUrl": "Envoie \"skibidi tasty 67\" en mp à Okane",
+      "giftUrl": "https://discord.gift/X",
       "hints": [
         { "time": "19:00", "text": "Indice 1: Orihara" },
         { "time": "19:30", "text": "Indice 2: 2022" },
@@ -54,20 +54,22 @@
     {
       "day": 21,
       "title": "Case Bonus - 21 Décembre",
-      "prompt": "Énigme bonus spéciale ! Trouvez la réponse pour tenter de remporter le cadeau.",
-      "answer": "Réponse Bonus 21",
-      "aliases": ["bonus 21"],
-      "revealLabel": "Réponse Bonus du 21 Décembre",
-      "giftUrl": "https://discord.gift/REMPLACER_PAR_LIEN_NITRO_21_DEC",
+      "prompt": "Troisième et dernier jour bonus ! À quoi correspond cette image ? (Soyez précis)",
+      "answer": "Campanella Readymade Keychain",
+      "aliases": ["Campanella Readymade Keyring", "Campanella Readymade Porte-clés", "Campanella Readymade Porte-clefs", " Porte-clés Readymade Campanella", "Porte-clefs Readymade Campanella"],
+      "revealLabel": "Porte-clés Readymade de Campanella",
+      "giftName": "Discord Nitro",
+      "giftUrl": "Envoie un message en mp à Okane",
       "hints": [
-        { "time": "19:00", "text": "Indice 1: À configurer dans config/bonus.json" },
-        { "time": "19:30", "text": "Indice 2: À configurer dans config/bonus.json" },
-        { "time": "20:00", "text": "Indice 3: À configurer dans config/bonus.json" }
+        { "time": "19:00", "text": "Indice 1: Ne marchez pas dessus" },
+        { "time": "19:30", "text": "Indice 2: 2022" },
+        { "time": "20:00", "text": "Indice 3: Merch" }
       ],
       "media": {
         "sourceFile": "bonus_21.png",
         "extension": "png"
-      }
+      },
+      "link": "https://ado-officialshop-friedpotato.com/products/campanella-0009"
     }
   ]
 }
