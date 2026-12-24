@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-echo "=== Mise à jour Ado Advent ==="
+echo "=== Updating calendar ==="
 
 if [ -d ".git" ]; then
   echo "→ git pull..."
@@ -18,7 +18,7 @@ npx prisma db push
 echo "→ Build Next.js..."
 npm run build
 
-echo "→ Redémarrage PM2..."
+echo "→ Restarting PM2..."
 pm2 restart ado-advent
 
-echo "✓ Déploiement terminé !"
+echo "✓ Deployment complete!"
