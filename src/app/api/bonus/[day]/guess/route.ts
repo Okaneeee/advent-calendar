@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, REQUIRE_DISCORD_LOGIN } from "@/lib/auth";
 import { getBonusConfig } from "@/lib/config";
 import { isBonusKeywordMatch } from "@/lib/matching";
 import { prisma } from "@/lib/prisma";
@@ -14,7 +14,7 @@ export async function POST(
   context: { params: Promise<{ day: string }> }
 ) {
   const user = await getSessionUser();
-  if (!user) {
+  if (!user && REQUIRE_DISCORD_LOGIN) {
     return NextResponse.json({ error: "Connexion Discord requise." }, { status: 401 });
   }
 
@@ -29,7 +29,7 @@ export async function POST(
     guess?: string;
     preview?: boolean;
   };
-  const isAdminPreview = user.isAdmin && Boolean(body.preview);
+  const isAdminPreview = Boolean(user?.isAdmin && body.preview);
 
   const now = new Date();
   const year = getAdventYear();
@@ -57,12 +57,13 @@ export async function POST(
     ...(bonusConfig.aliases ?? []),
   ]);
 
-  if (isAdminPreview) {
+  // Guest mode or Admin Preview: validate without mutating DB or claiming gifts
+  if (isAdminPreview || !user) {
     return NextResponse.json({
       isCorrect,
       previewOnly: true,
       claimStatus: "OPEN",
-      isHolder: isCorrect,
+      isHolder: isAdminPreview ? isCorrect : false,
       giftName: bonusConfig.giftName ?? "Discord Nitro",
       revealLabel: isCorrect ? bonusConfig.revealLabel : null,
       proofLink: isCorrect ? (bonusConfig.link ?? null) : null,

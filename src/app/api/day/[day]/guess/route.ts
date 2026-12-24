@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, REQUIRE_DISCORD_LOGIN } from "@/lib/auth";
 import { getDayConfig, loadSongsConfig } from "@/lib/config";
 import { calculateScore, validateDayGuess } from "@/lib/game";
 import { prisma } from "@/lib/prisma";
@@ -10,7 +10,7 @@ export async function POST(
   context: { params: Promise<{ day: string }> }
 ) {
   const user = await getSessionUser();
-  if (!user) {
+  if (!user && REQUIRE_DISCORD_LOGIN) {
     return NextResponse.json(
       { error: "Connexion Discord requise pour jouer." },
       { status: 401 }
@@ -35,7 +35,7 @@ export async function POST(
     previewStep?: number;
   };
 
-  const isAdminPreview = user.isAdmin && Boolean(body.preview);
+  const isAdminPreview = Boolean(user?.isAdmin && body.preview);
   const now = new Date();
   const availability = getDayAvailability(day, now, getAdventYear());
 
@@ -66,8 +66,8 @@ export async function POST(
     }
   }
 
-  // Admin Preview Mode: validate without touching SQLite
-  if (isAdminPreview) {
+  // Guest mode or Admin Preview: validate without writing to SQLite
+  if (isAdminPreview || !user) {
     const step =
       typeof body.previewStep === "number" &&
       body.previewStep >= 1 &&

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, REQUIRE_DISCORD_LOGIN } from "@/lib/auth";
 import { getBonusConfig } from "@/lib/config";
 import { prisma } from "@/lib/prisma";
 import {
@@ -14,7 +14,7 @@ export async function GET(
   context: { params: Promise<{ day: string }> }
 ) {
   const user = await getSessionUser();
-  if (!user) {
+  if (!user && REQUIRE_DISCORD_LOGIN) {
     return NextResponse.json(
       { error: "Connexion Discord requise pour jouer." },
       { status: 401 }
@@ -29,7 +29,7 @@ export async function GET(
   }
 
   const preview = request.nextUrl.searchParams.get("preview") === "1";
-  const isAdminPreview = user.isAdmin && preview;
+  const isAdminPreview = Boolean(user?.isAdmin && preview);
 
   const now = new Date();
   const year = getAdventYear();
@@ -43,9 +43,11 @@ export async function GET(
   }
 
   let claim = await prisma.bonusClaim.findUnique({ where: { day } });
-  const solve = await prisma.bonusSolve.findUnique({
-    where: { userId_day: { userId: user.userId, day } },
-  });
+  const solve = user
+    ? await prisma.bonusSolve.findUnique({
+        where: { userId_day: { userId: user.userId, day } },
+      })
+    : null;
 
   // If gift is OPEN and someone already solved it without passing, promote earliest solver
   if (claim && claim.status === "OPEN" && solve && !solve.passed) {
@@ -78,7 +80,9 @@ export async function GET(
     };
   });
 
-  const isClaimedByMe = Boolean(claim && claim.claimedByUserId === user.userId);
+  const isClaimedByMe = Boolean(
+    user && claim && claim.claimedByUserId === user.userId
+  );
   const canSeeAnswer = Boolean(solve) || expired;
 
   return NextResponse.json({
@@ -91,7 +95,7 @@ export async function GET(
     solved: Boolean(solve),
     passed: Boolean(solve?.passed),
     claimStatus: claim?.status ?? "OPEN",
-    isHolder: Boolean(claim && claim.holderUserId === user.userId),
+    isHolder: Boolean(user && claim && claim.holderUserId === user.userId),
     isClaimedByMe,
     giftName: bonusConfig.giftName ?? "Discord Nitro",
     giftUrl: isClaimedByMe ? bonusConfig.giftUrl : null,

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, REQUIRE_DISCORD_LOGIN } from "@/lib/auth";
 import { loadBonusConfig, loadDaysConfig } from "@/lib/config";
 import { prisma } from "@/lib/prisma";
 import {
@@ -56,6 +56,8 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  const canAccess = Boolean(user) || !REQUIRE_DISCORD_LOGIN;
+
   const days = daysConfig.map((d) => {
     const availability = getDayAvailability(d.day, now, adventYear);
     const rawProg = progressMap.get(d.day) ?? null;
@@ -74,7 +76,7 @@ export async function GET(request: NextRequest) {
       answerMode: d.answerMode,
       title: availability !== "LOCKED" || isAdminPreview ? d.title : `Case ${d.day}`,
       availability,
-      canPlay: Boolean(user) && (availability !== "LOCKED" || isAdminPreview),
+      canPlay: canAccess && (availability !== "LOCKED" || isAdminPreview),
       unlockAt: getDayUnlockDate(d.day, adventYear).toISOString(),
       windowEndAt: getDayWindowEndDate(d.day, adventYear).toISOString(),
       progress: prog,
@@ -112,7 +114,7 @@ export async function GET(request: NextRequest) {
       title: unlocked || isAdminPreview ? b.title : `Bonus ${b.day} déc.`,
       unlocked,
       expired,
-      canPlay: Boolean(user) && (unlocked || isAdminPreview),
+      canPlay: canAccess && (unlocked || isAdminPreview),
       unlockAt: getBonusUnlockDate(b.day, adventYear).toISOString(),
       claimStatus: claim?.status ?? "OPEN",
       solvedByUser: Boolean(solve),

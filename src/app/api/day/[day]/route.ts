@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, REQUIRE_DISCORD_LOGIN } from "@/lib/auth";
 import { getDayConfig, loadSongsConfig } from "@/lib/config";
 import { prisma } from "@/lib/prisma";
 import { getAdventYear, getDayAvailability } from "@/lib/time";
@@ -9,7 +9,7 @@ export async function GET(
   context: { params: Promise<{ day: string }> }
 ) {
   const user = await getSessionUser();
-  if (!user) {
+  if (!user && REQUIRE_DISCORD_LOGIN) {
     return NextResponse.json(
       { error: "Connexion Discord requise pour jouer." },
       { status: 401 }
@@ -28,7 +28,7 @@ export async function GET(
   }
 
   const preview = request.nextUrl.searchParams.get("preview") === "1";
-  const isAdminPreview = user.isAdmin && preview;
+  const isAdminPreview = Boolean(user?.isAdmin && preview);
 
   const now = new Date();
   const availability = getDayAvailability(day, now, getAdventYear());
@@ -49,8 +49,8 @@ export async function GET(
         }))
       : [];
 
-  // Admin Preview Mode: never create or mutate DB records
-  if (isAdminPreview) {
+  // Guest mode or Admin Preview: return stateless initial state without writing to SQLite
+  if (isAdminPreview || !user) {
     return NextResponse.json({
       day: dayConfig.day,
       type: dayConfig.type,
@@ -58,7 +58,8 @@ export async function GET(
       title: dayConfig.title,
       prompt: dayConfig.prompt,
       availability,
-      isAdminPreview: true,
+      isAdminPreview,
+      isGuest: !user,
       progress: {
         currentStep: 1,
         status: "IN_PROGRESS",

@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, REQUIRE_DISCORD_LOGIN } from "@/lib/auth";
 import { DayGame } from "@/components/DayGame";
 
 export default async function DayPage({
@@ -8,7 +8,8 @@ export default async function DayPage({
   params: Promise<{ day: string }>;
 }) {
   const user = await getSessionUser();
-  if (!user) {
+  // Gate access to logged-in Discord users only when REQUIRE_DISCORD_LOGIN is enabled
+  if (!user && REQUIRE_DISCORD_LOGIN) {
     redirect("/");
   }
 

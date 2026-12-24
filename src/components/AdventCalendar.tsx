@@ -96,11 +96,12 @@ export function AdventCalendar() {
   const [unwrappingBonus, setUnwrappingBonus] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
-    if (!data?.user || !data.bonuses) return;
+    if (!data?.bonuses) return;
+    const ownerKey = data.user?.userId ?? "guest";
     const map: Record<number, boolean> = {};
     for (const b of data.bonuses) {
       if (
-        localStorage.getItem(`ado_bonus_unwrapped_${data.user.userId}_${b.day}`) ===
+        localStorage.getItem(`ado_bonus_unwrapped_${ownerKey}_${b.day}`) ===
         "1"
       ) {
         map[b.day] = true;
@@ -110,11 +111,12 @@ export function AdventCalendar() {
   }, [data?.user, data?.bonuses]);
 
   const handleUnwrapBonus = (day: number) => {
-    if (!data?.user || unwrappingBonus[day]) return;
+    if (unwrappingBonus[day]) return;
+    const ownerKey = data?.user?.userId ?? "guest";
     setUnwrappingBonus((prev) => ({ ...prev, [day]: true }));
     setTimeout(() => {
       localStorage.setItem(
-        `ado_bonus_unwrapped_${data.user!.userId}_${day}`,
+        `ado_bonus_unwrapped_${ownerKey}_${day}`,
         "1"
       );
       setExpandedBonus((prev) => ({ ...prev, [day]: true }));
@@ -236,7 +238,7 @@ export function AdventCalendar() {
                       Se connecter avec Discord pour jouer
                     </a>
                     <span className="text-xs text-slate-400">
-                      Connexion requise pour sauvegarder ton score.
+                      Optionnel — connecte-toi pour sauvegarder ton score.
                     </span>
                   </div>
                 )}

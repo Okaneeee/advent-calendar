@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { NextRequest, NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, REQUIRE_DISCORD_LOGIN } from "@/lib/auth";
 import { getDayConfig, getMediaFilePath } from "@/lib/config";
 import { prisma } from "@/lib/prisma";
 import { getAdventYear, getDayAvailability } from "@/lib/time";
@@ -22,9 +22,9 @@ export async function GET(
   request: NextRequest,
   context: { params: Promise<{ day: string; step: string }> }
 ) {
-  // 1. Verify Discord authentication
+  // Require Discord login only when REQUIRE_DISCORD_LOGIN is enabled
   const user = await getSessionUser();
-  if (!user) {
+  if (!user && REQUIRE_DISCORD_LOGIN) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -45,17 +45,17 @@ export async function GET(
     return NextResponse.json({ error: "Day not configured" }, { status: 404 });
   }
 
-  // 2. Verify day is unlocked (or Admin preview mode)
+  // Verify day is unlocked (or Admin preview mode)
   const preview = request.nextUrl.searchParams.get("preview") === "1";
-  const isAdminPreview = user.isAdmin && preview;
+  const isAdminPreview = Boolean(user?.isAdmin && preview);
   const availability = getDayAvailability(day, new Date(), getAdventYear());
 
   if (availability === "LOCKED" && !isAdminPreview) {
     return NextResponse.json({ error: "Day locked" }, { status: 403 });
   }
 
-  // 3. Verify user has reached at least `step` (or finished the day)
-  if (!isAdminPreview) {
+  // For logged-in non-admin users, enforce step-by-step progression stored in DB
+  if (!isAdminPreview && user) {
     const progress = await prisma.dayProgress.findUnique({
       where: { userId_day: { userId: user.userId, day } },
       select: { currentStep: true, status: true },
@@ -75,7 +75,7 @@ export async function GET(
     }
   }
 
-  // 4. Serve the pre-generated media file from private storage
+  // Serve the pre-generated media file from private storage
   const ext = dayConfig.media.extension.toLowerCase();
   const filePath = getMediaFilePath(day, isReveal ? "reveal" : stepNum, ext);
 

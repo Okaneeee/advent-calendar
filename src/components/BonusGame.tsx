@@ -507,7 +507,13 @@ export function BonusGame({
                     </div>
                   )}
 
-                  {!data.isHolder && !data.isClaimedByMe && !data.passed && !data.isAdminPreview && (
+                  {!initialUser && !data.isAdminPreview && (
+                    <div className="rounded-2xl border border-slate-700/60 bg-slate-900/50 p-4 text-sm text-slate-300">
+                      Mode invité : connecte-toi avec Discord pour enregistrer ta réponse ou participer aux cadeaux.
+                    </div>
+                  )}
+
+                  {initialUser && !data.isHolder && !data.isClaimedByMe && !data.passed && !data.isAdminPreview && (
                     <div className="rounded-2xl border border-slate-700/60 bg-slate-900/50 p-4 text-sm text-slate-300">
                       {data.claimStatus === "CLAIMED"
                         ? "Le cadeau bonus a déjà été récupéré par un autre joueur."

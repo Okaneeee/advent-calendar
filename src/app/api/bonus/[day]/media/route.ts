@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { NextRequest, NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, REQUIRE_DISCORD_LOGIN } from "@/lib/auth";
 import { getBonusConfig, getBonusMediaFilePath } from "@/lib/config";
 import { getAdventYear, isBonusUnlocked } from "@/lib/time";
 
@@ -16,7 +16,7 @@ export async function GET(
   context: { params: Promise<{ day: string }> }
 ) {
   const user = await getSessionUser();
-  if (!user) {
+  if (!user && REQUIRE_DISCORD_LOGIN) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -28,7 +28,7 @@ export async function GET(
   }
 
   const preview = request.nextUrl.searchParams.get("preview") === "1";
-  const isAdminPreview = user.isAdmin && preview;
+  const isAdminPreview = Boolean(user?.isAdmin && preview);
 
   if (!isBonusUnlocked(day, new Date(), getAdventYear()) && !isAdminPreview) {
     return NextResponse.json({ error: "Bonus locked" }, { status: 403 });

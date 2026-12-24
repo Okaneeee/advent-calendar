@@ -6,6 +6,13 @@ import { prisma } from "./prisma";
 export const SESSION_COOKIE_NAME = "ado_advent_session";
 const OAUTH_STATE_COOKIE = "ado_discord_oauth_state";
 
+/**
+ * Set to `true` to require Discord OAuth2 login before playing any quiz.
+ * When `false`, guests can play unlocked days without logging in (no leaderboard tracking),
+ * while logged-in Discord users still have their scores saved to the database.
+ */
+export const REQUIRE_DISCORD_LOGIN = false;
+
 export interface SessionPayload {
   userId: string;
   discordId: string;
