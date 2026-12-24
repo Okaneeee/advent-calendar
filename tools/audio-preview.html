@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ado Advent — Prévisualisation Audio (Local)</title>
+  <title>Ado Advent - Audio Clip Preview</title>
   <style>
     :root {
       color-scheme: dark;
@@ -115,69 +115,75 @@
 <body>
   <div class="container">
     <div class="panel">
-      <h1>Prévisualisation Audio (Outil local)</h1>
+      <h1>Audio Clip Preview</h1>
       <p class="subtitle">
-        Chargez un fichier audio brut, choisissez <code>startTime</code> et les 5 durées, et écoutez chaque extrait exactement comme <code>npm run prepare-media</code> le découpera.
+        Load an audio file, pick a <code>startTime</code> and durations, and listen to each clue clip before running <code>npm run prepare-media</code>.
       </p>
     </div>
 
     <div class="panel controls">
       <div>
         <input type="file" id="fileInput" accept="audio/*" />
-        <p class="subtitle" id="infoText" style="margin-top: 8px;">Aucun fichier audio chargé.</p>
+        <p class="subtitle" id="infoText" style="margin-top: 8px;">No audio file loaded.</p>
       </div>
 
       <audio id="audioEl" controls style="width: 100%; margin-top: 4px;"></audio>
 
       <div>
         <label>
-          <span>Point de départ (<code>startTime</code> en secondes)</span>
+          <span>Start position (<code>startTime</code> in seconds)</span>
           <span id="startLabel">0.0 s</span>
         </label>
         <div style="display: flex; gap: 10px; align-items: center;">
           <input type="range" id="startRange" min="0" max="60" step="0.1" value="0" />
           <input type="number" id="startNum" min="0" step="0.1" value="0" style="width: 90px;" />
           <button type="button" class="secondary" id="useCurrentBtn" style="white-space: nowrap;">
-            Utiliser position lecteur
+            Use player position
           </button>
         </div>
       </div>
 
       <div>
-        <label><span>Durées (secondes) : Indices 1 → 5 + Révélation</span></label>
+        <label><span>Durations (seconds): Clues 1 to 5 + Reveal</span></label>
         <div class="dur-inputs">
-          <div class="dur-col"><span>Indice 1</span><input type="number" id="d1" min="0.1" step="0.1" value="0.5" /></div>
-          <div class="dur-col"><span>Indice 2</span><input type="number" id="d2" min="0.1" step="0.1" value="1" /></div>
-          <div class="dur-col"><span>Indice 3</span><input type="number" id="d3" min="0.1" step="0.1" value="2" /></div>
-          <div class="dur-col"><span>Indice 4</span><input type="number" id="d4" min="0.1" step="0.1" value="5" /></div>
-          <div class="dur-col"><span>Indice 5</span><input type="number" id="d5" min="0.1" step="0.1" value="10" /></div>
-          <div class="dur-col"><span>Révélation</span><input type="number" id="dRev" min="1" step="0.5" value="20" /></div>
+          <div class="dur-col"><span>Clue 1</span><input type="number" id="d1" min="0.1" step="0.1" value="0.5" /></div>
+          <div class="dur-col"><span>Clue 2</span><input type="number" id="d2" min="0.1" step="0.1" value="1" /></div>
+          <div class="dur-col"><span>Clue 3</span><input type="number" id="d3" min="0.1" step="0.1" value="3" /></div>
+          <div class="dur-col"><span>Clue 4</span><input type="number" id="d4" min="0.1" step="0.1" value="7" /></div>
+          <div class="dur-col"><span>Clue 5</span><input type="number" id="d5" min="0.1" step="0.1" value="10" /></div>
+          <div class="dur-col"><span>Reveal</span><input type="number" id="dRev" min="1" step="0.5" value="20" /></div>
         </div>
       </div>
     </div>
 
     <div class="panel controls">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-        <h2 style="margin: 0; font-size: 1.05rem;">Tester les extraits</h2>
+        <h2 style="margin: 0; font-size: 1.05rem;">Test Clips</h2>
         <div style="display: flex; align-items: center; gap: 12px;">
-          <span class="status" id="playStatus">Prêt</span>
+          <span class="status" id="playStatus">Ready</span>
           <button type="button" class="stop" id="stopBtn">Stop</button>
         </div>
       </div>
       <div class="play-grid">
-        <button type="button" data-idx="0">▶ Indice 1</button>
-        <button type="button" data-idx="1">▶ Indice 2</button>
-        <button type="button" data-idx="2">▶ Indice 3</button>
-        <button type="button" data-idx="3">▶ Indice 4</button>
-        <button type="button" data-idx="4">▶ Indice 5</button>
-        <button type="button" class="secondary" data-idx="reveal">▶ Révélation</button>
+        <button type="button" data-idx="0">Play Clue 1</button>
+        <button type="button" data-idx="1">Play Clue 2</button>
+        <button type="button" data-idx="2">Play Clue 3</button>
+        <button type="button" data-idx="3">Play Clue 4</button>
+        <button type="button" data-idx="4">Play Clue 5</button>
+        <button type="button" class="secondary" data-idx="reveal">Play Reveal</button>
       </div>
     </div>
 
     <div class="panel controls">
-      <label><span>Extrait JSON pour <code>config/days.json</code></span></label>
+      <label style="align-items: center;">
+        <span>JSON snippet for <code>config/days.json</code></span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 500; cursor: pointer;">
+          <input type="checkbox" id="compactJson" checked />
+          Single-line arrays
+        </span>
+      </label>
       <pre id="jsonOut"></pre>
-      <button type="button" id="copyBtn">Copier la config JSON</button>
+      <button type="button" id="copyBtn">Copy JSON config</button>
     </div>
   </div>
 
@@ -194,6 +200,7 @@
     const playStatus = document.getElementById("playStatus");
     const stopBtn = document.getElementById("stopBtn");
     const jsonOut = document.getElementById("jsonOut");
+    const compactJson = document.getElementById("compactJson");
     const copyBtn = document.getElementById("copyBtn");
 
     let stopTimer = null;
@@ -208,7 +215,7 @@
     function updateJson() {
       const { startTime, durations, revealDuration } = getParams();
       startLabel.textContent = `${startTime.toFixed(1)} s`;
-      jsonOut.textContent = JSON.stringify(
+      let text = JSON.stringify(
         {
           startTime: Number(startTime.toFixed(2)),
           durations: durations.map((d) => Number(d.toFixed(2))),
@@ -217,6 +224,12 @@
         null,
         2
       );
+      if (compactJson.checked) {
+        text = text.replace(/\[\s+([^\]]+?)\s+\]/g, (_, inner) =>
+          `[${inner.replace(/\s+/g, " ").trim()}]`
+        );
+      }
+      jsonOut.textContent = text;
     }
 
     function stopClip() {
@@ -225,7 +238,7 @@
         stopTimer = null;
       }
       audioEl.pause();
-      playStatus.textContent = "Prêt";
+      playStatus.textContent = "Ready";
     }
 
     function playClip(idx) {
@@ -233,15 +246,15 @@
       stopClip();
       const { startTime, durations, revealDuration } = getParams();
       const dur = idx === "reveal" ? revealDuration : durations[idx];
-      const label = idx === "reveal" ? "Révélation" : `Indice ${idx + 1}`;
+      const label = idx === "reveal" ? "Reveal" : `Clue ${idx + 1}`;
 
       audioEl.currentTime = startTime;
       audioEl.play();
-      playStatus.textContent = `Lecture ${label} (${dur}s depuis ${startTime.toFixed(1)}s)...`;
+      playStatus.textContent = `Playing ${label} (${dur}s from ${startTime.toFixed(1)}s)...`;
 
       stopTimer = setTimeout(() => {
         audioEl.pause();
-        playStatus.textContent = `Terminé (${label})`;
+        playStatus.textContent = `Finished (${label})`;
       }, dur * 1000);
     }
 
@@ -252,7 +265,7 @@
       audioEl.onloadedmetadata = () => {
         const dur = audioEl.duration || 60;
         startRange.max = Math.max(1, dur).toFixed(1);
-        infoText.textContent = `Fichier : ${file.name} • Durée totale : ${dur.toFixed(2)} s`;
+        infoText.textContent = `File: ${file.name} - Total duration: ${dur.toFixed(2)} s`;
       };
     });
 
@@ -274,6 +287,7 @@
     });
 
     [...durInputs, dRevInput].forEach((el) => el.addEventListener("input", updateJson));
+    compactJson.addEventListener("change", updateJson);
 
     document.querySelectorAll("button[data-idx]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -286,8 +300,8 @@
 
     copyBtn.addEventListener("click", async () => {
       await navigator.clipboard.writeText(jsonOut.textContent);
-      copyBtn.textContent = "Copié !";
-      setTimeout(() => (copyBtn.textContent = "Copier la config JSON"), 1500);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => (copyBtn.textContent = "Copy JSON config"), 1500);
     });
 
     updateJson();

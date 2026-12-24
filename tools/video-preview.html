@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ado Advent — Prévisualisation Vidéo (Zoom + Durée)</title>
+  <title>Ado Advent - Video Clip Preview</title>
   <style>
     :root {
       color-scheme: dark;
@@ -156,9 +156,9 @@
 <body>
   <div class="container">
     <div class="panel">
-      <h1>Prévisualisation Vidéo : Zoom + Durée (Outil local)</h1>
+      <h1>Video Clip Preview (Zoom + Duration)</h1>
       <p class="subtitle">
-        Chargez une vidéo brute, choisissez <code>startTime</code>, cliquez sur la frame pour placer <code>focusX</code> / <code>focusY</code>, et testez en direct les 5 extraits zoomés + la révélation.
+        Load a video, pick a <code>startTime</code>, click the frame to set <code>focusX</code> and <code>focusY</code>, and preview all 5 zoomed clips plus the reveal.
       </p>
     </div>
 
@@ -166,7 +166,7 @@
       <div class="panel">
         <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
           <input type="file" id="fileInput" accept="video/*" />
-          <span class="subtitle" id="dimInfo">Aucune vidéo chargée.</span>
+          <span class="subtitle" id="dimInfo">No video loaded.</span>
         </div>
         <div class="source-wrap">
           <canvas id="sourceCanvas" width="640" height="360"></canvas>
@@ -176,7 +176,7 @@
 
       <div class="panel controls">
         <div>
-          <label><span>Point de départ (<code>startTime</code> en secondes)</span><span id="startVal">0.0 s</span></label>
+          <label><span>Start position (<code>startTime</code> in seconds)</span><span id="startVal">0.0 s</span></label>
           <div style="display: flex; gap: 10px; align-items: center;">
             <input type="range" id="startRange" min="0" max="60" step="0.1" value="0" />
             <input type="number" id="startNum" min="0" step="0.1" value="0" style="width: 90px;" />
@@ -194,7 +194,7 @@
         </div>
 
         <div>
-          <label><span>Niveaux de zoom (Indices 1 → 5)</span></label>
+          <label><span>Zoom levels (Clues 1 to 5)</span></label>
           <div class="row-5">
             <input type="number" id="z1" min="0.05" max="1" step="0.01" value="0.16" />
             <input type="number" id="z2" min="0.05" max="1" step="0.01" value="0.28" />
@@ -205,47 +205,53 @@
         </div>
 
         <div>
-          <label><span>Durées (secondes) : Indices 1 → 5 + Révélation</span></label>
+          <label><span>Durations (seconds): Clues 1 to 5 + Reveal</span></label>
           <div class="row-6">
-            <div class="col-label"><span>Ind. 1</span><input type="number" id="d1" min="0.1" step="0.1" value="0.5" /></div>
-            <div class="col-label"><span>Ind. 2</span><input type="number" id="d2" min="0.1" step="0.1" value="1" /></div>
-            <div class="col-label"><span>Ind. 3</span><input type="number" id="d3" min="0.1" step="0.1" value="2" /></div>
-            <div class="col-label"><span>Ind. 4</span><input type="number" id="d4" min="0.1" step="0.1" value="5" /></div>
-            <div class="col-label"><span>Ind. 5</span><input type="number" id="d5" min="0.1" step="0.1" value="10" /></div>
-            <div class="col-label"><span>Rév.</span><input type="number" id="dRev" min="1" step="0.5" value="20" /></div>
+            <div class="col-label"><span>Clue 1</span><input type="number" id="d1" min="0.1" step="0.1" value="0.5" /></div>
+            <div class="col-label"><span>Clue 2</span><input type="number" id="d2" min="0.1" step="0.1" value="1" /></div>
+            <div class="col-label"><span>Clue 3</span><input type="number" id="d3" min="0.1" step="0.1" value="3" /></div>
+            <div class="col-label"><span>Clue 4</span><input type="number" id="d4" min="0.1" step="0.1" value="7" /></div>
+            <div class="col-label"><span>Clue 5</span><input type="number" id="d5" min="0.1" step="0.1" value="10" /></div>
+            <div class="col-label"><span>Reveal</span><input type="number" id="dRev" min="1" step="0.5" value="20" /></div>
           </div>
         </div>
 
         <label style="justify-content: flex-start; gap: 10px; align-items: center; cursor: pointer;">
           <input type="checkbox" id="muteCheck" />
-          <span>Couper le son des indices (<code>mute: true</code>, la révélation garde le son)</span>
+          <span>Mute clue audio (<code>mute: true</code>, reveal keeps audio)</span>
         </label>
 
         <div>
-          <label><span>Extrait JSON pour <code>config/days.json</code></span></label>
+          <label style="align-items: center;">
+            <span>JSON snippet for <code>config/days.json</code></span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 500; cursor: pointer;">
+              <input type="checkbox" id="compactJson" checked />
+              Single-line arrays
+            </span>
+          </label>
           <pre id="jsonOut"></pre>
         </div>
 
-        <button type="button" id="copyBtn">Copier la config JSON</button>
+        <button type="button" id="copyBtn">Copy JSON config</button>
       </div>
     </div>
 
     <div class="panel">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
-        <h2 style="margin: 0; font-size: 1.05rem;">Aperçu des 5 indices + Révélation</h2>
+        <h2 style="margin: 0; font-size: 1.05rem;">Clues &amp; Reveal Preview</h2>
         <div style="display: flex; align-items: center; gap: 12px;">
-          <span class="status" id="playStatus">Prêt</span>
+          <span class="status" id="playStatus">Ready</span>
           <button type="button" class="stop" id="stopBtn">Stop</button>
         </div>
       </div>
 
       <div class="steps-grid">
-        <div class="step-card"><span>Indice 1</span><canvas id="c0"></canvas><button type="button" data-idx="0">▶ Lire Indice 1</button></div>
-        <div class="step-card"><span>Indice 2</span><canvas id="c1"></canvas><button type="button" data-idx="1">▶ Lire Indice 2</button></div>
-        <div class="step-card"><span>Indice 3</span><canvas id="c2"></canvas><button type="button" data-idx="2">▶ Lire Indice 3</button></div>
-        <div class="step-card"><span>Indice 4</span><canvas id="c3"></canvas><button type="button" data-idx="3">▶ Lire Indice 4</button></div>
-        <div class="step-card"><span>Indice 5</span><canvas id="c4"></canvas><button type="button" data-idx="4">▶ Lire Indice 5</button></div>
-        <div class="step-card"><span>Révélation</span><canvas id="cRev"></canvas><button type="button" class="secondary" data-idx="reveal">▶ Lire Révélation</button></div>
+        <div class="step-card"><span>Clue 1</span><canvas id="c0"></canvas><button type="button" data-idx="0">Play Clue 1</button></div>
+        <div class="step-card"><span>Clue 2</span><canvas id="c1"></canvas><button type="button" data-idx="1">Play Clue 2</button></div>
+        <div class="step-card"><span>Clue 3</span><canvas id="c2"></canvas><button type="button" data-idx="2">Play Clue 3</button></div>
+        <div class="step-card"><span>Clue 4</span><canvas id="c3"></canvas><button type="button" data-idx="3">Play Clue 4</button></div>
+        <div class="step-card"><span>Clue 5</span><canvas id="c4"></canvas><button type="button" data-idx="4">Play Clue 5</button></div>
+        <div class="step-card"><span>Reveal</span><canvas id="cRev"></canvas><button type="button" class="secondary" data-idx="reveal">Play Reveal</button></div>
       </div>
     </div>
   </div>
@@ -272,9 +278,10 @@
     const playStatus = document.getElementById("playStatus");
     const stopBtn = document.getElementById("stopBtn");
     const jsonOut = document.getElementById("jsonOut");
+    const compactJson = document.getElementById("compactJson");
     const copyBtn = document.getElementById("copyBtn");
 
-    let activePreview = null; // { idx, endTime, rafId }
+    let activePreview = null;
     let hasVideo = false;
 
     function getParams() {
@@ -293,7 +300,7 @@
       startVal.textContent = `${startTime.toFixed(1)} s`;
       fxVal.textContent = focusX.toFixed(2);
       fyVal.textContent = focusY.toFixed(2);
-      jsonOut.textContent = JSON.stringify(
+      let text = JSON.stringify(
         {
           startTime: Number(startTime.toFixed(2)),
           durations: durations.map((d) => Number(d.toFixed(2))),
@@ -306,6 +313,12 @@
         null,
         2
       );
+      if (compactJson.checked) {
+        text = text.replace(/\[\s+([^\]]+?)\s+\]/g, (_, inner) =>
+          `[${inner.replace(/\s+/g, " ").trim()}]`
+        );
+      }
+      jsonOut.textContent = text;
     }
 
     function computeCrop(width, height, focusX, focusY, zoom) {
@@ -364,7 +377,7 @@
       }
       activePreview = null;
       videoEl.pause();
-      playStatus.textContent = "Prêt";
+      playStatus.textContent = "Ready";
     }
 
     function playClip(idx) {
@@ -373,7 +386,7 @@
 
       const { startTime, focusX, focusY, zoomLevels, durations, revealDuration, mute } = getParams();
       const dur = idx === "reveal" ? revealDuration : durations[idx];
-      const label = idx === "reveal" ? "Révélation" : `Indice ${idx + 1}`;
+      const label = idx === "reveal" ? "Reveal" : `Clue ${idx + 1}`;
       const w = videoEl.videoWidth;
       const h = videoEl.videoHeight;
 
@@ -383,12 +396,12 @@
         videoEl.onseeked = null;
         videoEl.play();
         const endAt = startTime + dur;
-        playStatus.textContent = `Lecture ${label} (${dur}s)...`;
+        playStatus.textContent = `Playing ${label} (${dur}s)...`;
 
         const tick = () => {
           if (videoEl.currentTime >= endAt || videoEl.paused || videoEl.ended) {
             videoEl.pause();
-            playStatus.textContent = `Terminé (${label})`;
+            playStatus.textContent = `Finished (${label})`;
             activePreview = null;
             return;
           }
@@ -414,7 +427,7 @@
       videoEl.onloadedmetadata = () => {
         hasVideo = true;
         startRange.max = Math.max(1, videoEl.duration).toFixed(1);
-        dimInfo.textContent = `${videoEl.videoWidth} × ${videoEl.videoHeight} px • ${videoEl.duration.toFixed(1)} s`;
+        dimInfo.textContent = `${videoEl.videoWidth} x ${videoEl.videoHeight} px - ${videoEl.duration.toFixed(1)} s`;
         videoEl.currentTime = parseFloat(startNum.value) || 0;
         videoEl.onseeked = () => {
           videoEl.onseeked = null;
@@ -457,6 +470,7 @@
     [...durInputs, dRevInput, muteCheck].forEach((el) =>
       el.addEventListener("input", updateJson)
     );
+    compactJson.addEventListener("change", updateJson);
 
     document.querySelectorAll("button[data-idx]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -469,8 +483,8 @@
 
     copyBtn.addEventListener("click", async () => {
       await navigator.clipboard.writeText(jsonOut.textContent);
-      copyBtn.textContent = "Copié !";
-      setTimeout(() => (copyBtn.textContent = "Copier la config JSON"), 1500);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => (copyBtn.textContent = "Copy JSON config"), 1500);
     });
 
     updateJson();

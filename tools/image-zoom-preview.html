@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ado Advent — Prévisualisation Zoom Images (Local)</title>
+  <title>Ado Advent - Image Zoom Preview</title>
   <style>
     :root {
       color-scheme: dark;
@@ -134,9 +134,9 @@
 <body>
   <div class="container">
     <div class="panel">
-      <h1>Prévisualisation des 5 niveaux de zoom (Outil local)</h1>
+      <h1>Image Zoom Preview</h1>
       <p class="subtitle">
-        Chargez une image brute, cliquez dessus pour placer <code>focusX</code> / <code>focusY</code>, et voyez exactement ce que <code>npm run prepare-media</code> va générer.
+        Load an image, click anywhere on it to set <code>focusX</code> and <code>focusY</code>, and preview all 5 crop levels before running <code>npm run prepare-media</code>.
       </p>
     </div>
 
@@ -148,7 +148,7 @@
         <div class="source-wrap" id="sourceWrap">
           <canvas id="sourceCanvas" width="600" height="400"></canvas>
         </div>
-        <p class="subtitle" style="margin-top: 8px;" id="dimInfo">Aucune image chargée.</p>
+        <p class="subtitle" style="margin-top: 8px;" id="dimInfo">No image loaded.</p>
       </div>
 
       <div class="panel controls">
@@ -163,7 +163,7 @@
         </div>
 
         <div>
-          <label><span>Niveaux de zoom (Indices 1 → 5)</span></label>
+          <label><span>Zoom levels (Clues 1 to 5)</span></label>
           <div class="zoom-inputs">
             <input type="number" id="z1" min="0.05" max="1" step="0.01" value="0.16" />
             <input type="number" id="z2" min="0.05" max="1" step="0.01" value="0.28" />
@@ -174,22 +174,28 @@
         </div>
 
         <div>
-          <label><span>Extrait JSON pour <code>config/days.json</code></span></label>
+          <label style="align-items: center;">
+            <span>JSON snippet for <code>config/days.json</code></span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 500; cursor: pointer;">
+              <input type="checkbox" id="compactJson" checked />
+              Single-line arrays
+            </span>
+          </label>
           <pre id="jsonOut"></pre>
         </div>
 
-        <button type="button" id="copyBtn">Copier la config JSON</button>
+        <button type="button" id="copyBtn">Copy JSON config</button>
       </div>
     </div>
 
     <div class="panel">
-      <h2 style="margin: 0 0 14px; font-size: 1.1rem;">Aperçu des 5 indices générés</h2>
+      <h2 style="margin: 0 0 14px; font-size: 1.1rem;">Generated Clues Preview</h2>
       <div class="steps-grid" id="stepsGrid">
-        <div class="step-card"><span>Indice 1</span><canvas id="c1" width="400" height="400"></canvas></div>
-        <div class="step-card"><span>Indice 2</span><canvas id="c2" width="400" height="400"></canvas></div>
-        <div class="step-card"><span>Indice 3</span><canvas id="c3" width="400" height="400"></canvas></div>
-        <div class="step-card"><span>Indice 4</span><canvas id="c4" width="400" height="400"></canvas></div>
-        <div class="step-card"><span>Indice 5</span><canvas id="c5" width="400" height="400"></canvas></div>
+        <div class="step-card"><span>Clue 1</span><canvas id="c1" width="400" height="400"></canvas></div>
+        <div class="step-card"><span>Clue 2</span><canvas id="c2" width="400" height="400"></canvas></div>
+        <div class="step-card"><span>Clue 3</span><canvas id="c3" width="400" height="400"></canvas></div>
+        <div class="step-card"><span>Clue 4</span><canvas id="c4" width="400" height="400"></canvas></div>
+        <div class="step-card"><span>Clue 5</span><canvas id="c5" width="400" height="400"></canvas></div>
       </div>
     </div>
   </div>
@@ -204,6 +210,7 @@
     const fyVal = document.getElementById("fyVal");
     const dimInfo = document.getElementById("dimInfo");
     const jsonOut = document.getElementById("jsonOut");
+    const compactJson = document.getElementById("compactJson");
     const copyBtn = document.getElementById("copyBtn");
     const zoomInputs = ["z1", "z2", "z3", "z4", "z5"].map((id) => document.getElementById(id));
     const stepCanvases = ["c1", "c2", "c3", "c4", "c5"].map((id) => document.getElementById(id));
@@ -228,7 +235,13 @@
         focusY: Number(focusY.toFixed(2)),
         zoomLevels: zoomLevels.map((z) => Number(z.toFixed(2))),
       };
-      jsonOut.textContent = JSON.stringify(obj, null, 2);
+      let text = JSON.stringify(obj, null, 2);
+      if (compactJson.checked) {
+        text = text.replace(/\[\s+([^\]]+?)\s+\]/g, (_, inner) =>
+          `[${inner.replace(/\s+/g, " ").trim()}]`
+        );
+      }
+      jsonOut.textContent = text;
     }
 
     function computeCrop(width, height, focusX, focusY, zoom) {
@@ -254,7 +267,6 @@
       sourceCtx.clearRect(0, 0, w, h);
       sourceCtx.drawImage(img, 0, 0, w, h);
 
-      // Draw crop boxes on source image
       const colors = ["#ef4444", "#f97316", "#f5c451", "#38bdf8", "#34d399"];
       zoomLevels.forEach((zoom, idx) => {
         const { left, top, cropW, cropH } = computeCrop(w, h, focusX, focusY, zoom);
@@ -262,7 +274,6 @@
         sourceCtx.lineWidth = Math.max(2, Math.round(Math.max(w, h) / 250));
         sourceCtx.strokeRect(left, top, cropW, cropH);
 
-        // Render cropped step preview
         const canvas = stepCanvases[idx];
         const ctx = canvas.getContext("2d");
         const scale = Math.min(400 / cropW, 400 / cropH);
@@ -274,7 +285,6 @@
         ctx.drawImage(img, left, top, cropW, cropH, 0, 0, dw, dh);
       });
 
-      // Draw crosshair at (focusX, focusY)
       const cx = Math.round(w * focusX);
       const cy = Math.round(h * focusY);
       const r = Math.max(6, Math.round(Math.max(w, h) / 80));
@@ -291,7 +301,7 @@
       const nextImg = new Image();
       nextImg.onload = () => {
         img = nextImg;
-        dimInfo.textContent = `Dimensions : ${img.naturalWidth} × ${img.naturalHeight} px`;
+        dimInfo.textContent = `Dimensions: ${img.naturalWidth} x ${img.naturalHeight} px`;
         render();
       };
       nextImg.src = url;
@@ -310,11 +320,12 @@
     [focusXInput, focusYInput, ...zoomInputs].forEach((el) =>
       el.addEventListener("input", render)
     );
+    compactJson.addEventListener("change", updateJson);
 
     copyBtn.addEventListener("click", async () => {
       await navigator.clipboard.writeText(jsonOut.textContent);
-      copyBtn.textContent = "Copié !";
-      setTimeout(() => (copyBtn.textContent = "Copier la config JSON"), 1500);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => (copyBtn.textContent = "Copy JSON config"), 1500);
     });
 
     updateJson();
