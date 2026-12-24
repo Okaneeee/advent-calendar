@@ -224,9 +224,7 @@ export function AdventCalendar() {
                   </span>{" "}
                 </h1>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                  Chaque jour à <strong className="text-white">00h00 (Paris)</strong>, une nouvelle case
-                  s&apos;ouvre: image zoomée, extrait audio ou extrait vidéo. Trouve la réponse en un minimum
-                  d&apos;essais pour marquer des points ! Les meilleurs auront un cadeau le 25 👀
+                  Merci à tous d'avoir joué !
                 </p>
 
                 {!data?.user && !loading && (
