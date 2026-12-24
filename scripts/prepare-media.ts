@@ -51,102 +51,6 @@ function getVideoDimensions(sourcePath: string): { width: number; height: number
   return { width, height };
 }
 
-async function generateSampleRawMedia() {
-  console.log("Génération des 3 médias d'exemple dans /raw-media/...");
-
-  // Day 1: Sample Image (Blue Rose geometric SVG rendered to PNG via sharp)
-  const day1Dir = path.join(RAW_MEDIA_ROOT, "day-01");
-  ensureDir(day1Dir);
-  const svgImage = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-      <defs>
-        <radialGradient id="bg" cx="50%" cy="50%" r="70%">
-          <stop offset="0%" stop-color="#0f2557"/>
-          <stop offset="60%" stop-color="#071029"/>
-          <stop offset="100%" stop-color="#030712"/>
-        </radialGradient>
-        <radialGradient id="petal" cx="40%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#60a5fa"/>
-          <stop offset="55%" stop-color="#1d4ed8"/>
-          <stop offset="100%" stop-color="#0f172a"/>
-        </radialGradient>
-        <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fde68a"/>
-          <stop offset="100%" stop-color="#d97706"/>
-        </linearGradient>
-      </defs>
-      <rect width="1024" height="1024" fill="url(#bg)"/>
-      <!-- Festive snowflakes -->
-      <circle cx="150" cy="180" r="6" fill="#93c5fd" opacity="0.6"/>
-      <circle cx="860" cy="220" r="8" fill="#bfdbfe" opacity="0.5"/>
-      <circle cx="220" cy="820" r="7" fill="#93c5fd" opacity="0.5"/>
-      <circle cx="820" cy="790" r="5" fill="#fde68a" opacity="0.7"/>
-      <!-- Golden ring -->
-      <circle cx="512" cy="512" r="340" fill="none" stroke="url(#gold)" stroke-width="6" opacity="0.75"/>
-      <circle cx="512" cy="512" r="320" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="12 12" opacity="0.5"/>
-      <!-- Stylized Blue Rose -->
-      <g transform="translate(512, 480)">
-        <path d="M0,140 L0,290" stroke="#15803d" stroke-width="14" stroke-linecap="round"/>
-        <path d="M0,210 C60,180 110,200 120,240 C70,255 25,245 0,210 Z" fill="#166534"/>
-        <path d="M0,235 C-60,205 -110,225 -120,265 C-70,280 -25,270 0,235 Z" fill="#166534"/>
-        <circle cx="0" cy="0" r="165" fill="#1e3a8a" opacity="0.9"/>
-        <path d="M-120,-40 C-150,-140 -20,-180 0,-90 C20,-180 150,-140 120,-40 C160,60 60,150 0,110 C-60,150 -160,60 -120,-40 Z" fill="url(#petal)"/>
-        <path d="M-85,-20 C-100,-100 -10,-125 0,-55 C10,-125 100,-100 85,-20 C110,45 45,105 0,75 C-45,105 -110,45 -85,-20 Z" fill="#2563eb"/>
-        <path d="M-45,-10 C-55,-60 0,-75 0,-30 C0,-75 55,-60 45,-10 C60,30 25,65 0,45 C-25,65 -60,30 -45,-10 Z" fill="#60a5fa"/>
-        <circle cx="0" cy="5" r="22" fill="#bfdbfe"/>
-      </g>
-      <text x="512" y="920" text-anchor="middle" font-family="sans-serif" font-size="38" font-weight="bold" fill="#fde68a" letter-spacing="6">BLUE ROSE</text>
-    </svg>
-  `;
-  await sharp(Buffer.from(svgImage)).png().toFile(path.join(day1Dir, "sample-image.png"));
-  console.log("  ✓ raw-media/day-01/sample-image.png créé");
-
-  // Day 2: Sample Audio (15s synthetic festive arpeggio WAV via ffmpeg)
-  const day2Dir = path.join(RAW_MEDIA_ROOT, "day-02");
-  ensureDir(day2Dir);
-  runFfmpeg([
-    "-f",
-    "lavfi",
-    "-i",
-    "sine=frequency=440:duration=15,volume=0.25",
-    "-f",
-    "lavfi",
-    "-i",
-    "sine=frequency=554.37:duration=15,volume=0.2",
-    "-f",
-    "lavfi",
-    "-i",
-    "sine=frequency=659.25:duration=15,volume=0.2",
-    "-filter_complex",
-    "[0][1][2]amix=inputs=3:duration=longest,afade=t=in:st=0:d=0.2,afade=t=out:st=14:d=1",
-    path.join(day2Dir, "sample-audio.wav"),
-  ]);
-  console.log("  ✓ raw-media/day-02/sample-audio.wav créé");
-
-  // Day 3: Sample Video (15s animated midnight blue pattern MP4 via ffmpeg)
-  const day3Dir = path.join(RAW_MEDIA_ROOT, "day-03");
-  ensureDir(day3Dir);
-  runFfmpeg([
-    "-f",
-    "lavfi",
-    "-i",
-    "testsrc2=size=640x360:rate=30:duration=15",
-    "-f",
-    "lavfi",
-    "-i",
-    "sine=frequency=523.25:duration=15,volume=0.15",
-    "-c:v",
-    "libx264",
-    "-pix_fmt",
-    "yuv420p",
-    "-c:a",
-    "aac",
-    "-shortest",
-    path.join(day3Dir, "sample-video.mp4"),
-  ]);
-  console.log("  ✓ raw-media/day-03/sample-video.mp4 créé");
-}
-
 async function processImageDay(dayConfig: DayConfig, sourcePath: string, outDir: string) {
   const ext = dayConfig.media.extension.toLowerCase();
   const focusX = dayConfig.media.focusX ?? 0.5;
@@ -307,7 +211,6 @@ function processVideoDay(dayConfig: DayConfig, sourcePath: string, outDir: strin
 
 async function main() {
   const args = process.argv.slice(2);
-  const shouldGenerateSamples = args.includes("--generate-samples");
   const bonusFlag = args.find((a) => a === "--bonus" || a.startsWith("--bonus="));
   const onlyBonus = Boolean(bonusFlag);
   const targetBonusDay =
@@ -325,10 +228,6 @@ async function main() {
   const fromDay = fromArg
     ? Number(fromArg.split("=")[1].replace(/^day/i, ""))
     : null;
-
-  if (shouldGenerateSamples) {
-    await generateSampleRawMedia();
-  }
 
   const rawConfig = fs.readFileSync(CONFIG_PATH, "utf-8");
   const { days } = JSON.parse(rawConfig) as { days: DayConfig[] };
